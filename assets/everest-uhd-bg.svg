@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <!-- Plane 1: High-Altitude Alpine Sky Gradient -->
+    <linearGradient id="uhd-sky" x1="1280" y1="0" x2="1280" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1624" />
+      <stop offset="28%" stop-color="#1E344D" />
+      <stop offset="56%" stop-color="#52708D" />
+      <stop offset="76%" stop-color="#8FA6BA" />
+      <stop offset="92%" stop-color="#E4DFD4" />
+      <stop offset="100%" stop-color="#F2EEE6" />
+    </linearGradient>
+
+    <!-- Warm Alpine Sun Bloom Behind West Ridge (matches 3D can sunlit key light) -->
+    <radialGradient id="uhd-sun-bloom" cx="980" cy="520" r="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D9" stop-opacity="0.58" />
+      <stop offset="26%" stop-color="#F2D7A4" stop-opacity="0.28" />
+      <stop offset="58%" stop-color="#C9A875" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Plane 2: Distant Himalayan Range (Aerial Perspective) -->
+    <linearGradient id="spur-far-grad" x1="1280" y1="540" x2="1280" y2="1220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#53677B" />
+      <stop offset="55%" stop-color="#768B9E" />
+      <stop offset="100%" stop-color="#B9C7D2" />
+    </linearGradient>
+
+    <!-- Plane 3: Mid-Distance Lhotse / Nuptse / Changtse Spurs -->
+    <linearGradient id="spur-mid-grad" x1="1280" y1="600" x2="1280" y2="1320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3A4D61" />
+      <stop offset="50%" stop-color="#546B80" />
+      <stop offset="100%" stop-color="#96A8B8" />
+    </linearGradient>
+
+    <!-- Valley Mist Haze Separating Planes 2 & 3 -->
+    <linearGradient id="bg-valley-mist" x1="1280" y1="740" x2="1280" y2="1260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8EDF2" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E6ECF1" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#F4F5F3" stop-opacity="0.72" />
+    </linearGradient>
+
+    <filter id="cirrus-blur" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+  </defs>
+
+  <!-- Plane 1: Sky & Sun Bloom -->
+  <rect width="2560" height="1440" fill="url(#uhd-sky)" />
+  <rect width="2560" height="1280" fill="url(#uhd-sun-bloom)" />
+
+  <!-- Subtle Translucent High-Altitude Cirrus Clouds -->
+  <g fill="#FFFDF8" opacity="0.22" filter="url(#cirrus-blur)">
+    <path d="M-80 280 C320 235, 760 258, 1280 218 C1740 182, 2160 210, 2640 176 L2640 212 C2140 242, 1680 232, 1180 264 C710 294, 290 302, -80 296 Z" />
+    <path d="M180 412 C620 380, 1080 396, 1580 364 C1980 338, 2320 356, 2640 336 L2640 362 C2260 384, 1820 390, 1360 414 C890 438, 490 436, 180 412 Z" opacity="0.72" />
+  </g>
+
+  <!-- Plane 2: Distant Himalayan Horizon Spurs -->
+  <path
+    d="M-40 1020 L110 860 L245 795 L385 842 L540 738 L695 810 L865 692 L1035 768 L1195 660 L1340 715 L1520 638 L1695 724 L1865 648 L2040 735 L2210 662 L2390 755 L2600 698 L2600 1440 L-40 1440 Z"
+    fill="url(#spur-far-grad)"
+  />
+  <!-- Distant Sunlit Snow Highlights on Plane 2 -->
+  <g fill="#D7E2EC" opacity="0.34">
+    <path d="M245 795 L165 885 L225 892 L265 825 Z" />
+    <path d="M540 738 L445 848 L515 842 L562 775 Z" />
+    <path d="M865 692 L765 812 L838 805 L885 732 Z" />
+    <path d="M1520 638 L1432 742 L1495 736 L1542 678 Z" />
+    <path d="M1865 648 L1775 752 L1838 746 L1888 688 Z" />
+    <path d="M2210 662 L2125 765 L2186 758 L2232 702 Z" />
+  </g>
+
+  <!-- Soft Aerial Mist Between Plane 2 & Plane 3 -->
+  <rect x="0" y="740" width="2560" height="520" fill="url(#bg-valley-mist)" opacity="0.52" />
+
+  <!-- Plane 3: Mid-Distance Lhotse / Nuptse / Changtse Massifs -->
+  <path
+    d="M-40 1120 L145 925 L295 848 L455 918 L615 792 L785 876 L965 732 L1135 825 L1290 705 L1475 798 L1645 692 L1835 802 L2015 712 L2195 812 L2385 730 L2600 845 L2600 1440 L-40 1440 Z"
+    fill="url(#spur-mid-grad)"
+  />
+  <!-- Mid-Distance Sunlit Facets -->
+  <g fill="#CBD9E6" opacity="0.28">
+    <path d="M295 848 L195 968 L268 955 L322 888 Z" />
+    <path d="M615 792 L505 924 L582 912 L642 836 Z" />
+    <path d="M965 732 L855 872 L935 858 L992 782 Z" />
+    <path d="M1645 692 L1545 815 L1618 804 L1672 738 Z" />
+    <path d="M2015 712 L1915 832 L1986 820 L2040 755 Z" />
+    <path d="M2385 730 L2285 848 L2356 838 L2410 772 Z" />
+  </g>
+
+  <!-- Lower Valley Haze -->
+  <rect x="0" y="920" width="2560" height="520" fill="url(#bg-valley-mist)" />
+</svg>

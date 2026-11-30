@@ -1,0 +1,352 @@
+/**
+ * Dialed Coffee-Inspired 60fps 3-Layer Photorealistic Fruit Choreography Engine
+ * - Uses 6 studio-lit transparent RGBA fruit PNGs in ./assets/fruits/
+ * - 14–16 fruits distributed across 3 depth planes:
+ *     far  (soft background blur, slow drift)
+ *     mid  (razor-sharp studio cutouts orbiting around the 3D can)
+ *     near (oversized foreground bokeh framing viewport edges with deep parallax)
+ * - GSAP orbital-arc exit/enter transitions synced with the horizontal curtain wipe
+ * - Continuous 60fps frame-rate-independent lerped mouse parallax & organic floating
+ */
+
+export const STAGE_BACKDROPS = {
+  classic: {
+    studioBg:
+      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 219, 88, 0.24) 0%, #1e2ede 52%, #111b96 100%)',
+    heroTint:
+      'linear-gradient(180deg, rgba(17, 28, 163, 0.88) 0%, rgba(30, 46, 222, 0.56) 44%, rgba(17, 28, 163, 0.14) 100%)',
+  },
+  green: {
+    studioBg:
+      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(140, 224, 75, 0.28) 0%, #0b5d36 52%, #052e1b 100%)',
+    heroTint:
+      'linear-gradient(180deg, rgba(5, 46, 27, 0.88) 0%, rgba(11, 93, 54, 0.54) 44%, rgba(5, 46, 27, 0.14) 100%)',
+  },
+  tropical: {
+    studioBg:
+      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 200, 87, 0.28) 0%, #c44714 52%, #5c1c07 100%)',
+    heroTint:
+      'linear-gradient(180deg, rgba(92, 28, 7, 0.86) 0%, rgba(196, 71, 20, 0.52) 44%, rgba(92, 28, 7, 0.14) 100%)',
+  },
+  shrek: {
+    studioBg:
+      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(197, 155, 255, 0.26) 0%, #4b1c7a 52%, #20093b 100%)',
+    heroTint:
+      'linear-gradient(180deg, rgba(32, 9, 59, 0.88) 0%, rgba(75, 28, 122, 0.54) 44%, rgba(32, 9, 59, 0.14) 100%)',
+  },
+  rasp: {
+    studioBg:
+      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 92, 147, 0.3) 0%, #8e0e3f 52%, #40051b 100%)',
+    heroTint:
+      'linear-gradient(180deg, rgba(64, 5, 27, 0.88) 0%, rgba(142, 14, 63, 0.54) 44%, rgba(64, 5, 27, 0.14) 100%)',
+  },
+  lite: {
+    studioBg:
+      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(154, 212, 240, 0.3) 0%, #1b4d6e 52%, #0c2638 100%)',
+    heroTint:
+      'linear-gradient(180deg, rgba(12, 38, 56, 0.86) 0%, rgba(27, 77, 110, 0.52) 44%, rgba(12, 38, 56, 0.14) 100%)',
+  },
+};
+
+const FRUIT_ASSETS = {
+  classic: './assets/fruits/classic.png',
+  green: './assets/fruits/green.png',
+  tropical: './assets/fruits/tropical.png',
+  shrek: './assets/fruits/shrek.png',
+  rasp: './assets/fruits/rasp.png',
+  lite: './assets/fruits/lite.png',
+};
+
+// Preload all 6 transparent studio fruit PNGs for instant transitions
+Object.values(FRUIT_ASSETS).forEach((src) => {
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = src;
+});
+
+// 16 carefully art-directed 3-depth-plane slots framing the central 3D can
+const FRUIT_SLOTS = [
+  // Midground Hero (Razor-sharp studio cutouts orbiting the can)
+  { x: 16, y: 26, size: 108, plane: 'mid', depth: 1.0, blur: 0, rot: -18, flip: 1, ampX: 12, ampY: 16, freq: 0.65, phase: 0.2 },
+  { x: 83, y: 24, size: 118, plane: 'mid', depth: 1.1, blur: 0, rot: 22, flip: -1, ampX: 14, ampY: 15, freq: 0.58, phase: 1.4 },
+  { x: 24, y: 60, size: 96, plane: 'mid', depth: 0.95, blur: 0, rot: 14, flip: 1, ampX: 10, ampY: 14, freq: 0.72, phase: 2.6 },
+  { x: 76, y: 58, size: 106, plane: 'mid', depth: 1.05, blur: 0, rot: -26, flip: -1, ampX: 12, ampY: 17, freq: 0.62, phase: 3.8 },
+  { x: 32, y: 20, size: 84, plane: 'mid', depth: 0.85, blur: 0, rot: -32, flip: -1, ampX: 9, ampY: 13, freq: 0.76, phase: 4.9 },
+  { x: 69, y: 20, size: 88, plane: 'mid', depth: 0.9, blur: 0, rot: 28, flip: 1, ampX: 11, ampY: 12, freq: 0.7, phase: 5.5 },
+
+  // Foreground Bokeh (Oversized, softly blurred close-up fruits framing outer corners)
+  { x: 7, y: 72, size: 162, plane: 'near', depth: 1.85, blur: 4.2, rot: 26, flip: 1, ampX: 18, ampY: 22, freq: 0.48, phase: 0.9 },
+  { x: 92, y: 70, size: 154, plane: 'near', depth: 1.75, blur: 3.8, rot: -20, flip: -1, ampX: 16, ampY: 20, freq: 0.52, phase: 2.2 },
+  { x: 93, y: 12, size: 138, plane: 'near', depth: 1.65, blur: 3.4, rot: 34, flip: 1, ampX: 15, ampY: 18, freq: 0.5, phase: 4.1 },
+
+  // Far Background (Softly blurred smaller fruits adding rich studio depth)
+  { x: 11, y: 44, size: 66, plane: 'far', depth: 0.45, blur: 2.4, rot: 42, flip: -1, ampX: 7, ampY: 10, freq: 0.54, phase: 1.7 },
+  { x: 88, y: 44, size: 70, plane: 'far', depth: 0.5, blur: 2.6, rot: -38, flip: 1, ampX: 8, ampY: 11, freq: 0.49, phase: 3.1 },
+  { x: 36, y: 74, size: 68, plane: 'far', depth: 0.48, blur: 2.2, rot: -15, flip: 1, ampX: 7, ampY: 9, freq: 0.6, phase: 4.4 },
+  { x: 64, y: 74, size: 64, plane: 'far', depth: 0.46, blur: 2.4, rot: 20, flip: -1, ampX: 6, ampY: 10, freq: 0.56, phase: 5.8 },
+  { x: 22, y: 12, size: 58, plane: 'far', depth: 0.4, blur: 2.8, rot: 12, flip: 1, ampX: 6, ampY: 8, freq: 0.51, phase: 0.5 },
+  { x: 78, y: 10, size: 60, plane: 'far', depth: 0.42, blur: 2.8, rot: -24, flip: -1, ampX: 6, ampY: 9, freq: 0.47, phase: 2.9 },
+  { x: 50, y: 14, size: 54, plane: 'far', depth: 0.38, blur: 3.0, rot: 16, flip: 1, ampX: 5, ampY: 8, freq: 0.53, phase: 3.7 },
+];
+
+export class FlavorStageTransition {
+  constructor({ curtainBaseEl, curtainWipeEl, objectsStageEl, mode = 'studio', initialEdition = 'classic' }) {
+    this.curtainBaseEl = curtainBaseEl;
+    this.curtainWipeEl = curtainWipeEl;
+    this.objectsStageEl = objectsStageEl;
+    this.mode = mode; // 'hero' | 'studio'
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.activeEdition = initialEdition;
+    this.wipeTimer = null;
+    this.activeItems = [];
+    this.pointer = { tx: 0, ty: 0, sx: 0, sy: 0 };
+    this.isVisible = mode === 'hero';
+    this._rafId = 0;
+    this.lastTime = performance.now();
+    this.transitionDir = 1;
+    this.pendingBg = null;
+    this._swapTimers = [];
+
+    this._applyStaticBackdrop(initialEdition);
+    this._initFruitPool(initialEdition);
+    this._tick = this._tick.bind(this);
+    this._bindEvents();
+
+    if (!this.reducedMotion && this.isVisible) {
+      this._startLoop();
+    }
+  }
+
+  _startLoop() {
+    if (this._rafId || this.reducedMotion || !this.isVisible) return;
+    this.lastTime = performance.now();
+    this._rafId = requestAnimationFrame(this._tick);
+  }
+
+  _stopLoop() {
+    if (!this._rafId) return;
+    cancelAnimationFrame(this._rafId);
+    this._rafId = 0;
+  }
+
+  _getBg(editionKey) {
+    const pal = STAGE_BACKDROPS[editionKey] || STAGE_BACKDROPS.classic;
+    return this.mode === 'hero' ? pal.heroTint : pal.studioBg;
+  }
+
+  _applyStaticBackdrop(editionKey) {
+    if (this.curtainBaseEl) {
+      this.curtainBaseEl.style.background = this._getBg(editionKey);
+    }
+  }
+
+  _bindEvents() {
+    if (this.reducedMotion || !this.objectsStageEl) return;
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!this.isVisible) return;
+        this.pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        this.pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      },
+      { passive: true }
+    );
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === this.objectsStageEl) {
+              this.isVisible = entry.isIntersecting;
+              if (this.isVisible) this._startLoop();
+              else this._stopLoop();
+            }
+          });
+        },
+        { rootMargin: '140px 0px' }
+      );
+      obs.observe(this.objectsStageEl);
+    }
+  }
+
+  _initFruitPool(editionKey) {
+    if (!this.objectsStageEl) return;
+    const src = FRUIT_ASSETS[editionKey] || FRUIT_ASSETS.classic;
+    const count = this.mode === 'hero' ? 9 : 12;
+    const frag = document.createDocumentFragment();
+    this.activeItems = [];
+
+    for (let i = 0; i < count; i++) {
+      const slot = FRUIT_SLOTS[i];
+      const el = document.createElement('div');
+      el.className = `flavor-obj-item flavor-plane--${slot.plane}`;
+      el.style.left = `${slot.x}%`;
+      el.style.top = `${slot.y}%`;
+      el.style.width = `${slot.size}px`;
+      el.style.height = `${slot.size}px`;
+      el.style.marginLeft = `${-slot.size * 0.5}px`;
+      el.style.marginTop = `${-slot.size * 0.5}px`;
+
+      const inner = document.createElement('div');
+      inner.className = 'flavor-obj-inner';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.draggable = false;
+      img.decoding = 'async';
+      img.className = 'flavor-fruit-img';
+      if (slot.flip < 0) img.style.transform = 'scaleX(-1)';
+
+      inner.appendChild(img);
+      el.appendChild(inner);
+      frag.appendChild(el);
+
+      const targetOpacity = slot.plane === 'far' ? 0.58 : slot.plane === 'near' ? 0.82 : 1;
+      inner.style.opacity = String(targetOpacity);
+      inner.style.transform = `rotate(${slot.rot}deg)`;
+
+      this.activeItems.push({ el, inner, img, slot, targetOpacity });
+    }
+
+    this.objectsStageEl.innerHTML = '';
+    this.objectsStageEl.appendChild(frag);
+  }
+
+  _clearSwapTimers() {
+    this._swapTimers.forEach((t) => clearTimeout(t));
+    this._swapTimers = [];
+  }
+
+  _animateFruitPool(editionKey, animate = true) {
+    if (!this.activeItems.length) return;
+    const src = FRUIT_ASSETS[editionKey] || FRUIT_ASSETS.classic;
+    const gsap = window.gsap;
+    const dir = this.transitionDir;
+    const shouldAnimate = animate && this.isVisible && Boolean(gsap);
+
+    this._clearSwapTimers();
+    if (gsap) {
+      gsap.killTweensOf(this.activeItems.map((it) => it.inner));
+    }
+
+    if (!shouldAnimate) {
+      this.activeItems.forEach((item) => {
+        item.img.src = src;
+        item.inner.style.opacity = String(item.targetOpacity);
+        item.inner.style.transform = `rotate(${item.slot.rot}deg)`;
+      });
+      return;
+    }
+
+    // Synchronized 0.85s Orbital Drift (pooled DOM nodes — zero create/remove jitter!)
+    // Phase 1 (0.00s -> 0.34s): Drift out gently in the spin direction as the can turns to 180°
+    // Phase 2 (0.34s -> 0.85s): Swap preloaded fruit & float smoothly into place as new can locks forward
+    this.activeItems.forEach((item, idx) => {
+      const { inner, img, slot, targetOpacity } = item;
+      const outDelay = idx * 0.01;
+      const inDelay = 0.02 + idx * 0.016;
+
+      gsap.to(inner, {
+        x: dir * (68 + slot.depth * 42),
+        y: -24 - (idx % 3) * 6,
+        rotation: slot.rot + dir * 24,
+        scale: 0.72,
+        opacity: 0,
+        duration: 0.32,
+        delay: outDelay,
+        ease: 'power2.in',
+        onComplete: () => {
+          img.src = src;
+          gsap.fromTo(
+            inner,
+            {
+              x: -dir * (74 + slot.depth * 46),
+              y: 30 + (idx % 3) * 8,
+              rotation: slot.rot - dir * 22,
+              scale: 0.72,
+              opacity: 0,
+            },
+            {
+              x: 0,
+              y: 0,
+              rotation: slot.rot,
+              scale: 1,
+              opacity: targetOpacity,
+              duration: 0.52,
+              delay: inDelay,
+              ease: 'power3.out',
+            }
+          );
+        },
+      });
+    });
+  }
+
+  _tick(now) {
+    if (!this.isVisible || this.activeItems.length === 0) {
+      this._rafId = 0;
+      return;
+    }
+    this._rafId = requestAnimationFrame(this._tick);
+
+    const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+    this.lastTime = now;
+    const t = now * 0.001;
+
+    // Frame-rate-independent silky exponential pointer damping
+    const damp = 1 - Math.exp(-4.6 * dt);
+    this.pointer.sx += (this.pointer.tx - this.pointer.sx) * damp;
+    this.pointer.sy += (this.pointer.ty - this.pointer.sy) * damp;
+
+    const px = this.pointer.sx * 28;
+    const py = this.pointer.sy * 20;
+
+    for (let i = 0; i < this.activeItems.length; i++) {
+      const { el, slot } = this.activeItems[i];
+      const fx = Math.sin(t * slot.freq + slot.phase) * slot.ampX;
+      const fy = Math.cos(t * slot.freq * 0.85 + slot.phase * 1.3) * slot.ampY;
+      const tumble = Math.sin(t * slot.freq * 0.6 + slot.phase) * 7.5;
+
+      const tx = px * slot.depth + fx;
+      const ty = py * slot.depth + fy;
+
+      el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${tumble.toFixed(2)}deg)`;
+    }
+  }
+
+  transitionTo(editionKey, direction = 1) {
+    if (!STAGE_BACKDROPS[editionKey]) return;
+    this.activeEdition = editionKey;
+    this.transitionDir = direction || 1;
+    const nextBg = this._getBg(editionKey);
+
+    // 1. Silky 0.85s Ambient Opacity Crossfade (pure GPU compositor opacity, rapid-click safe)
+    if (this.curtainWipeEl && !this.reducedMotion && this.isVisible) {
+      if (this.wipeTimer) {
+        clearTimeout(this.wipeTimer);
+        if (this.pendingBg && this.curtainBaseEl) {
+          this.curtainBaseEl.style.background = this.pendingBg;
+        }
+      }
+      this.pendingBg = nextBg;
+      this.curtainWipeEl.classList.remove('is-wiping');
+      this.curtainWipeEl.style.background = nextBg;
+      void this.curtainWipeEl.offsetWidth;
+      this.curtainWipeEl.classList.add('is-wiping');
+
+      this.wipeTimer = setTimeout(() => {
+        if (this.curtainBaseEl) this.curtainBaseEl.style.background = nextBg;
+        this.curtainWipeEl.classList.remove('is-wiping');
+        this.pendingBg = null;
+        this.wipeTimer = null;
+      }, 860);
+    } else {
+      this._applyStaticBackdrop(editionKey);
+    }
+
+    // 2. Synchronized pooled orbital fruit drift
+    this._animateFruitPool(editionKey, !this.reducedMotion);
+  }
+}

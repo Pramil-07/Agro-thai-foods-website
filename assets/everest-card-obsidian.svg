@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" width="1200" height="1300" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <!-- Midnight Obsidian Alpine Sky -->
+    <linearGradient id="obs-sky" x1="600" y1="0" x2="600" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05070B" />
+      <stop offset="42%" stop-color="#0B1322" />
+      <stop offset="78%" stop-color="#14233A" />
+      <stop offset="100%" stop-color="#1E3352" />
+    </linearGradient>
+
+    <!-- Subtle Summit Gold Moon/Rim Aura -->
+    <radialGradient id="obs-aura" cx="615" cy="360" r="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C6934B" stop-opacity="0.28" />
+      <stop offset="38%" stop-color="#2952A3" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#05070B" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Sunlit / Rim-Lit Left Snow & Ice Facets -->
+    <linearGradient id="obs-snow-rim" x1="360" y1="340" x2="620" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE9B5" />
+      <stop offset="28%" stop-color="#D9C08C" />
+      <stop offset="65%" stop-color="#516882" />
+      <stop offset="100%" stop-color="#1A2638" />
+    </linearGradient>
+
+    <!-- Deep Obsidian Granite Faces -->
+    <linearGradient id="obs-granite" x1="600" y1="320" x2="960" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#192536" />
+      <stop offset="44%" stop-color="#0D141F" />
+      <stop offset="100%" stop-color="#05070B" />
+    </linearGradient>
+
+    <!-- Glacial Cyan Bounce in Deep Gullies -->
+    <linearGradient id="obs-cyan-gully" x1="620" y1="440" x2="880" y2="980" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B628A" stop-opacity="0.72" />
+      <stop offset="60%" stop-color="#1C324B" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#09101A" stop-opacity="0.2" />
+    </linearGradient>
+
+    <linearGradient id="obs-bottom-fade" x1="600" y1="920" x2="600" y2="1300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05070B" stop-opacity="0" />
+      <stop offset="72%" stop-color="#05070B" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#05070B" stop-opacity="1" />
+    </linearGradient>
+
+    <linearGradient id="obs-plume" x1="612" y1="335" x2="1120" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.38" />
+      <stop offset="45%" stop-color="#9DC2E6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Static Alpine Micro-Grain -->
+    <filter id="obs-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.09" numOctaves="3" seed="11" result="n" />
+      <feColorMatrix type="saturate" values="0" in="n" result="g" />
+      <feComponentTransfer in="g" result="a">
+        <feFuncA type="linear" slope="0.08" />
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="a" />
+    </filter>
+
+    <filter id="obs-blur" x="-15%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+  </defs>
+
+  <!-- Plane 1: Midnight Sky & Rim Aura -->
+  <rect width="1200" height="1300" fill="url(#obs-sky)" />
+  <rect width="1200" height="900" fill="url(#obs-aura)" />
+
+  <!-- Architectural Topographic Elevation Contours (rgba(255,255,255,0.08)) -->
+  <g stroke="#FFFFFF" stroke-opacity="0.085" stroke-width="1.15">
+    <path d="M-40 240 C200 205, 420 260, 620 218 C820 176, 1020 232, 1240 204" />
+    <path d="M-40 318 C210 278, 440 326, 635 286 C830 246, 1035 296, 1240 270" />
+    <path d="M-40 402 C225 362, 445 398, 645 358 C845 318, 1040 368, 1240 342" />
+    <path d="M-40 492 C230 450, 455 478, 650 436 C855 394, 1045 446, 1240 422" />
+    <path d="M-40 584 C240 544, 465 568, 660 524 C865 480, 1055 534, 1240 510" />
+    <path d="M-40 680 C250 640, 470 662, 670 618 C875 574, 1060 624, 1240 602" />
+  </g>
+
+  <!-- Plane 2: Distant Dark Himalayan Spurs -->
+  <path d="M-20 820 L130 658 L255 612 L385 678 L510 562 L630 622 L790 540 L945 618 L1085 552 L1220 628 L1220 1120 L-20 1120 Z" fill="#0F1928" />
+
+  <!-- Plane 3 & 4: High-Contrast Midnight Everest Massif -->
+  <g filter="url(#obs-grain)">
+    <path d="M-20 990 L135 815 L285 688 L435 524 L545 408 L612 332 L688 424 L795 548 L920 676 L1055 785 L1220 912 L1220 1300 L-20 1300 Z" fill="url(#obs-granite)" />
+
+    <!-- Summit Gold Rim-Lit West Ridge & Snowfields -->
+    <path d="M612 332 L545 408 L435 524 L285 688 L135 815 L-20 990 L-20 1140 L185 965 L350 818 L488 662 L575 512 L620 420 Z" fill="url(#obs-snow-rim)" opacity="0.88" />
+    <path d="M612 332 L552 418 L478 518 L540 486 L596 410 Z" fill="#FFE7A8" opacity="0.72" />
+    <path d="M435 524 L330 648 L215 768 L315 718 L412 612 Z" fill="#C6934B" opacity="0.34" />
+
+    <!-- Sharp Dark Granite Buttresses Breaking Through Snow -->
+    <path d="M545 408 L488 515 L536 498 L585 426 Z" fill="#0B111B" opacity="0.85" />
+    <path d="M442 548 L352 678 L420 652 L488 564 Z" fill="#0A1019" opacity="0.86" />
+    <path d="M292 702 L185 835 L268 806 L345 718 Z" fill="#090F17" opacity="0.82" />
+
+    <!-- Bounced Glacial Cyan Snow Gullies on Shadow Side -->
+    <path d="M620 420 L688 575 L762 738 L685 712 L608 552 Z" fill="url(#obs-cyan-gully)" />
+    <path d="M745 528 L835 688 L935 828 L865 802 L772 652 Z" fill="url(#obs-cyan-gully)" opacity="0.82" />
+    <path d="M920 676 L1055 785 L1180 905 L1082 888 L962 782 Z" fill="#1D334D" opacity="0.65" />
+
+    <!-- Deepest Midnight Core Ribs -->
+    <path d="M612 332 L620 420 L575 512 L618 710 L548 760 L488 662 Z" fill="#06090F" opacity="0.92" />
+    <path d="M688 424 L765 572 L732 775 L678 730 L648 545 Z" fill="#070B12" opacity="0.88" />
+
+    <!-- Foreground Dark Alpine Ridge -->
+    <path d="M-20 1095 L195 938 L390 1018 L595 885 L810 998 L1015 896 L1220 995 L1220 1300 L-20 1300 Z" fill="#06090F" />
+  </g>
+
+  <!-- Summit Gold Razor Crest Rim-Light -->
+  <path d="M285 688 L435 524 L545 408 L612 332 L688 424" stroke="#FFDB58" stroke-opacity="0.78" stroke-width="2.2" stroke-linecap="round" />
+
+  <!-- Spindrift Plume & Bottom Obsidian Seam -->
+  <path d="M608 334 C695 312, 830 292, 995 278 C1085 270, 1150 268, 1215 264 C1120 294, 985 318, 845 334 C745 344, 660 348, 612 344 Z" fill="url(#obs-plume)" filter="url(#obs-blur)" />
+  <rect x="0" y="920" width="1200" height="380" fill="url(#obs-bottom-fade)" />
+</svg>

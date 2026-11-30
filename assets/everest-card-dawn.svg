@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <!-- Plane 1: Golden-Hour Alpine Sky -->
+    <linearGradient id="dawn-sky" x1="600" y1="0" x2="600" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13263E" />
+      <stop offset="28%" stop-color="#2D4A68" />
+      <stop offset="56%" stop-color="#8FA6BA" />
+      <stop offset="78%" stop-color="#E4DCD0" />
+      <stop offset="100%" stop-color="#F6F3EC" />
+    </linearGradient>
+
+    <!-- Alpine Sun Bloom Behind Ridge -->
+    <radialGradient id="dawn-sun" cx="310" cy="520" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72" />
+      <stop offset="32%" stop-color="#F1D49A" stop-opacity="0.34" />
+      <stop offset="70%" stop-color="#D7B276" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Distant Spurs Aerial Perspective -->
+    <linearGradient id="spur-far" x1="600" y1="540" x2="600" y2="1150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A8198" />
+      <stop offset="65%" stop-color="#96AAB9" />
+      <stop offset="100%" stop-color="#D4DDE3" />
+    </linearGradient>
+
+    <linearGradient id="spur-mid" x1="600" y1="620" x2="600" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#455B73" />
+      <stop offset="58%" stop-color="#6B8297" />
+      <stop offset="100%" stop-color="#B9C7D1" />
+    </linearGradient>
+
+    <!-- Primary Everest Sunlit Snow Faces (Left / Key-Light Side) -->
+    <linearGradient id="snow-key" x1="210" y1="400" x2="640" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="30%" stop-color="#F7EFE0" />
+      <stop offset="62%" stop-color="#DCE6F0" />
+      <stop offset="100%" stop-color="#A8BDD0" />
+    </linearGradient>
+
+    <linearGradient id="snow-gold-rim" x1="280" y1="390" x2="650" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7E2" />
+      <stop offset="45%" stop-color="#EBD1A0" />
+      <stop offset="100%" stop-color="#C6934B" stop-opacity="0.72" />
+    </linearGradient>
+
+    <!-- Shadowed Granite & Ice Faces (Right / Shadow Side) -->
+    <linearGradient id="granite-shadow" x1="620" y1="410" x2="1080" y2="1360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#273A50" />
+      <stop offset="38%" stop-color="#172434" />
+      <stop offset="76%" stop-color="#0E1723" />
+      <stop offset="100%" stop-color="#1A2636" />
+    </linearGradient>
+
+    <linearGradient id="gully-cyan" x1="680" y1="540" x2="940" y2="1150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A6B8A" />
+      <stop offset="55%" stop-color="#2F4963" />
+      <stop offset="100%" stop-color="#19293B" />
+    </linearGradient>
+
+    <linearGradient id="fg-ridge-dark" x1="580" y1="980" x2="620" y2="1500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D2B3C" />
+      <stop offset="55%" stop-color="#101824" />
+      <stop offset="100%" stop-color="#090E16" />
+    </linearGradient>
+
+    <!-- Spindrift & Lower Valley Mist -->
+    <linearGradient id="dawn-plume" x1="615" y1="398" x2="1160" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.62" />
+      <stop offset="38%" stop-color="#F2F6FA" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="dawn-valley-mist" x1="600" y1="1060" x2="600" y2="1500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F8F6" stop-opacity="0" />
+      <stop offset="55%" stop-color="#EAE8E2" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#F8F8F6" stop-opacity="0.96" />
+    </linearGradient>
+
+    <!-- Static Procedural Micro-Grain Filter (eliminates plastic vector look) -->
+    <filter id="dawn-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.085" numOctaves="3" seed="7" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+      <feComponentTransfer in="gray" result="softNoise">
+        <feFuncA type="linear" slope="0.09" />
+      </feComponentTransfer>
+      <feBlend mode="soft-light" in="SourceGraphic" in2="softNoise" />
+    </filter>
+
+    <filter id="dawn-mist-blur" x="-15%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur stdDeviation="11" />
+    </filter>
+  </defs>
+
+  <!-- Plane 1: Sky & Sun Bloom -->
+  <rect width="1200" height="1500" fill="url(#dawn-sky)" />
+  <rect width="1200" height="1200" fill="url(#dawn-sun)" />
+
+  <!-- Subtle High-Altitude Cirrus Wisps -->
+  <g opacity="0.28" fill="#FFFDF8" filter="url(#dawn-mist-blur)">
+    <path d="M-40 245 C180 215, 420 228, 690 206 C860 192, 1020 202, 1240 184 L1240 212 C990 230, 740 232, 460 250 C250 262, 80 268, -40 260 Z" />
+    <path d="M120 356 C340 336, 560 344, 830 320 C990 306, 1110 310, 1240 298 L1240 318 C1050 332, 820 344, 570 356 C380 364, 220 368, 120 356 Z" opacity="0.7" />
+  </g>
+
+  <!-- Fine Topographic Sky Contours -->
+  <g stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1">
+    <path d="M-20 510 C220 470, 410 420, 620 448 C830 476, 1010 428, 1220 452" />
+    <path d="M-20 580 C250 538, 440 492, 650 520 C860 548, 1030 502, 1220 524" />
+  </g>
+
+  <!-- Plane 2: Distant Lhotse / Nuptse Spurs -->
+  <path d="M-20 960 L125 780 L235 725 L345 772 L470 672 L580 735 L745 645 L875 712 L1010 618 L1125 692 L1220 648 L1220 1280 L-20 1280 Z" fill="url(#spur-far)" />
+  <path d="M-20 1040 L95 865 L210 812 L330 858 L445 768 L545 820 L760 725 L920 798 L1065 710 L1220 790 L1220 1350 L-20 1350 Z" fill="url(#spur-mid)" />
+
+  <!-- Plane 3 & 4: Primary Geologically Faceted Everest Pyramid (with micro-grain) -->
+  <g filter="url(#dawn-grain)">
+    <!-- Base Massif Silhouette -->
+    <path d="M-20 1165 L140 940 L265 825 L385 695 L485 572 L565 462 L618 398 L682 478 L774 585 L886 708 L992 802 L1115 928 L1220 1020 L1220 1500 L-20 1500 Z" fill="url(#granite-shadow)" />
+
+    <!-- Sunlit West Face Snowfields (Left Key-Light) -->
+    <path d="M618 398 L565 462 L485 572 L385 695 L265 825 L140 940 L-20 1165 L-20 1340 L215 1140 L370 985 L490 835 L585 650 L628 520 Z" fill="url(#snow-key)" />
+
+    <!-- Golden-Hour Crest Specular Facets -->
+    <path d="M618 398 L572 474 L512 565 L438 668 L525 612 L588 518 Z" fill="url(#snow-gold-rim)" />
+    <path d="M485 572 L392 688 L296 802 L382 758 L465 656 Z" fill="url(#snow-gold-rim)" opacity="0.72" />
+    <path d="M265 825 L145 944 L45 1072 L152 1002 L248 902 Z" fill="#F8F3E8" opacity="0.78" />
+
+    <!-- Exposed Dark Granite Buttresses & Everest Yellow Band Strata on Sunlit Flank -->
+    <path d="M565 462 L512 565 L555 548 L595 478 Z" fill="#2A3B50" opacity="0.72" />
+    <path d="M492 595 L418 712 L475 694 L536 615 Z" fill="#233346" opacity="0.78" />
+    <path d="M368 745 L278 868 L345 848 L412 762 Z" fill="#1F2E40" opacity="0.72" />
+    <!-- Subtle Warm Yellow Band Ochre Vein -->
+    <path d="M428 704 L585 648 L642 668 L545 705 L446 734 Z" fill="#C6934B" opacity="0.28" />
+
+    <!-- Shadowed East / Southwest Granite Ridges & Snow Couloirs -->
+    <path d="M618 398 L628 520 L585 650 L654 745 L728 638 L682 478 Z" fill="#121D2B" />
+    <path d="M682 478 L728 638 L810 738 L886 708 L774 585 Z" fill="#1A293B" />
+    <!-- Bounced Cyan Sky-Fill Inside Snow Gullies -->
+    <path d="M634 512 L686 645 L746 785 L678 765 L616 638 Z" fill="url(#gully-cyan)" opacity="0.88" />
+    <path d="M748 592 L826 742 L912 868 L848 846 L765 712 Z" fill="url(#gully-cyan)" opacity="0.78" />
+    <path d="M886 708 L992 802 L1115 928 L1022 920 L920 822 Z" fill="#263B52" opacity="0.82" />
+    <!-- Deepest Shadow Rock Ribs -->
+    <path d="M628 520 L656 648 L602 820 L552 805 L585 650 Z" fill="#0A1019" opacity="0.86" />
+    <path d="M774 585 L848 730 L805 895 L752 868 L728 638 Z" fill="#0B121D" opacity="0.82" />
+
+    <!-- Foreground Lower Shoulder Ridge -->
+    <path d="M-20 1240 L180 1078 L360 1138 L525 1022 L695 1118 L875 1012 L1065 1122 L1220 1045 L1220 1500 L-20 1500 Z" fill="url(#fg-ridge-dark)" />
+    <path d="M180 1078 L360 1138 L245 1230 L65 1210 Z" fill="#D2DCE6" opacity="0.34" />
+    <path d="M525 1022 L695 1118 L575 1225 L435 1162 Z" fill="#C9D6E2" opacity="0.28" />
+    <path d="M875 1012 L1065 1122 L945 1218 L810 1138 Z" fill="#9FB3C7" opacity="0.22" />
+  </g>
+
+  <!-- Plane 5: Wind-Swept Summit Spindrift Plume & Soft Valley Mist -->
+  <path d="M614 399 C695 378, 825 356, 985 342 C1080 334, 1145 330, 1210 326 C1120 356, 980 382, 845 398 C745 410, 665 416, 618 410 Z" fill="url(#dawn-plume)" filter="url(#dawn-mist-blur)" />
+  <rect x="0" y="1060" width="1200" height="440" fill="url(#dawn-valley-mist)" />
+
+  <!-- Editorial Fine Gold Crest Highlight -->
+  <path d="M385 695 L485 572 L565 462 L618 398 L682 478" stroke="#FFF4D4" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round" />
+</svg>

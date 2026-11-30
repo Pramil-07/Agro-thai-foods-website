@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <!-- Sunlit Golden-Hour Alpenglow Snow Gradient -->
+    <linearGradient id="ev-snow-alpenglow" x1="880" y1="480" x2="1320" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="18%" stop-color="#F7EAD2" />
+      <stop offset="44%" stop-color="#DFCCB0" />
+      <stop offset="72%" stop-color="#9EB4C8" />
+      <stop offset="100%" stop-color="#4A627A" />
+    </linearGradient>
+
+    <linearGradient id="ev-snow-crest" x1="1040" y1="480" x2="1335" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="35%" stop-color="#FFF0CC" />
+      <stop offset="78%" stop-color="#E6C386" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#B88644" stop-opacity="0.35" />
+    </linearGradient>
+
+    <linearGradient id="ev-flank-alpenglow" x1="120" y1="740" x2="920" y2="1340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF0DC" />
+      <stop offset="34%" stop-color="#DFC8A6" />
+      <stop offset="68%" stop-color="#8FA6BC" />
+      <stop offset="100%" stop-color="#3E546B" />
+    </linearGradient>
+
+    <!-- Deep Himalayan Granite Shadow Faces -->
+    <linearGradient id="ev-granite-deep" x1="1325" y1="480" x2="2050" y2="1420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24354A" />
+      <stop offset="28%" stop-color="#152233" />
+      <stop offset="66%" stop-color="#0C1420" />
+      <stop offset="100%" stop-color="#060A11" />
+    </linearGradient>
+
+    <linearGradient id="ev-granite-warm" x1="1240" y1="540" x2="1620" y2="1180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#33475E" />
+      <stop offset="45%" stop-color="#1B2A3C" />
+      <stop offset="100%" stop-color="#0B131F" />
+    </linearGradient>
+
+    <!-- Glacial Ice-Blue Bounce in Couloirs & Gullies -->
+    <linearGradient id="ev-ice-couloir" x1="1330" y1="510" x2="1760" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#769CC0" stop-opacity="0.68" />
+      <stop offset="46%" stop-color="#3D5E7F" stop-opacity="0.56" />
+      <stop offset="100%" stop-color="#142334" stop-opacity="0.08" />
+    </linearGradient>
+
+    <!-- Foreground Craggy Sub-Ridges -->
+    <linearGradient id="ev-fg-ridge" x1="1280" y1="980" x2="1280" y2="1440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C2A3B" />
+      <stop offset="48%" stop-color="#0E1723" />
+      <stop offset="100%" stop-color="#060A10" />
+    </linearGradient>
+
+    <!-- Wind-Swept Spindrift Snow Plume locked at (1325, 480) -->
+    <linearGradient id="ev-plume-main" x1="1310" y1="482" x2="2120" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="22%" stop-color="#F2F7FC" stop-opacity="0.34" />
+      <stop offset="58%" stop-color="#DCE8F4" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Rolling Mid-Valley & Lower Mist Veils -->
+    <linearGradient id="ev-mid-mist" x1="1280" y1="920" x2="1280" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6EDF4" stop-opacity="0" />
+      <stop offset="50%" stop-color="#DDE6F0" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#E6EDF4" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="ev-valley-fade" x1="1280" y1="1060" x2="1280" y2="1440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F8F6" stop-opacity="0" />
+      <stop offset="46%" stop-color="#EEF2F5" stop-opacity="0.36" />
+      <stop offset="84%" stop-color="#F8F8F6" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#F8F8F6" stop-opacity="1" />
+    </linearGradient>
+
+    <linearGradient id="ev-topo-gold" x1="0" y1="680" x2="2560" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFDB58" stop-opacity="0.03" />
+      <stop offset="18%" stop-color="#FFE7A8" stop-opacity="0.2" />
+      <stop offset="44%" stop-color="#FFFFFF" stop-opacity="0.03" />
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.03" />
+      <stop offset="82%" stop-color="#FFE7A8" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FFDB58" stop-opacity="0.03" />
+    </linearGradient>
+
+    <!-- Strictly Clipped Alpine Micro-Grain (Zero Sky Bleed) -->
+    <filter id="ev-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.11" numOctaves="3" seed="13" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+      <feComponentTransfer in="gray" result="softNoise">
+        <feFuncA type="linear" slope="0.08" />
+      </feComponentTransfer>
+      <feComposite in="softNoise" in2="SourceAlpha" operator="in" result="clippedNoise" />
+      <feBlend mode="soft-light" in="SourceGraphic" in2="clippedNoise" />
+    </filter>
+
+    <filter id="ev-mist-blur" x="-15%" y="-35%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+  </defs>
+
+  <!-- ======================================================================
+       SCULPTED MULTI-PLANE EVEREST MASSIF — EXACT APEX LOCKED AT (1325, 480)
+       ====================================================================== -->
+  <g filter="url(#ev-grain)">
+    <!-- 1. Organic Jagged Himalayan Range Silhouette -->
+    <path
+      d="M-20 1040
+         L32 982 L68 955 L112 912 L152 888 L195 846 L232 824 L268 796 L298 828 L338 852 L385 896 L432 918
+         L476 878 L522 842 L564 812 L602 778 L636 756 L674 794 L718 824 L758 836 L805 796 L856 762 L908 732
+         L962 698 L1018 664 L1076 628 L1132 592 L1188 556 L1242 522 L1288 496 L1325 480
+         L1358 506 L1398 538 L1442 574 L1492 614 L1546 654 L1596 686 L1638 662 L1682 642
+         L1728 682 L1782 722 L1838 758 L1892 782 L1946 752 L2008 720 L2062 764 L2122 806
+         L2178 776 L2232 752 L2284 792 L2342 828 L2398 798 L2452 774 L2516 832 L2580 886
+         L2580 1440 L-20 1440 Z"
+      fill="url(#ev-granite-deep)"
+    />
+
+    <!-- 2. FAR-LEFT & MID-LEFT HIMALAYAN PEAKS (Natural Carved Ridges) -->
+    <!-- Peak (268, 796) -->
+    <path d="M268 796 L232 824 L195 846 L152 888 L112 912 L68 955 L32 982 L-20 1040 L-20 1235 L118 1135 L198 1028 L248 925 L278 846 Z" fill="url(#ev-flank-alpenglow)" />
+    <path d="M268 796 L246 842 L212 888 L168 948 L118 1005 L168 982 L218 925 L254 868 Z" fill="#FFF7E4" opacity="0.58" />
+    <path d="M238 862 L192 928 L142 998 L176 968 L218 912 Z" fill="#3A4E63" opacity="0.48" />
+    <path d="M268 796 L278 846 L262 938 L315 1032 L392 965 L385 896 L338 852 L298 828 Z" fill="#121E2D" />
+    <path d="M278 846 L316 935 L368 1012 L322 1012 L272 916 Z" fill="url(#ev-ice-couloir)" />
+
+    <!-- Peak (636, 756) -->
+    <path d="M636 756 L602 778 L564 812 L522 842 L476 878 L432 918 L352 1026 L458 1072 L552 978 L614 884 L646 816 Z" fill="url(#ev-flank-alpenglow)" />
+    <path d="M636 756 L592 812 L538 872 L478 938 L542 904 L598 842 L630 792 Z" fill="#FFF7E4" opacity="0.62" />
+    <path d="M588 832 L542 898 L496 954 L538 924 L578 872 Z" fill="#2A3C50" opacity="0.52" />
+    <path d="M636 756 L646 816 L620 948 L698 1042 L772 942 L758 836 L718 824 L674 794 Z" fill="#101B29" />
+    <path d="M646 816 L690 924 L748 1008 L692 996 L640 898 Z" fill="url(#ev-ice-couloir)" />
+
+    <!-- 3. PRIMARY MOUNT EVEREST MASSIF — ORGANIC SCULPTED RIDGES (APEX 1325, 480) -->
+    <!-- Sunlit Western Alpenglow Face -->
+    <path
+      d="M1325 480 L1288 496 L1242 522 L1188 556 L1132 592 L1076 628 L1018 664 L962 698 L908 732 L856 762 L805 796 L758 836
+         L678 996 L818 1118 L958 1068 L1082 982 L1178 885 L1248 762 L1292 648 L1318 564 L1334 518 Z"
+      fill="url(#ev-snow-alpenglow)"
+    />
+
+    <!-- Warm Golden-Hour Ridge Highlights Hugging the Curved Summit Spine -->
+    <path d="M1325 480 C1282 508, 1236 538, 1184 576 C1132 614, 1082 652, 1028 692 C1102 664, 1172 618, 1236 568 C1274 538, 1304 512, 1325 480 Z" fill="url(#ev-snow-crest)" />
+    <path d="M1076 628 C1018 672, 956 718, 892 772 C842 814, 796 856, 756 898 C832 856, 908 802, 976 746 C1022 708, 1054 672, 1076 628 Z" fill="url(#ev-snow-crest)" opacity="0.76" />
+
+    <!-- Natural Carved Rock Arêtes & Wind-Swept Snow Drifts (Organic Jagged Polygons — Zero Blocky Stripes!) -->
+    <path d="M1310 512 L1278 552 L1256 572 L1234 612 L1212 634 L1194 672 L1228 648 L1254 606 L1282 574 L1304 536 Z" fill="#2A3B50" opacity="0.58" />
+    <path d="M1248 562 L1206 618 L1176 648 L1142 704 L1106 748 L1148 722 L1186 672 L1218 632 L1242 588 Z" fill="#223346" opacity="0.54" />
+    <path d="M1168 624 L1118 688 L1078 732 L1032 796 L992 848 L1046 812 L1092 752 L1132 702 L1162 652 Z" fill="#1D2D3F" opacity="0.48" />
+    <path d="M1052 698 L992 768 L946 822 L896 892 L852 948 L912 908 L964 842 L1008 784 L1044 732 Z" fill="#1B2A3C" opacity="0.44" />
+    <path d="M936 772 L878 846 L832 904 L782 972 L842 932 L892 868 L928 812 Z" fill="#1A2838" opacity="0.38" />
+
+    <!-- Subtle Soft Snow-Field Veins Catching Side Light Across the West Face -->
+    <path d="M1268 588 C1222 642, 1168 708, 1112 778 C1156 752, 1204 696, 1252 632 Z" fill="#FFF8E8" opacity="0.36" />
+    <path d="M1142 686 C1088 748, 1028 818, 968 892 C1018 864, 1072 802, 1126 732 Z" fill="#F2F7FC" opacity="0.3" />
+    <!-- Subtle Natural Sedimentary Ochre Band (Everest Yellow Band) -->
+    <path d="M1062 718 C1142 682, 1226 658, 1314 652 L1320 668 C1232 678, 1148 702, 1074 736 Z" fill="#C6934B" opacity="0.22" />
+
+    <!-- Shadowed North / Northeast Granite Face (Right of 1325, 480 Apex) -->
+    <path d="M1325 480 L1334 518 L1318 564 L1292 648 L1248 762 L1322 925 L1432 782 L1492 614 L1442 574 L1398 538 L1358 506 Z" fill="#0E1825" />
+    <path d="M1398 538 L1442 574 L1492 614 L1546 654 L1596 686 L1542 868 L1432 782 Z" fill="url(#ev-granite-warm)" />
+
+    <!-- Carved Glacial Ice Couloirs on Shadow Face -->
+    <path d="M1334 518 L1366 618 L1412 738 L1456 842 L1404 818 L1356 704 L1318 592 Z" fill="url(#ev-ice-couloir)" />
+    <path d="M1418 568 L1472 684 L1536 812 L1592 908 L1534 882 L1472 762 L1416 638 Z" fill="url(#ev-ice-couloir)" opacity="0.84" />
+    <path d="M1508 638 L1578 762 L1652 886 L1598 866 L1532 742 Z" fill="url(#ev-ice-couloir)" opacity="0.68" />
+
+    <!-- Razor Deepest Shadow Spines -->
+    <path d="M1325 480 L1338 544 L1310 672 L1342 904 L1284 882 L1278 722 L1314 582 Z" fill="#070C14" opacity="0.86" />
+    <path d="M1406 548 L1458 682 L1428 908 L1386 882 L1402 692 Z" fill="#09101A" opacity="0.82" />
+
+    <!-- 4. RIGHT HIMALAYAN SPURS (Lhotse / Makalu Ridges) -->
+    <!-- Peak (1682, 642) -->
+    <path d="M1682 642 L1638 662 L1596 686 L1540 816 L1612 886 L1672 752 L1690 688 Z" fill="url(#ev-flank-alpenglow)" opacity="0.54" />
+    <path d="M1682 642 L1690 688 L1750 886 L1892 782 L1838 758 L1782 722 L1728 682 Z" fill="#0F1A28" />
+    <path d="M1694 702 L1752 826 L1820 932 L1766 916 L1706 792 Z" fill="url(#ev-ice-couloir)" opacity="0.72" />
+
+    <!-- Peak (2008, 720) -->
+    <path d="M2008 720 L1946 752 L1892 782 L1816 908 L1910 964 L1994 832 L2018 768 Z" fill="url(#ev-flank-alpenglow)" opacity="0.48" />
+    <path d="M2008 720 L2018 768 L2076 964 L2162 904 L2122 806 L2062 764 Z" fill="#0E1825" />
+    <path d="M2024 778 L2086 898 L2152 998 L2098 984 L2036 866 Z" fill="url(#ev-ice-couloir)" opacity="0.64" />
+
+    <!-- Far-Right Peaks (2232, 752) & (2452, 774) -->
+    <path d="M2232 752 L2178 776 L2122 806 L2068 948 L2148 1014 L2224 866 L2238 806 Z" fill="url(#ev-flank-alpenglow)" opacity="0.44" />
+    <path d="M2232 752 L2238 806 L2302 1014 L2382 952 L2342 828 L2284 792 Z" fill="#0C1521" />
+    <path d="M2452 774 L2398 798 L2342 828 L2294 978 L2378 1044 L2444 892 L2462 832 Z" fill="url(#ev-flank-alpenglow)" opacity="0.42" />
+    <path d="M2452 774 L2462 832 L2580 1072 L2580 886 L2516 832 Z" fill="#0A121D" />
+
+    <!-- Rolling Mid-Valley Atmospheric Haze Separating High Massif From Foothills -->
+    <rect x="0" y="920" width="2560" height="360" fill="url(#ev-mid-mist)" />
+
+    <!-- 5. SCULPTED FOREGROUND ALPINE FOOTHILL RIDGES -->
+    <path
+      d="M-20 1178 L78 1106 L168 1062 L268 1102 L362 1136 L462 1066 L552 1022 L654 1078 L762 1126
+         L868 1052 L972 1002 L1082 1062 L1192 1112 L1292 1058 L1402 1012 L1522 1072 L1632 1118
+         L1742 1058 L1852 1008 L1964 1066 L2072 1122 L2182 1066 L2292 1022 L2392 1076 L2474 1114 L2580 1048
+         L2580 1440 L-20 1440 Z"
+      fill="url(#ev-fg-ridge)"
+    />
+    <!-- Soft Alpenglow Snow Dusting on Foothill Slopes -->
+    <g fill="#E6ECF2" opacity="0.2">
+      <path d="M168 1062 L78 1106 L-20 1178 L-20 1258 L124 1188 L188 1108 Z" />
+      <path d="M552 1022 L462 1066 L362 1136 L452 1206 L538 1132 L568 1066 Z" />
+      <path d="M972 1002 L868 1052 L762 1126 L862 1198 L954 1122 L988 1048 Z" />
+      <path d="M1402 1012 L1292 1058 L1192 1112 L1294 1188 L1388 1116 L1418 1056 Z" />
+      <path d="M1852 1008 L1742 1058 L1632 1118 L1738 1192 L1834 1116 L1868 1052 Z" />
+      <path d="M2292 1022 L2182 1066 L2072 1122 L2174 1192 L2272 1118 L2306 1062 Z" />
+    </g>
+  </g>
+
+  <!-- Luminous Golden-Hour Specular Crest Kissing Exact (1325, 480) -->
+  <path
+    d="M1076 628 L1132 592 L1188 556 L1242 522 L1288 496 L1325 480 L1358 506"
+    stroke="#FFF8E6"
+    stroke-opacity="0.82"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Wind-Swept Summit Spindrift Snow Plume Drifting Off (1325, 480) -->
+  <path
+    d="M1316 482 C1368 464, 1468 444, 1606 428 C1744 414, 1910 404, 2100 394
+       C1970 428, 1815 454, 1664 472 C1528 488, 1420 502, 1336 500 C1318 499, 1308 488, 1316 482 Z"
+    fill="url(#ev-plume-main)"
+    filter="url(#ev-mist-blur)"
+  />
+
+  <!-- Subtle Flanking Topographic Elevation Contours & Alpine Telemetry -->
+  <g stroke="url(#ev-topo-gold)" stroke-width="1.2" stroke-linecap="round">
+    <path d="M-40 845 C260 785, 520 730, 815 764 C1045 790, 1185 690, 1325 600 C1485 698, 1685 784, 1965 744 C2215 708, 2410 760, 2600 800" />
+    <path d="M-40 940 C290 880, 560 828, 865 860 C1095 886, 1220 794, 1345 720 C1515 808, 1735 884, 2025 844 C2255 812, 2435 854, 2600 892" opacity="0.65" />
+  </g>
+
+  <g stroke="#FFF4D4" stroke-opacity="0.34" stroke-width="1">
+    <line x1="120" y1="612" x2="152" y2="612" />
+    <line x1="136" y1="596" x2="136" y2="628" />
+    <line x1="2408" y1="572" x2="2440" y2="572" />
+    <line x1="2424" y1="556" x2="2424" y2="588" />
+  </g>
+  <g fill="#FFF5DA" fill-opacity="0.44" font-family="Poppins, sans-serif" font-size="13" font-weight="600" letter-spacing="3.2">
+    <text x="166" y="617">27°59′17″N  ·  86°55′31″E</text>
+    <text x="2394" y="577" text-anchor="end">ELEV 8,848 M  ·  SAGARMATHA</text>
+  </g>
+
+  <!-- Soft Lower-Valley Atmospheric Mist Fade -->
+  <rect x="0" y="1060" width="2560" height="380" fill="url(#ev-valley-fade)" />
+</svg>

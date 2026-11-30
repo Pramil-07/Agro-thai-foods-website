@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <!-- Soft Spindrift Snow Plume Blurs (static, tightly scoped for zero scroll jitter) -->
+    <filter id="spindrift-soft" x="-15%" y="-35%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="spindrift-fine" x="-10%" y="-25%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="5.5" />
+    </filter>
+    <filter id="ridge-rim-glow" x="-10%" y="-25%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" />
+    </filter>
+
+    <!-- Primary Jet-Stream Spindrift Gradient drifting eastward from Everest Apex (1325, 480) -->
+    <linearGradient id="plume-main" x1="1290" y1="485" x2="2060" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
+      <stop offset="18%" stop-color="#EEF5FC" stop-opacity="0.34" />
+      <stop offset="52%" stop-color="#DCE9F5" stop-opacity="0.16" />
+      <stop offset="85%" stop-color="#C8DDF0" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Secondary High-Speed Wind Veil -->
+    <linearGradient id="plume-veil" x1="1315" y1="480" x2="1880" y2="435" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.42" />
+      <stop offset="30%" stop-color="#F2F7FC" stop-opacity="0.24" />
+      <stop offset="75%" stop-color="#DCE8F4" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle Left-Flank Updraft Mist -->
+    <linearGradient id="plume-left" x1="1325" y1="485" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4DC" stop-opacity="0.22" />
+      <stop offset="45%" stop-color="#E6EFF7" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Golden-Hour Sunlit Summit Ridge Kiss -->
+    <linearGradient id="summit-gold-rim" x1="1080" y1="620" x2="1460" y2="475" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFDB58" stop-opacity="0" />
+      <stop offset="35%" stop-color="#FFE6A3" stop-opacity="0.38" />
+      <stop offset="68%" stop-color="#FFFDF5" stop-opacity="0.62" />
+      <stop offset="84%" stop-color="#F5D388" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#FFDB58" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Topographic Contour Fade Mask (crisp along flanks, open around center peak & 3D can) -->
+    <linearGradient id="topo-stroke-gold" x1="0" y1="420" x2="2560" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFDB58" stop-opacity="0.02" />
+      <stop offset="16%" stop-color="#FFE7A8" stop-opacity="0.20" />
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.0" />
+      <stop offset="66%" stop-color="#FFFFFF" stop-opacity="0.07" />
+      <stop offset="86%" stop-color="#FFE7A8" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#FFDB58" stop-opacity="0.02" />
+    </linearGradient>
+
+    <linearGradient id="topo-stroke-ice" x1="0" y1="680" x2="2560" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCEBF8" stop-opacity="0.04" />
+      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.05" />
+      <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#DCEBF8" stop-opacity="0.04" />
+    </linearGradient>
+
+    <!-- Soft Lower-Valley Atmospheric Veil -->
+    <linearGradient id="valley-veil" x1="1280" y1="980" x2="1280" y2="1440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F8F6" stop-opacity="0" />
+      <stop offset="58%" stop-color="#EEF2F6" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#F8F8F6" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. ULTRA-CRISP TOPOGRAPHIC ELEVATION CONTOURS (Flanking the 8,848M Massif) -->
+  <g stroke="url(#topo-stroke-gold)" stroke-width="1.25" stroke-linecap="round">
+    <path d="M-40 760 C220 710, 440 650, 680 685 C910 720, 1080 610, 1260 512 C1310 486, 1345 486, 1395 516 C1580 622, 1780 698, 2020 658 C2220 624, 2400 685, 2600 720" />
+    <path d="M-40 828 C250 772, 480 712, 725 752 C945 788, 1110 668, 1272 562 C1314 534, 1348 536, 1392 566 C1565 680, 1775 764, 2040 722 C2245 688, 2420 742, 2600 785" opacity="0.82" />
+    <path d="M-40 898 C275 842, 515 785, 765 824 C985 858, 1140 744, 1284 636 C1318 610, 1352 612, 1390 640 C1560 755, 1790 838, 2065 796 C2270 764, 2435 812, 2600 854" opacity="0.65" />
+  </g>
+
+  <g stroke="url(#topo-stroke-ice)" stroke-width="1.1" stroke-linecap="round">
+    <path d="M-40 976 C280 924, 540 868, 805 908 C1040 944, 1190 838, 1325 748 C1475 844, 1690 936, 1965 896 C2210 860, 2410 904, 2600 942" />
+    <path d="M-40 1054 C310 1002, 590 956, 865 992 C1110 1024, 1230 932, 1340 858 C1495 948, 1720 1024, 2010 986 C2245 954, 2430 990, 2600 1028" opacity="0.72" />
+    <path d="M-40 1138 C340 1088, 635 1044, 920 1078 C1165 1108, 1275 1030, 1368 972 C1530 1052, 1765 1114, 2060 1080 C2285 1054, 2450 1082, 2600 1116" opacity="0.52" />
+  </g>
+
+  <!-- 2. SUBTLE GOLDEN-HOUR SPECULAR RIM KISSING THE EXACT (1325, 480) SUMMIT CREST -->
+  <path
+    d="M1118 622 C1185 574, 1256 522, 1325 480 C1368 504, 1418 538, 1474 584"
+    stroke="url(#summit-gold-rim)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    filter="url(#ridge-rim-glow)"
+  />
+
+  <!-- 3. WIND-SWEPT SUMMIT SPINDRIFT SNOW PLUME LOCKED AT APEX (1325, 480) -->
+  <g opacity="0.92">
+    <!-- Broad Jet-Stream Plume Drifting Rightward from Everest Peak -->
+    <path
+      d="M1316 484
+         C1362 466, 1455 446, 1585 432
+         C1720 418, 1885 408, 2065 398
+         C1945 432, 1795 456, 1650 474
+         C1520 490, 1415 504, 1336 502
+         C1318 501, 1308 490, 1316 484 Z"
+      fill="url(#plume-main)"
+      filter="url(#spindrift-soft)"
+    />
+
+    <!-- Crisp Inner Spindrift Wisps Catching Morning Sunlight -->
+    <path
+      d="M1322 481
+         C1385 468, 1475 454, 1605 446
+         C1710 439, 1815 436, 1905 432
+         C1800 452, 1685 466, 1565 476
+         C1465 484, 1380 492, 1326 490 Z"
+      fill="url(#plume-veil)"
+      filter="url(#spindrift-fine)"
+    />
+
+    <!-- Delicate Secondary Drift Filament -->
+    <path
+      d="M1340 496
+         C1425 486, 1520 480, 1650 478
+         C1740 476, 1825 478, 1895 482
+         C1785 496, 1665 504, 1545 508
+         C1450 510, 1380 508, 1340 496 Z"
+      fill="url(#plume-veil)"
+      opacity="0.58"
+      filter="url(#spindrift-soft)"
+    />
+
+    <!-- Subtle Warm Updraft Mist on Sunlit West Shoulder -->
+    <path
+      d="M1322 482
+         C1265 496, 1180 516, 1085 544
+         C1025 562, 975 582, 935 598
+         C1015 584, 1110 558, 1195 534
+         C1255 516, 1298 502, 1325 494 Z"
+      fill="url(#plume-left)"
+      filter="url(#spindrift-soft)"
+    />
+  </g>
+
+  <!-- 4. MINIMAL ALPINE TELEMETRY CROSSHAIRS (Micro-Detail Editorial Craft) -->
+  <g stroke="#FFF4D4" stroke-opacity="0.34" stroke-width="1">
+    <!-- Left Altitude Datum -->
+    <line x1="120" y1="612" x2="152" y2="612" />
+    <line x1="136" y1="596" x2="136" y2="628" />
+    <!-- Right Altitude Datum -->
+    <line x1="2408" y1="572" x2="2440" y2="572" />
+    <line x1="2424" y1="556" x2="2424" y2="588" />
+  </g>
+  <g fill="#FFF5DA" fill-opacity="0.42" font-family="Poppins, sans-serif" font-size="13" font-weight="600" letter-spacing="3.2">
+    <text x="166" y="617">27°59′17″N  ·  86°55′31″E</text>
+    <text x="2394" y="577" text-anchor="end">ELEV 8,848 M  ·  SAGARMATHA</text>
+  </g>
+
+  <!-- 5. SOFT LOWER-VALLEY ATMOSPHERIC TRANSITION -->
+  <rect x="0" y="980" width="2560" height="460" fill="url(#valley-veil)" />
+</svg>
