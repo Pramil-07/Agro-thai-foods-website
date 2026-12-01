@@ -7,10 +7,9 @@
   <title>Agro Thai Foods — Xtreme Himalayan Energy</title>
   <meta name="description"
     content="Agro Thai Foods Pvt. Ltd. — Kathmandu, Nepal. Home of Xtreme Energy Drink, uniting Thai beverage precision with Himalayan altitude." />
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231e2ede'/%3E%3Cpath d='M16 42 L32 18 L48 42 Z' fill='none' stroke='%23ffdb58' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./assets/opt/atf-favicon.png" />
 
-  <link rel="stylesheet" href="./styles.css?v=33" />
+  <link rel="stylesheet" href="./styles.css?v=52" />
 
   <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (Zero Build Step) -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -37,16 +36,8 @@
          ==================================================================== -->
   <header class="site-header" id="site-header">
     <a href="#top" class="brand-crest-link" aria-label="Agro Thai Foods — Home">
-      <svg class="brand-crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="29.5" stroke="currentColor" stroke-width="1.2" opacity="0.88" />
-        <circle cx="32" cy="32" r="23.5" stroke="currentColor" stroke-width="0.65" opacity="0.38" />
-        <path d="M18 39 L32 19 L46 39 Z" stroke="currentColor" stroke-width="1.35" />
-        <path d="M25 39 L32 29 L39 39" stroke="currentColor" stroke-width="1" opacity="0.68" />
-        <text x="32" y="49" text-anchor="middle" fill="currentColor" font-family="Poppins, sans-serif" font-size="6.2"
-          font-weight="600" letter-spacing="2.2">
-          ATF
-        </text>
-      </svg>
+      <img src="./assets/opt/atf.png" alt="ATF — Agro Thai Foods" class="brand-logo-img" width="46" height="35"
+        decoding="async" fetchpriority="high" />
       <span class="brand-lockup-text">
         <span class="brand-lockup-main">AGRO THAI</span>
         <span class="brand-lockup-sub">FOODS</span>
@@ -87,13 +78,14 @@
           class="hero-everest-layer hero-bg-everest" decoding="async" fetchpriority="high" />
 
         <div class="hero-sky-veil" aria-hidden="true"></div>
-        <!-- Dialed-Style Smooth Sky Flavor Curtain & Floating Flavor Objects -->
+        <!-- Dialed-Style Smooth Sky Flavor Curtain -->
         <div class="flavor-curtain-base hero-flavor-curtain" id="hero-curtain-base" aria-hidden="true"></div>
         <div class="flavor-curtain-wipe hero-flavor-curtain" id="hero-curtain-wipe" aria-hidden="true"></div>
-        <div class="flavor-objects-stage hero-flavor-objects" id="hero-flavor-objects" aria-hidden="true"></div>
 
         <div class="hero-energy-aura" id="hero-energy-aura" aria-hidden="true"></div>
         <div class="hero-shock-ring" id="hero-shock-ring" aria-hidden="true"></div>
+        <!-- Realistic Himalayan Mountain Lightning Weather Canvas (Behind Peaks & 3D Can) -->
+        <canvas id="hero-lightning-canvas" class="hero-lightning-canvas" aria-hidden="true"></canvas>
 
         <!-- Unified Monumental Hero Lockup: Cohesive Metallic-Energy [X]TREME Dead-Centered Above Everest -->
         <div class="hero-wordmark-wrap hero-x-emblem-wrap">
@@ -132,14 +124,18 @@
                   <stop offset="100%" stop-color="rgba(255,255,255,0)" />
                 </linearGradient>
 
-                <!-- Diagonal Kinetic Rift Highlight Slicing Across X -> TREME -->
-                <linearGradient id="xtreme-rift-grad" x1="190" y1="210" x2="1460" y2="210"
+                <!-- Crisp Diagonal Chrome Light-Sweep Glinting Across TREME -->
+                <linearGradient id="xtreme-chrome-sweep" x1="0" y1="0" x2="260" y2="260"
                   gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="rgba(255,255,255,0)" />
-                  <stop offset="18%" stop-color="rgba(255,255,255,0.92)" />
-                  <stop offset="55%" stop-color="var(--x-grad-a, #fff699)" stop-opacity="0.72" />
-                  <stop offset="88%" stop-color="rgba(255,255,255,0.45)" />
+                  <stop offset="38%" stop-color="rgba(255,255,255,0)" />
+                  <stop offset="50%" stop-color="rgba(255,255,255,0.92)" />
+                  <stop offset="58%" stop-color="var(--x-grad-a, #fff699)" stop-opacity="0.55" />
+                  <stop offset="68%" stop-color="rgba(255,255,255,0)" />
                   <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                  <animateTransform attributeName="gradientTransform" type="translate"
+                    values="-400 0; 1700 0; 1700 0" keyTimes="0; 0.34; 1" dur="4.6s"
+                    repeatCount="indefinite" />
                 </linearGradient>
 
                 <!-- Refined Razor-Tapered Curved Brush-Blade "X" Silhouette -->
@@ -207,6 +203,11 @@
                     aria-hidden="true">
                     TREME
                   </text>
+                  <!-- 6. Periodic Diagonal Chrome Light-Sweep Shimmer -->
+                  <text x="498" y="302" text-anchor="start" class="wm-text wm-text--xtreme-bg wm-text--chrome-sweep"
+                    aria-hidden="true">
+                    TREME
+                  </text>
                 </g>
 
                   <!-- B. OFFICIAL FIERY-ELECTRIC XTREME "X" LOGO ASSET INTERLOCKING WITH "TREME" -->
@@ -221,27 +222,6 @@
                       class="hero-x-official-img"
                     />
                   </g>
-
-                <!-- C. KINETIC HORIZONTAL ENERGY RIFT & DANCING LIGHTNING ARCS BRIDGING X -> TREME -->
-                <path d="M210 218 L1435 194 L1420 202 L222 225 Z" fill="url(#xtreme-rift-grad)" opacity="0.72" />
-
-                <g class="x-electric-arcs" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                  <!-- Arc 1: Upper-Right X Blade Discharge -->
-                  <path class="x-arc-glow x-arc--1" d="M492 28 L468 68 L480 80 L444 134 L454 148 L410 206" />
-                  <path class="x-arc-core x-arc--1" d="M492 28 L468 68 L480 80 L444 134 L454 148 L410 206" />
-
-                  <!-- Arc 2: Lower-Left X Lightning Tail -->
-                  <path class="x-arc-glow x-arc--2" d="M362 232 L338 272 L350 284 L314 334 L322 346 L276 392" />
-                  <path class="x-arc-core x-arc--2" d="M362 232 L338 272 L350 284 L314 334 L322 346 L276 392" />
-
-                  <!-- Arc 3: High-Voltage Bridge Crackling From X Across T-R-E -->
-                  <path class="x-arc-glow x-arc--3" d="M430 226 L518 206 L510 220 L628 198 L620 214 L760 194" />
-                  <path class="x-arc-core x-arc--3" d="M430 226 L518 206 L510 220 L628 198 L620 214 L760 194" />
-
-                  <!-- Arc 4: Secondary Electric Current Racing Across M-E -->
-                  <path class="x-arc-glow x-arc--4" d="M895 212 L1010 194 L1002 208 L1155 188 L1148 202 L1315 184" />
-                  <path class="x-arc-core x-arc--4" d="M895 212 L1010 194 L1002 208 L1155 188 L1148 202 L1315 184" />
-                </g>
               </g>
             </svg>
           </h1>
@@ -263,40 +243,38 @@
             <span class="hero-flavor-label" id="hero-flavor-label">CLASSIC XTREME · CLASSIC CITRUS</span>
           </div>
 
-          <div class="hero-cta-row">
-            <a href="#our-drinks" class="hero-outline-cta magnetic-btn">
-              <span>Explore Drinks</span>
-              <span class="cta-arrow" aria-hidden="true">↓</span>
-            </a>
-          </div>
+          <div class="hero-flavor-rail" role="group" aria-label="Switch Xtreme Flavors">
+            <button type="button" class="hero-preview-box hero-preview-box--prev" id="hero-prev-flavor"
+              aria-label="Previous flavor">
+              <span class="hero-preview-arrow" aria-hidden="true">←</span>
+              <img src="./assets/fruits/lite.png" alt="" class="hero-preview-thumb" aria-hidden="true" />
+              <span class="hero-preview-name">Light</span>
+            </button>
 
-          <div class="hero-edition-dots" role="group" aria-label="Preview Xtreme Can Editions">
-            <button type="button" class="edition-dot is-active" data-edition="classic" style="--dot-color: #1e2ede"
-              aria-label="Classic Xtreme (Classic Citrus)" title="Classic Xtreme — Classic Citrus">
-              <span class="dot-swatch"></span>
-            </button>
-            <button type="button" class="edition-dot" data-edition="green" style="--dot-color: #7cff00"
-              aria-label="Green Maniac (Green Apple)" title="Green Maniac — Green Apple">
-              <span class="dot-swatch"></span>
-            </button>
-            <button type="button" class="edition-dot" data-edition="tropical" style="--dot-color: #ff6b00"
-              aria-label="Tropical Punch (Grapefruit & Pineapple)" title="Tropical Punch — Grapefruit & Pineapple">
-              <span class="dot-swatch"></span>
-            </button>
-            <button type="button" class="edition-dot" data-edition="shrek" style="--dot-color: #b54cff"
-              aria-label="Shrek Attack (Muscat Grape)" title="Shrek Attack — Muscat Grape">
-              <span class="dot-swatch"></span>
-            </button>
-            <button type="button" class="edition-dot" data-edition="rasp" style="--dot-color: #e11d62"
-              aria-label="Rasp & Furious (Raspberry)" title="Rasp & Furious — Raspberry">
-              <span class="dot-swatch"></span>
-            </button>
-            <button type="button" class="edition-dot" data-edition="lite" style="--dot-color: #00e5ff"
-              aria-label="Xtremely Light (Crisp Light Citrus)" title="Xtremely Light — Crisp Light Citrus">
-              <span class="dot-swatch"></span>
+            <button type="button" class="hero-preview-box hero-preview-box--next" id="hero-next-flavor"
+              aria-label="Next flavor">
+              <span class="hero-preview-name">Green Maniac</span>
+              <img src="./assets/fruits/green.png" alt="" class="hero-preview-thumb" aria-hidden="true" />
+              <span class="hero-preview-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         </div>
+
+        <!-- Minimal, Non-Blocking First-Load Audio Prompt (Hero Bottom-Right) -->
+        <div class="hero-audio-prompt" id="hero-audio-prompt" role="region" aria-label="Audio preference">
+          <span class="hero-audio-prompt-text">Storm audio?</span>
+          <div class="hero-audio-prompt-actions">
+            <button type="button" class="hero-audio-prompt-btn hero-audio-prompt-btn--allow" id="hero-audio-allow">Allow</button>
+            <button type="button" class="hero-audio-prompt-btn hero-audio-prompt-btn--dismiss" id="hero-audio-dismiss">Mute</button>
+          </div>
+        </div>
+
+        <!-- Subtle Thunder Audio Mute/Unmute Control (Hero Only) -->
+        <button type="button" class="hero-audio-toggle is-muted" id="hero-audio-toggle" aria-pressed="true"
+          aria-label="Enable thunder sound" title="Mute / Unmute thunder sound">
+          <span class="hero-audio-icon" aria-hidden="true">🔇</span>
+          <span class="hero-audio-label">Muted</span>
+        </button>
       </div>
     </section>
 
@@ -461,39 +439,30 @@
       <div class="world-pin-track" id="world-pin-track">
         <div class="world-sticky" id="world-sticky">
           <div class="world-h-canvas" id="world-h-canvas">
-            <!-- Column 1: Kamaladi HQ & NVL Archival -->
+            <!-- Column 1: Xtreme Fan Park & Nepal Volleyball League -->
             <figure class="w-card w-card--pos1">
-              <figcaption class="w-caption">KAMALADI HQ, 2026</figcaption>
+              <figcaption class="w-caption">XTREME FAN PARK · 9 CITIES, 2026</figcaption>
               <div class="w-frame w-frame--tall-sm">
-                <img src="./assets/everest-card-dawn.svg"
-                  alt="Golden-hour Himalayan ridge above Agro Thai Foods headquarters" loading="lazy" />
-                <div class="w-frame-badge">KATHMANDU · NEPAL</div>
+                <img src="./assets/events/fanfest.jpg"
+                  alt="Xtreme Energy Drink NPL Fan Park across 9 cities in Nepal" loading="lazy" />
+                <div class="w-frame-badge">FAN FEST · NEPAL</div>
               </div>
             </figure>
 
-            <figure class="w-card w-card--pos2 w-card--archival">
-              <figcaption class="w-caption">NEPAL VOLLEYBALL LEAGUE, 2025</figcaption>
+            <figure class="w-card w-card--pos2">
+              <figcaption class="w-caption">NEPAL VOLLEYBALL LEAGUE · NVL ARENA</figcaption>
               <div class="w-frame w-frame--wide-sm">
-                <svg class="w-editorial-art" viewBox="0 0 420 260" fill="none" aria-hidden="true">
-                  <rect width="420" height="260" fill="#182042" />
-                  <circle cx="210" cy="126" r="76" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
-                  <path d="M134 126 Q210 72 286 126 M134 126 Q210 180 286 126 M210 50 V202"
-                    stroke="rgba(255,255,255,0.25)" stroke-width="1.6" />
-                  <text x="210" y="132" text-anchor="middle" fill="#ffffff"
-                    font-family="Wild Thunder, Poppins, sans-serif" font-size="22" font-weight="800"
-                    letter-spacing="3">NVL ARENA</text>
-                  <text x="210" y="158" text-anchor="middle" fill="#ffdb58" font-family="Poppins, sans-serif"
-                    font-size="10" font-weight="700" letter-spacing="3">OFFICIAL ENERGY PARTNER</text>
-                </svg>
+                <img src="./assets/events/volleyball.jpg"
+                  alt="Xtreme Energy Drink Nepal Volleyball League live match at Tripureshwor" loading="lazy" />
               </div>
             </figure>
 
             <!-- Editorial Quote 1 + SVG Signature -->
             <div class="w-quote w-quote--pos1">
               <p class="w-quote-text">
-                Crafted in Kathmandu with <em>Thai beverage formulation expertise</em>, Agro Thai
-                Foods produces Xtreme Energy Drink—a crisp 330ml carbonated blend of taurine,
-                caffeine, and B-vitamins built for altitude and everyday stamina.
+                From packed <em>NPL Fan Parks &amp; concerts</em> to Pokhara’s dirt-bike tracks,
+                volleyball arenas, and national esports finals—Xtreme powers Nepal’s biggest live
+                moments.
               </p>
               <svg class="w-signature" viewBox="0 0 180 42" fill="none" aria-hidden="true">
                 <path
@@ -504,83 +473,66 @@
               </svg>
             </div>
 
-            <!-- Column 2: Large Vibrant Hero Frame (Everest Summit Run) -->
+            <!-- Column 2: Large Vibrant Hero Frame (Pokhara Dirt Bike Race) -->
             <figure class="w-card w-card--pos3">
-              <figcaption class="w-caption">SAGARMATHA ALTITUDE SERIES, 2026</figcaption>
+              <figcaption class="w-caption">XTREME MOTO ENDURO · POKHARA, 2026</figcaption>
               <div class="w-frame w-frame--hero">
-                <img src="./assets/everest-card-obsidian.svg"
-                  alt="Midnight Mount Everest massif with Summit Gold ridge contours" loading="lazy" />
+                <img src="./assets/events/dirtbike.jpg"
+                  alt="Xtreme Moto Enduro Cross Championship dirt bike race in Pokhara" loading="lazy" />
                 <div class="w-frame-overlay-title">
-                  <span>8,848 M</span>
-                  <strong>BUILT FOR ALTITUDE</strong>
+                  <span>POKHARA · PAME</span>
+                  <strong>MOTO ENDURO CROSS</strong>
                 </div>
               </div>
             </figure>
 
-            <!-- Column 3: Archival Duotone + Arena Telemetry Card -->
-            <figure class="w-card w-card--pos4 w-card--archival">
-              <figcaption class="w-caption">77 DISTRICTS ROLLOUT, 2025</figcaption>
+            <!-- Column 3: Esports — PUBG Mobile PMNC & Free Fire Finals -->
+            <figure class="w-card w-card--pos4">
+              <figcaption class="w-caption">XTREME PMNC NEPAL · PUBG MOBILE</figcaption>
               <div class="w-frame w-frame--sq">
-                <svg class="w-editorial-art" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-                  <rect width="320" height="320" fill="#232946" />
-                  <path d="M32 230 L108 124 L164 188 L224 96 L292 230 Z" stroke="rgba(255,255,255,0.34)"
-                    stroke-width="2" fill="rgba(255,255,255,0.06)" />
-                  <text x="160" y="92" text-anchor="middle" fill="#ffffff"
-                    font-family="Wild Thunder, Poppins, sans-serif" font-size="44" font-weight="800">77</text>
-                  <text x="160" y="116" text-anchor="middle" fill="rgba(255,255,255,0.75)"
-                    font-family="Poppins, sans-serif" font-size="10" font-weight="700" letter-spacing="3">DISTRICTS ·
-                    NEPAL</text>
-                </svg>
+                <img src="./assets/events/pubg.jpg"
+                  alt="Xtreme 2026 PUBG Mobile National Championship Nepal Fall at Dasharath Stadium" loading="lazy" />
               </div>
             </figure>
 
             <figure class="w-card w-card--pos5">
-              <figcaption class="w-caption">XTREME CRICKET EDITION, 2026</figcaption>
+              <figcaption class="w-caption">XTREME ESPORTS FESTIVAL · FREE FIRE</figcaption>
               <div class="w-frame w-frame--sq-lg">
-                <div class="w-can-card-stage">
-                  <img src="./assets/opt/xtreme-classic.webp" alt="Xtreme Classic 330ml Energy Drink Can"
-                    class="w-can-accent-fruit w-can-official-shot" loading="lazy" />
-                  <div class="w-can-card-text">
-                    <span class="w-tag-gold">MATCH DAY</span>
-                    <strong>STADIUM NIGHTS</strong>
-                    <small>CHILLED AT 4°C</small>
-                  </div>
-                </div>
+                <img src="./assets/events/freefire.jpg"
+                  alt="Xtreme Presents Esports Festival 2026 Free Fire Finals in Kathmandu" loading="lazy" />
               </div>
               <div class="w-telemetry-row" aria-hidden="true">
-                <span class="w-tel-box">1</span>
-                <span class="w-tel-box w-tel-box--wide">XTREME · 330ML</span>
+                <span class="w-tel-box">LAN</span>
+                <span class="w-tel-box w-tel-box--wide">PUBG · FREE FIRE</span>
               </div>
             </figure>
 
-            <!-- Column 4: Team Portrait + Archival Lab Card -->
+            <!-- Column 4: Halloween Nightlife Activation -->
             <figure class="w-card w-card--pos6">
-              <figcaption class="w-caption">BANGKOK × KATHMANDU LAB, 2026</figcaption>
+              <figcaption class="w-caption">HALLOWEEN NIGHTS · KATHMANDU</figcaption>
               <div class="w-frame w-frame--portrait">
-                <div class="w-lab-poster">
-                  <span class="w-lab-kicker">FORMULATION DESK</span>
-                  <strong>THAI PRECISION</strong>
-                  <p>Micro-carbonated taurine, caffeine &amp; B-complex quality control in every single batch.</p>
-                </div>
+                <img src="./assets/events/halloween-clean.jpg"
+                  alt="Halloween festival night in Kathmandu" loading="lazy" />
               </div>
             </figure>
 
-            <!-- Column 5: Final Large Editorial Feature + Exact Second Story Paragraph -->
+            <!-- Column 5: Final Large Editorial Feature (Xtreme East Side Live Concert) -->
             <div class="w-feature-col w-card--pos8">
               <figure class="w-card">
-                <figcaption class="w-caption">AGRO THAI FOODS TEAM · KATHMANDU</figcaption>
+                <figcaption class="w-caption">XTREME EAST SIDE · LIVE MUSIC CONCERT</figcaption>
                 <div class="w-frame w-frame--cinema">
-                  <img src="./assets/everest-card-mist.svg"
-                    alt="High-altitude Himalayan spire emerging through spindrift mist" loading="lazy" />
-                  <div class="w-cinema-tag">INSIDE OUR WORLD</div>
+                  <img src="./assets/events/concert-clean.jpg"
+                    alt="Xtreme East Side live music concert featuring Bipul Chettri, Albatross and Pahenlo Batti Muni"
+                    loading="lazy" />
+                  <div class="w-cinema-tag">LIVE CONCERTS</div>
                 </div>
               </figure>
               <div class="w-quote w-quote--cinema">
                 <p class="w-quote-text">
-                  From our headquarters in Kamaladi to cold-stores across all 77 districts and
-                  national arenas like the Nepal Volleyball League, every batch is chilled,
-                  balanced, and sealed to deliver clean, unmistakable focus from first crack to
-                  final sip.
+                  Whether it’s live concerts with Bipul Chettri &amp; Albatross, high-octane
+                  Pokhara dirt-bike races, Kathmandu Halloween nights, NVL volleyball showdowns,
+                  or PUBG &amp; Free Fire national championships—Xtreme shows up wherever Nepal’s
+                  crowd comes alive.
                 </p>
                 <svg class="w-signature" viewBox="0 0 180 42" fill="none" aria-hidden="true">
                   <path
@@ -689,19 +641,7 @@
 
         <!-- Top Utility Bar -->
         <div class="studio-top-bar">
-          <span class="section-pill studio-live-badge" id="studio-subtitle-pill">ORIGINAL BLUE EDITION</span>
-          <div class="studio-top-controls">
-            <button type="button" class="studio-glb-btn studio-blast-trigger" id="studio-stunt-btn"
-              title="Crack open and blast liquid across the stage">
-              💥 Crack &amp; Blast
-            </button>
-            <button type="button" class="studio-glb-btn" id="studio-roulette-btn" title="Spin into a surprise flavor">
-              🎲 Flavor Roulette
-            </button>
-            <button type="button" class="studio-glb-btn" id="load-glb-btn" title="Preview a custom .glb 3D can model">
-              Load .GLB
-            </button>
-          </div>
+          <span class="section-pill studio-live-badge" id="studio-subtitle-pill">CLASSIC CITRUS</span>
         </div>
 
         <!-- Left / Right Kinetic Flavor Carousel Arrows -->
@@ -720,14 +660,8 @@
             aria-label="Interactive 360-degree 3D energy drink can"></canvas>
         </div>
 
-        <!-- Pressurized Liquid, Fizz & Lens-Splatter Blast Canvas (On Second Can!) -->
+        <!-- Carbonated Water Micro-Bubbles Backdrop Canvas -->
         <canvas id="studio-blast-canvas" class="studio-blast-canvas" aria-hidden="true"></canvas>
-
-        <!-- Kinetic Crack-Open Flash Stamp -->
-        <div class="blast-stamp" id="blast-stamp" aria-hidden="true">
-          <span class="blast-stamp-kicker">PRESSURE RELEASED</span>
-          <span class="blast-stamp-word">UNLEASHED</span>
-        </div>
 
         <!-- Bottom Full-Width Interactive Flavor Dock & Metadata -->
         <div class="studio-bottom-hud">
@@ -788,161 +722,177 @@
           </div>
         </div>
 
-        <span class="studio-corner-hint">↔ Drag 360° · Keys ← / → · Double-click can to blast</span>
-        <input type="file" id="glb-file-input" accept=".glb,.gltf" hidden />
+        <span class="studio-corner-hint">↔ Drag 360° · Keys ← / →</span>
       </div>
     </section>
 
     <!-- ====================================================================
-           SECTION B: STAGGERED 4-COLUMN CHAMFERED WIREFRAME EDITIONS SHOWCASE
-           ("XTREME EDITIONS HALL" — Obsidian #050505 + 45° Notched SVG Frames)
+           SECTION B: CRISP ALABASTER GALLERY — XTREME × NPL CRICKET EDITIONS
            ==================================================================== -->
     <section class="hall-section" id="hall-of-flavors" aria-labelledby="hall-heading">
+      <!-- Real Downloaded Cricket Player & Cricket SVGs Backdrop (Wikimedia Commons + Iconify) -->
+      <div class="hall-cricket-backdrop" aria-hidden="true">
+        <img src="./assets/npl/svgs/batsman.svg" alt="" class="hall-cricket-svg hall-cricket-svg--left"
+          loading="lazy" decoding="async" />
+        <img src="./assets/npl/svgs/icon-solar-cricket-outline.svg" alt="" class="hall-cricket-svg hall-cricket-svg--right"
+          loading="lazy" decoding="async" />
+        <img src="./assets/npl/svgs/batsman.svg" alt="" class="hall-cricket-svg hall-cricket-svg--right-player"
+          loading="lazy" decoding="async" />
+      </div>
       <div class="hall-inner">
         <div class="hall-header editorial-reveal">
           <h2 class="hall-title" id="hall-heading">
-            <span class="hall-title-sans">XTREME</span>
-            <span class="hall-title-serif">Editions Hall</span>
+            <span class="hall-title-sans">XTREME × NPL</span>
+            <span class="hall-title-serif">Cricket Editions</span>
           </h2>
           <p class="hall-intro">
-            Every 330ml can engineered with Thai formulation precision and Himalayan chill.
-            Select any edition below to load it live onto our 360° studio stage.
+            Official limited-edition 330ml collector cans crafted for the Nepal Premier League (NPL) —
+            uniting 7 franchise teams and Nepal’s national cricket stars under Team Xtreme.
           </p>
         </div>
 
         <div class="hall-grid">
-          <!-- Card 1: Classic Xtreme (Col 1) -->
-          <button type="button" class="notched-card" data-hall-edition="classic" style="--card-accent: #ffdb58">
+          <!-- Card 1: Biratnagar Kings -->
+          <button type="button" class="notched-card" data-product-inquire="Xtreme NPL Edition — Biratnagar Kings"
+            style="--card-accent: #4c82ff">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="notched-visual">
               <span class="notched-index">01</span>
-              <img src="./assets/fruits/classic.png" alt="Classic Xtreme Citrus Edition" loading="lazy" />
+              <img src="./assets/npl/biratnagar-kings.png" alt="Xtreme NPL Cricket Edition — Biratnagar Kings Can"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Classic Xtreme</span>
-              <span class="notched-year">2026</span>
+              <span class="notched-name">Biratnagar Kings</span>
+              <span class="notched-year">#XTREMEFORCE</span>
             </div>
           </button>
 
-          <!-- Card 2: Green Maniac (Col 2 — Brick Staggered Down) -->
-          <button type="button" class="notched-card" data-hall-edition="green" style="--card-accent: #8ce04b">
+          <!-- Card 2: Pokhara Avengers -->
+          <button type="button" class="notched-card" data-product-inquire="Xtreme NPL Edition — Pokhara Avengers"
+            style="--card-accent: #ff4d4d">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="notched-visual">
               <span class="notched-index">02</span>
-              <img src="./assets/fruits/green.png" alt="Green Maniac Green Apple Edition" loading="lazy" />
+              <img src="./assets/npl/pokhara-avengers.png" alt="Xtreme NPL Cricket Edition — Pokhara Avengers Can"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Green Maniac</span>
-              <span class="notched-year">2026</span>
+              <span class="notched-name">Pokhara Avengers</span>
+              <span class="notched-year">#XTREMEPOWER</span>
             </div>
           </button>
 
-          <!-- Card 3: Tropical Punch (Col 3) -->
-          <button type="button" class="notched-card" data-hall-edition="tropical" style="--card-accent: #f29f3d">
+          <!-- Card 3: Kathmandu Gurkhas -->
+          <button type="button" class="notched-card" data-product-inquire="Xtreme NPL Edition — Kathmandu Gurkhas"
+            style="--card-accent: #38d9f0">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="notched-visual">
               <span class="notched-index">03</span>
-              <img src="./assets/fruits/tropical.png" alt="Tropical Punch Grapefruit and Pineapple" loading="lazy" />
+              <img src="./assets/npl/kathmandu-gurkhas.png" alt="Xtreme NPL Cricket Edition — Kathmandu Gurkhas Can"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Tropical Punch</span>
-              <span class="notched-year">2026</span>
+              <span class="notched-name">Kathmandu Gurkhas</span>
+              <span class="notched-year">#XTREMEJOSH</span>
             </div>
           </button>
 
-          <!-- Card 4: Shrek Attack (Col 4 — Brick Staggered Down) -->
-          <button type="button" class="notched-card" data-hall-edition="shrek" style="--card-accent: #c59bff">
+          <!-- Card 4: Chitwan Rhinos -->
+          <button type="button" class="notched-card" data-product-inquire="Xtreme NPL Edition — Chitwan Rhinos"
+            style="--card-accent: #ff8c38">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="notched-visual">
               <span class="notched-index">04</span>
-              <img src="./assets/fruits/shrek.png" alt="Shrek Attack Muscat Grape Edition" loading="lazy" />
+              <img src="./assets/npl/chitwan-rhinos.png" alt="Xtreme NPL Cricket Edition — Chitwan Rhinos Can"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Shrek Attack</span>
-              <span class="notched-year">2026</span>
+              <span class="notched-name">Chitwan Rhinos</span>
+              <span class="notched-year">#XTREMESTRONG</span>
             </div>
           </button>
 
-          <!-- Card 5: Rasp & Furious (Col 1) -->
-          <button type="button" class="notched-card" data-hall-edition="rasp" style="--card-accent: #ff3d7f">
+          <!-- Card 5: Lumbini Lions -->
+          <button type="button" class="notched-card" data-product-inquire="Xtreme NPL Edition — Lumbini Lions"
+            style="--card-accent: #f04858">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="notched-visual">
               <span class="notched-index">05</span>
-              <img src="./assets/fruits/rasp.png" alt="Rasp and Furious Raspberry Edition" loading="lazy" />
+              <img src="./assets/npl/lumbini-lions.png" alt="Xtreme NPL Cricket Edition — Lumbini Lions Can"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Rasp &amp; Furious</span>
-              <span class="notched-year">2026</span>
+              <span class="notched-name">Lumbini Lions</span>
+              <span class="notched-year">#XTREMEROAR</span>
             </div>
           </button>
 
-          <!-- Card 6: Xtremely Light (Col 2 — Brick Staggered Down) -->
-          <button type="button" class="notched-card" data-hall-edition="lite" style="--card-accent: #9ad4f0">
+          <!-- Card 6: Janakpur Bolts -->
+          <button type="button" class="notched-card" data-product-inquire="Xtreme NPL Edition — Janakpur Bolts"
+            style="--card-accent: #ff4898">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="notched-visual">
               <span class="notched-index">06</span>
-              <img src="./assets/fruits/lite.png" alt="Xtremely Light Crisp Citrus Edition" loading="lazy" />
+              <img src="./assets/npl/janakpur-bolts.png" alt="Xtreme NPL Cricket Edition — Janakpur Bolts Can"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Xtremely Light</span>
-              <span class="notched-year">2026</span>
+              <span class="notched-name">Janakpur Bolts</span>
+              <span class="notched-year">#XTREMEJUNOON</span>
             </div>
           </button>
 
-          <!-- Card 7: Cricket Edition (Col 3) -->
-          <button type="button" class="notched-card" data-hall-edition="classic" style="--card-accent: #c6934b">
+          <!-- Card 7: Karnali Yaks -->
+          <button type="button" class="notched-card" data-product-inquire="Xtreme NPL Edition — Karnali Yaks"
+            style="--card-accent: #5298ff">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="notched-visual">
               <span class="notched-index">07</span>
-              <div class="notched-crest-badge">
-                <span>CRICKET</span>
-                <strong>EDITION</strong>
-              </div>
+              <img src="./assets/npl/karnali-yaks.png" alt="Xtreme NPL Cricket Edition — Karnali Yaks Can"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Cricket Reserve</span>
-              <span class="notched-year">2025</span>
+              <span class="notched-name">Karnali Yaks</span>
+              <span class="notched-year">#XTREMEHIMMAT</span>
             </div>
           </button>
 
-          <!-- Card 8: Summit Reserve 8848 (Col 4 — Brick Staggered Down) -->
-          <button type="button" class="notched-card" data-product-inquire="Summit Reserve 8848 Limited Batch"
-            style="--card-accent: #ffdb58">
+          <!-- Card 8: Team Xtreme — Official NPL Franchise Jerseys Launch -->
+          <button type="button" class="notched-card" data-product-inquire="Team Xtreme — NPL Cricket Sponsorship"
+            style="--card-accent: #e6c27a">
             <svg class="notched-svg" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="none" stroke="currentColor" stroke-width="1"
-                vector-effect="non-scaling-stroke" />
+              <polygon points="1,1 359,1 359,308 278,389 1,389" fill="rgba(14, 23, 54, 0.72)" stroke="currentColor"
+                stroke-width="1.2" vector-effect="non-scaling-stroke" />
             </svg>
-            <div class="notched-visual">
+            <div class="notched-visual notched-visual--photo">
               <span class="notched-index">08</span>
-              <div class="notched-crest-badge notched-crest-badge--summit">
-                <span>8,848 M</span>
-                <strong>SUMMIT</strong>
-              </div>
+              <img src="./assets/npl/npl-6.jpg" alt="Welcome to Team Xtreme — Official NPL Franchise Jerseys Launch"
+                loading="lazy" />
             </div>
             <div class="notched-label">
-              <span class="notched-name">Summit Reserve</span>
-              <span class="notched-year">LTD</span>
+              <span class="notched-name">Team Xtreme NPL</span>
+              <span class="notched-year">7 FRANCHISES</span>
             </div>
           </button>
         </div>
@@ -970,9 +920,9 @@
             <span class="seam-heading-serif">Altitude</span>
           </h2>
           <p class="seam-prose">
-            Built for high-elevation clarity and relentless everyday momentum—Xtreme balances
-            1000mg taurine, 105mg clean caffeine, and essential B-vitamins in a razor-crisp 330ml
-            aluminum pour crafted right in Kathmandu.
+            From winding Himalayan passes to relentless everyday climbs—Xtreme fuels Nepal’s riders,
+            explorers, and high-altitude risk-takers with razor-crisp cold-air refreshment and
+            unstoppable mountain momentum.
           </p>
           <a href="#our-drinks" class="btn-roll">
             <span class="btn-roll-track">
@@ -983,22 +933,24 @@
         </div>
 
         <div class="seam-media-col">
-          <!-- Primary Seam-Breaking Hero Frame (Negative Top Margin) -->
+          <!-- Primary Seam-Breaking Hero Video Frame -->
           <div class="seam-hero-frame" data-speed="-0.08">
-            <img src="./assets/everest-card-obsidian.svg" alt="Obsidian Himalayan massif inspiring Xtreme Energy Drink"
-              loading="lazy" />
-            <div class="seam-frame-tag">SAGARMATHA · 8,848 M</div>
+            <video class="seam-video" src="./assets/xtreme_bike_ad.mp4" autoplay muted loop playsinline
+              preload="metadata" aria-label="Xtreme Energy Drink Himalayan bike adventure film"></video>
+            <div class="seam-frame-tag">HIMALAYAN RIDE · NEPAL</div>
           </div>
 
-          <!-- Floating Multi-Depth Detail Cards -->
+          <!-- Floating Multi-Depth Adventure Video Cards -->
           <div class="seam-float-card seam-float-card--a" data-speed="0.22">
-            <img src="./assets/fruits/tropical.png" alt="Ruby grapefruit and pineapple infusion" loading="lazy" />
-            <span>REAL FRUIT NOTES</span>
+            <video class="seam-video" src="./assets/xtreme_bike_ad1.mp4" autoplay muted loop playsinline
+              preload="metadata" aria-label="Xtreme high-altitude mountain bike action"></video>
+            <span>HIGH-ALTITUDE THRILL</span>
           </div>
 
           <div class="seam-float-card seam-float-card--b" data-speed="0.34">
-            <img src="./assets/fruits/green.png" alt="Crisp green apple infusion" loading="lazy" />
-            <span>SERVE AT 4°C</span>
+            <video class="seam-video" src="./assets/xtreme_bike_ad2.mp4" autoplay muted loop playsinline
+              preload="metadata" aria-label="Xtreme outdoor ridge adventure"></video>
+            <span>BORN FOR THE RIDGES</span>
           </div>
         </div>
       </div>
@@ -1197,40 +1149,67 @@
 
       <div class="fan-deck-stage">
         <article class="fan-card" data-fan-index="-3" style="--z: 7">
-          <img src="./assets/everest-card-mist.svg" alt="Himalayan morning altitude mist" loading="lazy" />
-          <div class="fan-card-cap"><span>01</span><strong>EVEREST BASE</strong></div>
+          <img src="./assets/creators/cr7-horaa.jpg" alt="CR7 Horaa — Nepali Esports Streamer &amp; Founder of Horaa Esports"
+            style="object-position: 36% 20%" loading="lazy" />
+          <div class="fan-card-cap">
+            <span>01 · STREAMER</span>
+            <strong>CR7 HORAA</strong>
+          </div>
         </article>
 
-        <article class="fan-card fan-card--fruit" data-fan-index="-2" style="--z: 8; --fan-tint: #0b5d36">
-          <img src="./assets/fruits/green.png" alt="Green Maniac orchard apple" loading="lazy" />
-          <div class="fan-card-cap"><span>02</span><strong>GREEN MANIAC</strong></div>
+        <article class="fan-card" data-fan-index="-2" style="--z: 8">
+          <img src="./assets/creators/anna-sharma.jpg" alt="Anna Sharma — Nepali Actress"
+            style="object-position: 50% 14%" loading="lazy" />
+          <div class="fan-card-cap">
+            <span>02 · CINEMA</span>
+            <strong>ANNA SHARMA</strong>
+          </div>
         </article>
 
-        <article class="fan-card fan-card--fruit" data-fan-index="-1" style="--z: 9; --fan-tint: #c44714">
-          <img src="./assets/fruits/tropical.png" alt="Tropical Punch sunset courts" loading="lazy" />
-          <div class="fan-card-cap"><span>03</span><strong>TROPICAL PUNCH</strong></div>
+        <article class="fan-card" data-fan-index="-1" style="--z: 9">
+          <img src="./assets/creators/rabindra-dhant.jpg" alt="Rabindra Dhant — Nepali MMA Champion"
+            style="object-position: 50% 18%" loading="lazy" />
+          <div class="fan-card-cap">
+            <span>03 · MMA CHAMPION</span>
+            <strong>RABINDRA DHANT</strong>
+          </div>
         </article>
 
         <!-- Center Hero Card (z: 10 on top) -->
         <article class="fan-card fan-card--center" data-fan-index="0" style="--z: 10">
-          <img src="./assets/everest-card-dawn.svg" alt="Xtreme Nepal golden-hour Everest flagship campaign"
-            loading="lazy" />
-          <div class="fan-card-cap"><span>04</span><strong>KATHMANDU · 8,848M</strong></div>
+          <img src="./assets/creators/rajesh-hamal.jpg" alt="Rajesh Hamal — Mahanayak of Nepali Cinema"
+            style="object-position: 68% 16%" loading="lazy" />
+          <div class="fan-card-cap">
+            <span>04 · MAHANAYAK</span>
+            <strong>RAJESH HAMAL</strong>
+          </div>
         </article>
 
-        <article class="fan-card fan-card--fruit" data-fan-index="1" style="--z: 9; --fan-tint: #4b1c7a">
-          <img src="./assets/fruits/shrek.png" alt="Shrek Attack night arenas" loading="lazy" />
-          <div class="fan-card-cap"><span>05</span><strong>SHREK ATTACK</strong></div>
+        <article class="fan-card" data-fan-index="1" style="--z: 9">
+          <img src="./assets/creators/dipendra-airee.jpg" alt="Dipendra Singh Airee — Nepal National Cricket Star"
+            style="object-position: 52% 18%" loading="lazy" />
+          <div class="fan-card-cap">
+            <span>05 · NEPAL CRICKET</span>
+            <strong>DIPENDRA S. AIREE</strong>
+          </div>
         </article>
 
-        <article class="fan-card fan-card--fruit" data-fan-index="2" style="--z: 8; --fan-tint: #8e0e3f">
-          <img src="./assets/fruits/rasp.png" alt="Rasp and Furious match nights" loading="lazy" />
-          <div class="fan-card-cap"><span>06</span><strong>RASP &amp; FURIOUS</strong></div>
+        <article class="fan-card" data-fan-index="2" style="--z: 8">
+          <img src="./assets/creators/surakshya-kc.jpg" alt="Surakshya KC — Nepali Motovlogger &amp; Rider"
+            style="object-position: 48% 14%" loading="lazy" />
+          <div class="fan-card-cap">
+            <span>06 · MOTOVLOGGER</span>
+            <strong>SURAKSHYA KC</strong>
+          </div>
         </article>
 
-        <article class="fan-card fan-card--fruit" data-fan-index="3" style="--z: 7; --fan-tint: #1b4d6e">
-          <img src="./assets/fruits/lite.png" alt="Xtremely Light glacial trails" loading="lazy" />
-          <div class="fan-card-cap"><span>07</span><strong>XTREMELY LIGHT</strong></div>
+        <article class="fan-card" data-fan-index="3" style="--z: 7">
+          <img src="./assets/creators/vzn.jpg" alt="VZN (Sajish Shrestha) — Nepali Music Artist &amp; Creator"
+            style="object-position: 48% 34%" loading="lazy" />
+          <div class="fan-card-cap">
+            <span>07 · MUSIC ARTIST</span>
+            <strong>VZN · SAJISH</strong>
+          </div>
         </article>
       </div>
 
@@ -1454,7 +1433,10 @@
           Agro Thai Foods Pvt. Ltd. &nbsp;—&nbsp; Kamaladi, Kathmandu, Nepal &nbsp;·&nbsp; High Caffeine Content — Serve
           At 4°C
         </p>
-        <p class="closing-bottom-right">AgroThai</p>
+        <p class="closing-bottom-right">
+          <img src="./assets/opt/atf.png" alt="ATF — Agro Thai Foods" class="footer-brand-logo" width="38" height="29"
+            loading="lazy" decoding="async" />
+        </p>
       </div>
     </footer>
   </main>
@@ -1501,7 +1483,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/main.js?v=31"></script>
+  <script type="module" src="./js/main.js?v=53"></script>
 </body>
 
 </html>

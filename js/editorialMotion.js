@@ -150,11 +150,11 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       }
     }
 
-    // 3. Section D 7-card parabolic fan deck progress (top 88% -> center 48%)
+    // 3. Section D 7-card parabolic fan deck progress (top 92% -> 16%)
     if (fanSection && !isMobile) {
       const rect = fanSection.getBoundingClientRect();
-      const startY = vh * 0.88;
-      const endY = vh * 0.18;
+      const startY = vh * 0.92;
+      const endY = vh * 0.16;
       state.fanTarget = prefersReduced ? 1 : clamp01((startY - rect.top) / Math.max(startY - endY, 1));
     }
   }
@@ -220,22 +220,23 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       if (initial || Math.abs(diff) > 0.0002) {
         state.fanSmooth = Math.abs(diff) < 0.0002 ? state.fanTarget : state.fanSmooth + diff * damp;
         const p = state.fanSmooth;
-        const spreadStep = Math.min(state.vw * 0.105, 170);
+        const spreadStep = Math.min(state.vw * 0.128, 255);
+        const archDepth = Math.min(state.vw * 0.022, 34);
 
         for (let i = 0; i < fanCards.length; i++) {
           const { el, index } = fanCards[i];
           const absI = Math.abs(index);
 
-          const startX = index * 24;
+          const startX = index * 28;
           const endX = index * spreadStep;
           const x = startX + (endX - startX) * p;
 
-          const startY = 90 + absI * 22;
-          const endY = absI * absI * 18;
+          const startY = 96 + absI * 24;
+          const endY = absI * absI * archDepth;
           const y = startY + (endY - startY) * p;
 
-          const startRot = index * 1.5;
-          const endRot = index * 7.5;
+          const startRot = index * 2.0;
+          const endRot = index * 10.5;
           const rot = startRot + (endRot - startRot) * p;
 
           const scale = 0.88 + 0.12 * p;

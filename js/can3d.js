@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /**
  * Agro Thai Foods — Authentic Xtreme Energy Drink Editions
@@ -582,10 +583,11 @@ export function isWebGLAvailable() {
     const testCanvas = document.createElement('canvas');
     testCanvas.width = 4;
     testCanvas.height = 4;
+    const opts = { alpha: true, antialias: false, failIfMajorPerformanceCaveat: false };
     const gl =
-      testCanvas.getContext('webgl2', { alpha: true, antialias: false }) ||
-      testCanvas.getContext('webgl', { alpha: true, antialias: false }) ||
-      testCanvas.getContext('experimental-webgl', { alpha: true, antialias: false });
+      testCanvas.getContext('webgl2', opts) ||
+      testCanvas.getContext('webgl', opts) ||
+      testCanvas.getContext('experimental-webgl', opts);
     if (!gl || gl.isContextLost()) {
       _webglSupportCache = false;
       return false;
@@ -602,19 +604,41 @@ export function isWebGLAvailable() {
     const isSoftware = /swiftshader|llvmpipe|software|basic render|mesa offscreen|lavapipe/i.test(rendererStr);
     _gpuProfileCache = { isSoftware, renderer: rendererStr };
 
-    // Verify basic clear + pixel readback works (catches broken/stubbed Linux GPU contexts)
-    gl.clearColor(0.2, 0.8, 0.4, 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    const px = new Uint8Array(4);
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
-    const ok = px[1] > 100 && px[3] > 200;
+    // Do NOT call gl.readPixels() here — privacy browsers (e.g. Brave Shields) block/zero
+    // readPixels for fingerprinting protection even when WebGL 3D rendering works normally.
     const lose = gl.getExtension('WEBGL_lose_context');
     if (lose) lose.loseContext();
-    _webglSupportCache = ok;
-    return ok;
+    _webglSupportCache = true;
+    return true;
   } catch {
     _webglSupportCache = false;
     return false;
+  }
+}
+
+function createResilientWebGLRenderer(canvas, gpu) {
+  try {
+    return new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: !gpu.isSoftware,
+      stencil: false,
+      depth: true,
+      powerPreference: gpu.isSoftware ? 'default' : 'high-performance',
+      failIfMajorPerformanceCaveat: false,
+      preserveDrawingBuffer: false,
+    });
+  } catch {
+    return new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: false,
+      stencil: false,
+      depth: true,
+      powerPreference: 'default',
+      failIfMajorPerformanceCaveat: false,
+      preserveDrawingBuffer: false,
+    });
   }
 }
 
@@ -622,25 +646,34 @@ export function isWebGLAvailable() {
  * Lightweight 3-light studio rig (Hemisphere + Warm Key + Flavor/Glacial Rim).
  * ~60% less per-fragment PBR lighting math than a 7-light rig while keeping crisp metallic sheen.
  */
-function addAlpineStudioLights(scene, mode = 'alpine', initialEdition = 'classic') {
+function addAlpineStudioLights(scene, mode = 'alpine', _initialEdition = 'classic', renderer = null) {
   const isAlpine = mode === 'alpine';
-  const ed = EDITIONS[initialEdition] || EDITIONS.classic;
 
-  const hemi = new THREE.HemisphereLight(
-    isAlpine ? 0xeaf5fc : 0xe0eaf5,
-    isAlpine ? 0x7c95a6 : 0x2a3140,
-    isAlpine ? 1.85 : 1.45
-  );
+  if (renderer) {
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+      if ('environmentIntensity' in scene) {
+        scene.environmentIntensity = isAlpine ? 0.42 : 0.48;
+      }
+      pmrem.dispose();
+    } catch {
+      // Fallback gracefully to direct studio lights
+    }
+  }
+
+  // High-contrast neutral studio lighting: deep dark bounce for rich cylindrical shading,
+  // focused key light for crisp highlights, and tight back-rim for edge definition.
+  const hemi = new THREE.HemisphereLight(0xf5f8ff, 0x161c26, isAlpine ? 0.30 : 0.24);
   scene.add(hemi);
 
-  // Warm Himalayan sunlight key from upper-left
-  const keyLight = new THREE.DirectionalLight(0xfff2dc, isAlpine ? 2.75 : 2.65);
-  keyLight.position.set(-5.5, 7.5, 8.5);
+  const keyLight = new THREE.DirectionalLight(0xffffff, isAlpine ? 1.35 : 1.30);
+  keyLight.position.set(-4.5, 6.0, 7.5);
   scene.add(keyLight);
 
-  // Crisp flavor-tinted rim light from right-back (replaces 4 extra directional/point lights!)
-  const rimLight = new THREE.DirectionalLight(new THREE.Color(ed.studioGlow), isAlpine ? 2.15 : 2.35);
-  rimLight.position.set(7.5, 2.8, -3.5);
+  const rimLight = new THREE.DirectionalLight(0xffffff, isAlpine ? 0.85 : 0.95);
+  rimLight.position.set(6.5, 2.5, -5.0);
   scene.add(rimLight);
 
   return { rimLight };
@@ -946,25 +979,59 @@ function skinLoadedCanModel(root, initialEdition = 'classic') {
  */
 const gltfLoader = new GLTFLoader();
 
-export async function loadNormalizedGLB(url) {
-  const gltf = await gltfLoader.loadAsync(url);
-  const model = gltf.scene;
-  const wrapper = new THREE.Group();
+const FLAVOR_MATERIAL_RULES = [
+  { key: 'lite', test: /xtremely[_\s-]*light/i },
+  { key: 'shrek', test: /shrek[_\s-]*attack/i },
+  { key: 'rasp', test: /rasp.*fur/i },
+  { key: 'tropical', test: /tropical[_\s-]*punch/i },
+  { key: 'green', test: /green[_\s-]*maniac/i },
+  { key: 'classic', test: /classic/i },
+];
 
-  // Hide any WhatsApp decal before computing tight can bounds
-  model.traverse((child) => {
-    const n = `${child.name || ''} ${child.parent?.name || ''}`.toLowerCase();
-    if (n.includes('whatsapp')) child.visible = false;
+const FLAVOR_GLB_FILES = {
+  lite: './assets/can/Xtremely_light.glb',
+  green: './assets/can/green_maniac.glb',
+  tropical: './assets/can/tropical_punch.glb',
+  rasp: './assets/can/rasp_furious.glb',
+  shrek: './assets/can/shrek_attack.glb',
+  classic: './assets/can/Xtreme_classic.glb',
+};
+
+function detectEditionFromObject(obj) {
+  let found = null;
+  obj.traverse((child) => {
+    if (found || !child.isMesh) return;
+    const mats = Array.isArray(child.material) ? child.material : [child.material];
+    for (const m of mats) {
+      const mName = m?.name || '';
+      for (const rule of FLAVOR_MATERIAL_RULES) {
+        if (rule.test.test(mName)) {
+          found = rule.key;
+          return;
+        }
+      }
+    }
   });
+  return found;
+}
 
-  model.updateMatrixWorld(true);
+function normalizeSingleCanNode(sourceNode, targetHeight = 3.74) {
+  const wrapper = new THREE.Group();
+  const inner = new THREE.Group();
+  const clone = sourceNode.clone(true);
+
+  // Remove Blender scene row-offset translation while keeping upright orientation, scale, and baked materials untouched
+  clone.position.set(0, 0, 0);
+  inner.add(clone);
+  inner.updateMatrixWorld(true);
+
   const box = new THREE.Box3();
-  model.traverse((child) => {
+  inner.traverse((child) => {
     if (child.isMesh && child.visible) {
       box.expandByObject(child);
     }
   });
-  if (box.isEmpty()) box.setFromObject(model);
+  if (box.isEmpty()) box.setFromObject(inner);
 
   const size = new THREE.Vector3();
   const center = new THREE.Vector3();
@@ -972,28 +1039,138 @@ export async function loadNormalizedGLB(url) {
   box.getCenter(center);
 
   const maxH = Math.max(size.y, 0.001);
-  const diamXZ = Math.max(size.x, size.z, 0.001);
-  const scaleY = 3.69 / maxH;
-  // Give the can authentic, bold 330ml energy-drink girth (~1.92 diameter for 3.69 height)
-  // instead of a skinny perfume-bottle aspect ratio.
-  const scaleXZ = Math.max(scaleY, 1.92 / diamXZ);
-  model.scale.set(scaleXZ, scaleY, scaleXZ);
-  model.position.set(-center.x * scaleXZ, -center.y * scaleY, -center.z * scaleXZ);
+  const uniformScale = targetHeight / maxH;
+  inner.scale.setScalar(uniformScale);
+  inner.position.set(
+    -center.x * uniformScale,
+    -center.y * uniformScale,
+    -center.z * uniformScale
+  );
 
-  wrapper.add(model);
+  wrapper.add(inner);
+  // Align Blender export's ~43° yaw so the front XTREME logo faces directly toward the viewer (+Z)
+  wrapper.rotation.y = -0.75;
   return wrapper;
 }
 
 /**
- * Checks for a local downloaded 3D can model (.gltf folder or .glb file).
- * Supports Sketchfab multi-file exports (scene.gltf + scene.bin + textures/).
+ * Loads the baked 3D flavor .glb files from ./assets/can/ completely as-is
+ * without modifying any textures, UVs, or material colors.
+ * Prioritizes Xtreme_classic.glb FIRST so Classic Xtreme renders immediately on load,
+ * then streams any remaining flavors (like Rasp & Furious) in the background via onExtraModel.
+ */
+export async function loadFlavorCanPack(onExtraModel = null) {
+  const modelsByEdition = {};
+
+  const extractFromScene = (scene, isClassicPack = false) => {
+    scene.updateMatrixWorld(true);
+    const candidates = scene.children.length > 1 ? scene.children : [scene];
+
+    for (let i = 0; i < candidates.length; i++) {
+      const node = candidates[i];
+      if (isClassicPack) {
+        // Inside Xtreme_classic.glb, Node 2 (Material.002A / WhatsApp texture) is Xtreme Classic
+        let isClassicNode = false;
+        node.traverse((child) => {
+          if (isClassicNode || !child.isMesh) return;
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          for (const m of mats) {
+            const mName = m?.name || '';
+            const texName = m?.map?.name || '';
+            if (/classic|material\.002a/i.test(mName) || /classic|whatsapp/i.test(texName)) {
+              isClassicNode = true;
+              return;
+            }
+          }
+        });
+        if (isClassicNode || candidates.length === 1) {
+          if (!modelsByEdition.classic) {
+            modelsByEdition.classic = normalizeSingleCanNode(node);
+          }
+          continue;
+        }
+      }
+
+      const detectedKey = detectEditionFromObject(node);
+      if (detectedKey && !modelsByEdition[detectedKey]) {
+        modelsByEdition[detectedKey] = normalizeSingleCanNode(node);
+      }
+    }
+  };
+
+  // 1. Load Xtreme_classic.glb FIRST (contains Classic + Green, Tropical, Shrek, Light!)
+  try {
+    const head = await fetch(FLAVOR_GLB_FILES.classic, { method: 'HEAD' });
+    if (head.ok) {
+      const gltf = await gltfLoader.loadAsync(FLAVOR_GLB_FILES.classic);
+      extractFromScene(gltf.scene, true);
+    }
+  } catch {
+    // Fallback to green_maniac.glb below if Xtreme_classic.glb unavailable
+  }
+
+  // 2. Load remaining flavors (e.g. Rasp & Furious) in background if Classic already loaded,
+  //    or synchronously if Xtreme_classic.glb wasn't available.
+  const loadRemaining = async () => {
+    const missing = EDITION_ORDER.filter((k) => !modelsByEdition[k] && k !== 'classic');
+    if (!missing.length) return;
+    const secondaryUrls = [
+      FLAVOR_GLB_FILES.rasp,
+      FLAVOR_GLB_FILES.green,
+      FLAVOR_GLB_FILES.tropical,
+      FLAVOR_GLB_FILES.lite,
+    ];
+    for (const url of secondaryUrls) {
+      if (!EDITION_ORDER.some((k) => !modelsByEdition[k] && k !== 'classic')) break;
+      try {
+        const head = await fetch(url, { method: 'HEAD' });
+        if (!head.ok) continue;
+        const gltf = await gltfLoader.loadAsync(url);
+        const beforeKeys = new Set(Object.keys(modelsByEdition));
+        extractFromScene(gltf.scene, false);
+        if (typeof onExtraModel === 'function') {
+          for (const [k, group] of Object.entries(modelsByEdition)) {
+            if (!beforeKeys.has(k)) onExtraModel(k, group);
+          }
+        }
+        break;
+      } catch {
+        // Try next secondary pack
+      }
+    }
+  };
+
+  if (modelsByEdition.classic) {
+    // Non-blocking background load for Rasp & Furious so Classic appears immediately!
+    loadRemaining();
+  } else {
+    await loadRemaining();
+  }
+
+  return Object.keys(modelsByEdition).length > 0 ? modelsByEdition : null;
+}
+
+export async function loadNormalizedGLB(url) {
+  const gltf = await gltfLoader.loadAsync(url);
+  const model = gltf.scene;
+
+  // If a user drops a multi-can flavor pack GLB, isolate the first flavor can
+  const targetNode = model.children.length > 1 && detectEditionFromObject(model.children[0])
+    ? model.children[0]
+    : model;
+
+  return normalizeSingleCanNode(targetNode, 3.74);
+}
+
+/**
+ * Checks for a local downloaded 3D flavor can model (.glb) in ./assets/can/.
  */
 export async function probeDefaultGLB() {
   const candidates = [
-    './assets/can/scene.gltf',
-    './assets/monster_energy_drink_can/scene.gltf',
-    './monster_energy_drink_can/scene.gltf',
-    './assets/can.glb',
+    './assets/can/green_maniac.glb',
+    './assets/can/tropical_punch.glb',
+    './assets/can/rasp_furious.glb',
+    './assets/can/Xtremely_light.glb',
   ];
   for (const url of candidates) {
     try {
@@ -1050,21 +1227,14 @@ export class HeroEverestCan {
     this.gpu = gpu;
 
     this.currentEdition = initialEdition;
-    this.renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: !gpu.isSoftware,
-      stencil: false,
-      depth: true,
-      powerPreference: 'high-performance',
-      preserveDrawingBuffer: false,
-    });
-    this.renderer.setPixelRatio(gpu.isSoftware ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.5));
-    this.renderer.toneMapping = gpu.isSoftware ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = gpu.isSoftware ? 1.0 : 1.18;
+    this.renderer = createResilientWebGLRenderer(canvas, gpu);
+    this.renderer.setPixelRatio(gpu.isSoftware ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 0.88;
 
     this.scene = new THREE.Scene();
-    const { rimLight } = addAlpineStudioLights(this.scene, 'alpine', initialEdition);
+    const { rimLight } = addAlpineStudioLights(this.scene, 'alpine', initialEdition, this.renderer);
     this.flavorRimLight = rimLight;
     this.targetRimColor = rimLight.color.clone();
 
@@ -1072,9 +1242,8 @@ export class HeroEverestCan {
     this.camera.position.set(0, 0.15, 11.2);
 
     this.pivot = new THREE.Group();
-    this.can = buildProceduralCan(initialEdition);
-    this.activeModel = this.can.root;
-    this.pivot.add(this.activeModel);
+    this.can = null;
+    this.activeModel = null;
     this.scene.add(this.pivot);
 
     this.scrollProgress = 0;
@@ -1148,11 +1317,53 @@ export class HeroEverestCan {
     }
   }
 
-  setCustomModel(glbGroup, editionKey = this.currentEdition) {
+  setFlavorModels(modelsByEdition, editionKey = this.currentEdition) {
+    if (!modelsByEdition || !Object.keys(modelsByEdition).length) return;
+    if (this.activeModel) this.pivot.remove(this.activeModel);
+
+    const packRoot = new THREE.Group();
+    const entries = new Map();
+    for (const [key, group] of Object.entries(modelsByEdition)) {
+      const cloned = group.clone(true);
+      cloned.visible = key === editionKey;
+      packRoot.add(cloned);
+      entries.set(key, cloned);
+    }
+
+    const fallbackModel = entries.get('classic') || entries.values().next().value;
+    if (!entries.has(editionKey) && fallbackModel) {
+      fallbackModel.visible = true;
+    }
+
+    packRoot.userData.entries = entries;
+    packRoot.userData.applyEdition = (nextKey) => {
+      const target = entries.get(nextKey) || fallbackModel;
+      entries.forEach((m) => {
+        m.visible = m === target;
+      });
+    };
+
+    this.activeModel = packRoot;
+    this.pivot.add(this.activeModel);
+  }
+
+  addFlavorModel(key, group) {
+    if (!group || !this.activeModel?.userData?.entries) return;
+    const entries = this.activeModel.userData.entries;
+    if (entries.has(key)) return;
+    const cloned = group.clone(true);
+    cloned.visible = key === this.currentEdition;
+    this.activeModel.add(cloned);
+    entries.set(key, cloned);
+    if (key === this.currentEdition) {
+      this.activeModel.userData.applyEdition?.(key);
+    }
+  }
+
+  setCustomModel(glbGroup) {
     if (!glbGroup) return;
-    this.pivot.remove(this.activeModel);
+    if (this.activeModel) this.pivot.remove(this.activeModel);
     this.activeModel = glbGroup.clone(true);
-    skinLoadedCanModel(this.activeModel, editionKey);
     this.pivot.add(this.activeModel);
     this.spinPulse += Math.PI * 2;
   }
@@ -1188,17 +1399,13 @@ export class HeroEverestCan {
 
   _applyEditionNow(key) {
     this.currentEdition = key;
-    this.can.setEdition(key);
+    this.can?.setEdition?.(key);
     this.activeModel?.userData?.applyEdition?.(key);
   }
 
   setEdition(key, dir = 1) {
-    const ed = EDITIONS[key] || EDITIONS.classic;
-    this.targetRimColor.set(ed.studioGlow);
-
     if (this.reducedMotion || !this.isVisible) {
       this._applyEditionNow(key);
-      if (this.flavorRimLight) this.flavorRimLight.color.copy(this.targetRimColor);
       this.flavorAnim.active = false;
       this.flavorAnim.rotOffset = 0;
       this.flavorAnim.liftOffset = 0;
@@ -1206,7 +1413,7 @@ export class HeroEverestCan {
       return;
     }
 
-    // Smooth 0.85s 360° Backface Spin-Reveal (swaps wrap at ~45% when facing away)
+    // Smooth 0.85s 360° Backface Spin-Reveal (swaps model at ~45% when facing away)
     this.flavorAnim.active = true;
     this.flavorAnim.elapsed = 0;
     this.flavorAnim.duration = 0.85;
@@ -1337,21 +1544,14 @@ export class StudioTurntableCan {
     this.gpu = gpu;
 
     this.currentEdition = initialEdition;
-    this.renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: !gpu.isSoftware,
-      stencil: false,
-      depth: true,
-      powerPreference: 'high-performance',
-      preserveDrawingBuffer: false,
-    });
-    this.renderer.setPixelRatio(gpu.isSoftware ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.5));
-    this.renderer.toneMapping = gpu.isSoftware ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = gpu.isSoftware ? 1.0 : 1.15;
+    this.renderer = createResilientWebGLRenderer(canvas, gpu);
+    this.renderer.setPixelRatio(gpu.isSoftware ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 0.88;
 
     this.scene = new THREE.Scene();
-    const { rimLight } = addAlpineStudioLights(this.scene, 'studio', initialEdition);
+    const { rimLight } = addAlpineStudioLights(this.scene, 'studio', initialEdition, this.renderer);
     this.accentLight = rimLight;
     this.targetRimColor = rimLight.color.clone();
 
@@ -1360,9 +1560,8 @@ export class StudioTurntableCan {
 
     this.pivot = new THREE.Group();
     this.pivot.scale.setScalar(1.0);
-    this.can = buildProceduralCan(initialEdition);
-    this.activeModel = this.can.root;
-    this.pivot.add(this.activeModel);
+    this.can = null;
+    this.activeModel = null;
     this.scene.add(this.pivot);
 
     this.isDragging = false;
@@ -1446,11 +1645,55 @@ export class StudioTurntableCan {
     dragSurface.addEventListener('pointercancel', endDrag);
   }
 
-  setCustomModel(glbGroup, editionKey = this.currentEdition) {
+  setFlavorModels(modelsByEdition, editionKey = this.currentEdition) {
+    if (!modelsByEdition || !Object.keys(modelsByEdition).length) return;
+    if (this.activeModel) this.pivot.remove(this.activeModel);
+
+    const packRoot = new THREE.Group();
+    const entries = new Map();
+    for (const [key, group] of Object.entries(modelsByEdition)) {
+      const cloned = group.clone(true);
+      cloned.visible = key === editionKey;
+      packRoot.add(cloned);
+      entries.set(key, cloned);
+    }
+
+    const fallbackModel = entries.get('classic') || entries.values().next().value;
+    if (!entries.has(editionKey) && fallbackModel) {
+      fallbackModel.visible = true;
+    }
+
+    packRoot.userData.entries = entries;
+    packRoot.userData.applyEdition = (nextKey) => {
+      const target = entries.get(nextKey) || fallbackModel;
+      entries.forEach((m) => {
+        m.visible = m === target;
+      });
+    };
+
+    this.activeModel = packRoot;
+    this.pivot.add(this.activeModel);
+    this.precompile();
+  }
+
+  addFlavorModel(key, group) {
+    if (!group || !this.activeModel?.userData?.entries) return;
+    const entries = this.activeModel.userData.entries;
+    if (entries.has(key)) return;
+    const cloned = group.clone(true);
+    cloned.visible = key === this.currentEdition;
+    this.activeModel.add(cloned);
+    entries.set(key, cloned);
+    if (key === this.currentEdition) {
+      this.activeModel.userData.applyEdition?.(key);
+    }
+    this.precompile();
+  }
+
+  setCustomModel(glbGroup) {
     if (!glbGroup) return;
-    this.pivot.remove(this.activeModel);
+    if (this.activeModel) this.pivot.remove(this.activeModel);
     this.activeModel = glbGroup.clone(true);
-    skinLoadedCanModel(this.activeModel, editionKey);
     this.pivot.add(this.activeModel);
     this.velocityY = 0.18;
     this.precompile();
@@ -1468,17 +1711,13 @@ export class StudioTurntableCan {
 
   _applyEditionNow(key) {
     this.currentEdition = key;
-    this.can.setEdition(key);
+    this.can?.setEdition?.(key);
     this.activeModel?.userData?.applyEdition?.(key);
   }
 
   setEdition(key, dir = 1) {
-    const ed = EDITIONS[key] || EDITIONS.classic;
-    this.targetRimColor.set(ed.studioGlow);
-
     if (this.reducedMotion || !this.isVisible) {
       this._applyEditionNow(key);
-      if (this.accentLight) this.accentLight.color.copy(this.targetRimColor);
       this.flavorAnim.active = false;
       this.flavorAnim.rotOffset = 0;
       this.flavorAnim.liftOffset = 0;
@@ -1486,7 +1725,7 @@ export class StudioTurntableCan {
       return;
     }
 
-    // Smooth 0.85s 360° Backface Spin-Reveal (swaps wrap at ~45% when facing away)
+    // Smooth 0.85s 360° Backface Spin-Reveal (swaps model at ~45% when facing away)
     this.flavorAnim.active = true;
     this.flavorAnim.elapsed = 0;
     this.flavorAnim.duration = 0.85;
@@ -1582,15 +1821,142 @@ export class StudioTurntableCan {
 /**
  * ============================================================================
  * 60FPS 2D CANVAS 3D-PROJECTED CYLINDER FALLBACK
- * Activates automatically if a visitor's browser has WebGL disabled or blocked
- * (e.g. Brave Linux GPU blocklist or Strict Shields). Uses the exact same
- * 2048x1024 Agro Thai / Xtreme label artwork with real-time cylindrical UV
- * wrapping, brushed aluminum shoulder/rim, pull-tab, and specular highlights.
+ * Activates automatically if a visitor's browser has WebGL completely disabled
+ * (e.g. Brave Linux GPU blocklist, Hardware Acceleration off, or Strict Shields).
+ * Extracts the design team's actual baked flavor PNG labels directly from the
+ * .glb binary (zero WebGL required!) so every browser shows the real new cans.
  * ============================================================================
  */
+const baked2DLabelCache = new Map();
+let _baked2DLabelsPromise = null;
+
+function matchImageNameToEdition(name = '') {
+  for (const rule of FLAVOR_MATERIAL_RULES) {
+    if (rule.test.test(name)) return rule.key;
+  }
+  return null;
+}
+
+export function loadBaked2DLabelsFromGLB() {
+  if (_baked2DLabelsPromise) return _baked2DLabelsPromise;
+  _baked2DLabelsPromise = (async () => {
+    const candidates = [
+      './assets/can/green_maniac.glb',
+      './assets/can/tropical_punch.glb',
+      './assets/can/rasp_furious.glb',
+      './assets/can/Xtremely_light.glb',
+    ];
+    let buffer = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          buffer = await res.arrayBuffer();
+          break;
+        }
+      } catch {
+        // Try next candidate
+      }
+    }
+    if (!buffer || buffer.byteLength < 20) return baked2DLabelCache;
+
+    const view = new DataView(buffer);
+    const jsonLen = view.getUint32(12, true);
+    const jsonText = new TextDecoder('utf-8').decode(new Uint8Array(buffer, 20, jsonLen));
+    const gltf = JSON.parse(jsonText);
+
+    const binHeaderOffset = 20 + jsonLen;
+    if (binHeaderOffset + 8 > buffer.byteLength) return baked2DLabelCache;
+    const binStart = binHeaderOffset + 8;
+    const bvs = gltf.bufferViews || [];
+
+    const tasks = (gltf.images || []).map(async (img) => {
+      const key = matchImageNameToEdition(img.name || '');
+      if (!key || baked2DLabelCache.has(key) || img.bufferView == null) return;
+      const bv = bvs[img.bufferView];
+      if (!bv) return;
+      const byteOffset = binStart + (bv.byteOffset || 0);
+      const bytes = new Uint8Array(buffer, byteOffset, bv.byteLength);
+      const blob = new Blob([bytes], { type: img.mimeType || 'image/png' });
+      const blobUrl = URL.createObjectURL(blob);
+      try {
+        const el = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = blobUrl;
+        });
+        const targetW = 1024;
+        const targetH = Math.max(256, Math.round((el.naturalHeight / Math.max(el.naturalWidth, 1)) * targetW));
+        const c = document.createElement('canvas');
+        c.width = targetW;
+        c.height = targetH;
+        c.getContext('2d').drawImage(el, 0, 0, targetW, targetH);
+        baked2DLabelCache.set(key, c);
+      } finally {
+        URL.revokeObjectURL(blobUrl);
+      }
+    });
+
+    await Promise.all(tasks);
+
+    // Also extract the baked Classic label from Xtreme_classic.glb if present
+    if (!baked2DLabelCache.has('classic')) {
+      try {
+        const cres = await fetch('./assets/can/Xtreme_classic.glb');
+        if (cres.ok) {
+          const cbuf = await cres.arrayBuffer();
+          const cview = new DataView(cbuf);
+          const cjlen = cview.getUint32(12, true);
+          const cgltf = JSON.parse(new TextDecoder('utf-8').decode(new Uint8Array(cbuf, 20, cjlen)));
+          const cbinStart = 20 + cjlen + 8;
+          const cbvs = cgltf.bufferViews || [];
+          const cimg = (cgltf.images || []).find((im) => /classic|whatsapp/i.test(im.name || ''));
+          if (cimg && cimg.bufferView != null && cbvs[cimg.bufferView]) {
+            const bv = cbvs[cimg.bufferView];
+            const blob = new Blob([new Uint8Array(cbuf, cbinStart + (bv.byteOffset || 0), bv.byteLength)], {
+              type: cimg.mimeType || 'image/jpeg',
+            });
+            const blobUrl = URL.createObjectURL(blob);
+            try {
+              const el = await new Promise((resolve, reject) => {
+                const im = new Image();
+                im.onload = () => resolve(im);
+                im.onerror = reject;
+                im.src = blobUrl;
+              });
+              const targetW = 1024;
+              const targetH = Math.max(256, Math.round((el.naturalHeight / Math.max(el.naturalWidth, 1)) * targetW));
+              const c = document.createElement('canvas');
+              c.width = targetW;
+              c.height = targetH;
+              c.getContext('2d').drawImage(el, 0, 0, targetW, targetH);
+              baked2DLabelCache.set('classic', c);
+            } finally {
+              URL.revokeObjectURL(blobUrl);
+            }
+          }
+        }
+      } catch {
+        // Ignore if Xtreme_classic.glb unavailable
+      }
+    }
+
+    return baked2DLabelCache;
+  })().catch((err) => {
+    console.warn('Could not extract 2D fallback labels from GLB:', err);
+    return baked2DLabelCache;
+  });
+  return _baked2DLabelsPromise;
+}
+
 function draw3DCan2D(ctx, cx, cy, canW, canH, rotY, tiltZ, editionKey) {
-  const ed = EDITIONS[editionKey] || EDITIONS.classic;
-  const labelCanvas = getCanTextures(editionKey).colorCanvas;
+  const labelCanvas =
+    baked2DLabelCache.get(editionKey) ||
+    baked2DLabelCache.get('green') ||
+    baked2DLabelCache.get('lite') ||
+    baked2DLabelCache.values().next().value;
+  if (!labelCanvas) return;
   const texW = labelCanvas.width;
   const texH = labelCanvas.height;
 
@@ -1708,8 +2074,8 @@ function draw3DCan2D(ctx, cx, cy, canW, canH, rotY, tiltZ, editionKey) {
   ctx.ellipse(0, lidY + 1, rimW * 0.84, rimRy * 0.72, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Edition-matched metallic pull-tab on lid
-  ctx.fillStyle = ed.foilPrimary;
+  // Brushed metallic aluminum pull-tab on lid
+  ctx.fillStyle = '#d4dce4';
   ctx.beginPath();
   ctx.ellipse(Math.sin(rotY) * rimW * 0.16, lidY + 1, rimW * 0.24, rimRy * 0.36, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -1728,6 +2094,7 @@ class HeroCan2DFallback {
     this.canvas = replaceCanvasFor2D(canvas);
     this.ctx = this.canvas.getContext('2d');
     this.isFallback2D = true;
+    loadBaked2DLabelsFromGLB();
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.currentEdition = initialEdition;
     this.scrollProgress = 0;
@@ -1841,6 +2208,8 @@ class HeroCan2DFallback {
     return this.nozzlePos;
   }
 
+  setFlavorModels() {}
+  addFlavorModel() {}
   setCustomModel() {}
 
   setVisible(visible) {
@@ -1939,6 +2308,7 @@ class StudioCan2DFallback {
     this.canvas = replaceCanvasFor2D(canvas);
     this.ctx = this.canvas.getContext('2d');
     this.isFallback2D = true;
+    loadBaked2DLabelsFromGLB();
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.currentEdition = initialEdition;
     this.isDragging = false;
@@ -2052,6 +2422,8 @@ class StudioCan2DFallback {
     };
   }
 
+  setFlavorModels() {}
+  addFlavorModel() {}
   setCustomModel() {}
 
   setVisible(visible) {

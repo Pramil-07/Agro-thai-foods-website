@@ -4,13 +4,14 @@ import {
   createHeroCan,
   createStudioCan,
   isWebGLAvailable,
+  loadFlavorCanPack,
   loadNormalizedGLB,
-  prewarmEditionTextures,
   probeDefaultGLB,
-} from './can3d.js?v=31';
-import { CanBlastEngine } from './blast.js?v=20';
-import { FlavorStageTransition } from './flavorObjects.js?v=24';
-import { initEditorialMotion } from './editorialMotion.js?v=20';
+} from './can3d.js?v=39';
+import { CanBlastEngine } from './blast.js?v=21';
+import { MountainLightningEngine } from './lightning.js?v=8';
+import { FlavorStageTransition } from './flavorObjects.js?v=25';
+import { initEditorialMotion } from './editorialMotion.js?v=21';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,28 +30,95 @@ async function init() {
     activeEdition: 'classic',
     caseItems: new Map(),
   };
+  document.body.dataset.edition = state.activeEdition;
 
   // --- 1. Initialize Hardened 3D Can Renderers (WebGL + Automatic 2D Cylindrical Fallback) ---
   const heroCanvasEl = document.getElementById('hero-can-canvas');
+  const heroLightningCanvasEl = document.getElementById('hero-lightning-canvas');
   const studioCanvasEl = document.getElementById('studio-can-canvas');
   const studioBlastCanvasEl = document.getElementById('studio-blast-canvas');
   const studioCard = document.getElementById('studio-card');
   const studioColorWave = document.getElementById('studio-color-wave');
   const studioBgTitle = document.getElementById('studio-bg-title');
   const studioSubtitlePill = document.getElementById('studio-subtitle-pill');
-  const blastStampEl = document.getElementById('blast-stamp');
   const flavorShockwave = document.getElementById('flavor-shockwave');
   const heroShockRing = document.getElementById('hero-shock-ring');
   let heroCan = null;
+  let heroLightning = null;
   let studioCan = null;
   let studioBlastEngine = null;
   let loadedExternalGLB = null;
+  let loadedFlavorPack = null;
+
+  const heroAudioToggleBtn = document.getElementById('hero-audio-toggle');
+  const heroAudioIconEl = heroAudioToggleBtn?.querySelector('.hero-audio-icon') || null;
+  const heroAudioLabelEl = heroAudioToggleBtn?.querySelector('.hero-audio-label') || null;
+  const heroAudioPromptEl = document.getElementById('hero-audio-prompt');
+  const heroAudioAllowBtn = document.getElementById('hero-audio-allow');
+  const heroAudioDismissBtn = document.getElementById('hero-audio-dismiss');
+
+  function dismissAudioPrompt() {
+    if (!heroAudioPromptEl) return;
+    heroAudioPromptEl.classList.remove('is-visible');
+    heroAudioPromptEl.classList.add('is-dismissed');
+  }
+
+  function updateAudioToggleUI(mode) {
+    if (!heroAudioToggleBtn) return;
+    const isAudible = mode === 'on';
+    heroAudioToggleBtn.classList.toggle('is-muted', !isAudible);
+    heroAudioToggleBtn.setAttribute('aria-pressed', String(!isAudible));
+    if (isAudible) {
+      heroAudioToggleBtn.setAttribute('aria-label', 'Mute thunder sound');
+      if (heroAudioIconEl) heroAudioIconEl.textContent = '🔊';
+      if (heroAudioLabelEl) heroAudioLabelEl.textContent = 'Sound On';
+    } else {
+      heroAudioToggleBtn.setAttribute('aria-label', 'Enable thunder sound');
+      if (heroAudioIconEl) heroAudioIconEl.textContent = '🔇';
+      if (heroAudioLabelEl) heroAudioLabelEl.textContent = 'Muted';
+    }
+  }
 
   try {
     if (heroCanvasEl) heroCan = createHeroCan(heroCanvasEl, state.activeEdition);
+    if (heroLightningCanvasEl) {
+      heroLightning = new MountainLightningEngine(
+        heroLightningCanvasEl,
+        state.activeEdition,
+        updateAudioToggleUI
+      );
+    }
     if (studioBlastCanvasEl) studioBlastEngine = new CanBlastEngine(studioBlastCanvasEl, state.activeEdition);
   } catch (err) {
     console.error('Hero 3D initialization error:', err);
+  }
+
+  if (heroAudioToggleBtn && heroLightning) {
+    heroAudioToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissAudioPrompt();
+      heroLightning.toggleMute();
+    });
+  }
+
+  if (heroAudioPromptEl && heroLightning && !prefersReducedMotion) {
+    setTimeout(() => {
+      if (!heroAudioPromptEl.classList.contains('is-dismissed')) {
+        heroAudioPromptEl.classList.add('is-visible');
+      }
+    }, 650);
+
+    heroAudioAllowBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissAudioPrompt();
+      heroLightning.setMuted(false);
+    });
+
+    heroAudioDismissBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissAudioPrompt();
+      heroLightning.setMuted(true);
+    });
   }
 
   function ensureStudioCan() {
@@ -59,6 +127,8 @@ async function init() {
       studioCan = createStudioCan(studioCanvasEl, state.activeEdition);
       if (loadedExternalGLB) {
         studioCan.setCustomModel(loadedExternalGLB, state.activeEdition);
+      } else if (loadedFlavorPack) {
+        studioCan.setFlavorModels(loadedFlavorPack, state.activeEdition);
       } else {
         studioCan.precompile?.();
       }
@@ -68,11 +138,9 @@ async function init() {
     }
   }
 
-  // Pre-warm flavor wrap textures & pre-compile studio shaders shortly after load
-  // so scrolling to the 3D Lab or switching flavors has ZERO main-thread freeze.
+  // Pre-compile studio renderer shortly after load so scrolling to the 3D Lab has zero freeze.
   setTimeout(() => {
     ensureStudioCan();
-    prewarmEditionTextures(state.activeEdition);
   }, 800);
 
   window.__agroDebug = {
@@ -86,12 +154,13 @@ async function init() {
         heroVisible: heroCan?.isVisible,
         heroIntro: heroCan?.introProgress,
         heroCanvasSize: heroCan?.canvas ? [heroCan.canvas.width, heroCan.canvas.height] : null,
+        loadedFlavors: loadedFlavorPack ? Object.keys(loadedFlavorPack) : [],
         glContext: gl ? (gl.isContextLost() ? 'lost' : gl.getParameter(gl.RENDERER)) : 'fallback-2d',
       };
     },
   };
 
-  // Auto-load ./assets/can/scene.gltf (or .glb) on hardware GPUs (software renderers keep the fast 1.2k-tri procedural can)
+  // Auto-load actual 3D flavor .glb files from ./assets/can/
   async function applyExternalGLB(url) {
     if (!isWebGLAvailable()) return;
     try {
@@ -104,105 +173,103 @@ async function init() {
     }
   }
 
-  probeDefaultGLB().then((url) => {
-    if (url && !heroCan?.gpu?.isSoftware) applyExternalGLB(url);
-  });
-
-  // Optional 1-click .GLB preview button + drag-and-drop on dark studio card
-  const loadGlbBtn = document.getElementById('load-glb-btn');
-  const glbFileInput = document.getElementById('glb-file-input');
-
-  loadGlbBtn?.addEventListener('click', () => glbFileInput?.click());
-  glbFileInput?.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    ensureStudioCan();
-    const blobUrl = URL.createObjectURL(file);
-    applyExternalGLB(blobUrl).finally(() => {
-      if (loadGlbBtn) loadGlbBtn.textContent = 'GLB Loaded ✓';
-    });
-  });
-
-  if (studioCard) {
-    studioCard.addEventListener('dragover', (e) => {
-      e.preventDefault();
-    });
-    studioCard.addEventListener('drop', (e) => {
-      e.preventDefault();
-      const file = e.dataTransfer?.files?.[0];
-      if (!file || !/\.(glb|gltf)$/i.test(file.name)) return;
-      ensureStudioCan();
-      const blobUrl = URL.createObjectURL(file);
-      applyExternalGLB(blobUrl).finally(() => {
-        if (loadGlbBtn) loadGlbBtn.textContent = 'GLB Loaded ✓';
+  if (isWebGLAvailable()) {
+    loadFlavorCanPack((key, group) => {
+      if (!loadedFlavorPack) loadedFlavorPack = {};
+      loadedFlavorPack[key] = group;
+      if (heroCan) heroCan.addFlavorModel?.(key, group);
+      if (studioCan) studioCan.addFlavorModel?.(key, group);
+    })
+      .then((pack) => {
+        if (pack && Object.keys(pack).length > 0) {
+          loadedFlavorPack = { ...(loadedFlavorPack || {}), ...pack };
+          if (heroCan) heroCan.setFlavorModels(loadedFlavorPack, state.activeEdition);
+          if (studioCan) studioCan.setFlavorModels(loadedFlavorPack, state.activeEdition);
+          return;
+        }
+        return probeDefaultGLB().then((url) => {
+          if (url) applyExternalGLB(url);
+        });
+      })
+      .catch((err) => {
+        console.warn('Could not load flavor GLB pack:', err);
       });
-    });
   }
 
-  let hasStudioBlastedOnScroll = false;
+  let isHeroInView = true;
   let isStudioInView = false;
+  let heroAutoCycleTimer = null;
 
-  function triggerStudioCrackBlast(intensity = 1.15, showStamp = true) {
-    ensureStudioCan();
-    const nozzle = studioCan?.getNozzleScreenPos?.() || {
-      x: (studioCard?.clientWidth || window.innerWidth) * 0.5,
-      y: (studioCard?.clientHeight || window.innerHeight) * 0.28,
-    };
-    studioBlastEngine?.erupt(nozzle.x, nozzle.y, intensity);
-    studioCan?.triggerStunt?.(intensity);
-
-    if (!prefersReducedMotion) {
-      if (studioCard) {
-        studioCard.classList.remove('is-blasting');
-        void studioCard.offsetWidth;
-        studioCard.classList.add('is-blasting');
-      }
-      if (showStamp && blastStampEl) {
-        blastStampEl.classList.remove('is-flashing');
-        void blastStampEl.offsetWidth;
-        blastStampEl.classList.add('is-flashing');
-      }
+  function stopHeroAutoCycle() {
+    if (heroAutoCycleTimer) {
+      clearTimeout(heroAutoCycleTimer);
+      heroAutoCycleTimer = null;
     }
   }
 
-  function sweepStudioColorWave() {
-    if (prefersReducedMotion || !studioColorWave) return;
-    studioColorWave.classList.remove('is-sweeping');
-    void studioColorWave.offsetWidth;
-    studioColorWave.classList.add('is-sweeping');
+  function scheduleHeroAutoCycle() {
+    stopHeroAutoCycle();
+    if (prefersReducedMotion || document.hidden || !isHeroInView || isStudioInView) return;
+    const delay = 4500 + Math.floor(Math.random() * 1500); // 4.5s – 6.0s
+    heroAutoCycleTimer = setTimeout(() => {
+      heroAutoCycleTimer = null;
+      if (document.hidden || !isHeroInView || isStudioInView) return;
+      stepEdition(1, false);
+      scheduleHeroAutoCycle();
+    }, delay);
   }
 
-  // Pause offscreen canvases, lazy-init studio turntable, and auto-blast on scroll entry
+  // Pause offscreen canvases, lazy-init studio turntable, and run carbonated water bubbles when in view
   const canvasObserver = new IntersectionObserver(
     (entries) => {
+      let visibilityChanged = false;
       entries.forEach((entry) => {
         if (heroCan && entry.target === heroCan.canvas) {
+          isHeroInView = entry.isIntersecting;
           heroCan.setVisible(entry.isIntersecting);
+          heroLightning?.setVisible?.(entry.isIntersecting);
+          visibilityChanged = true;
         }
         if (entry.target === studioCard) {
           isStudioInView = entry.isIntersecting;
           if (entry.isIntersecting) {
             ensureStudioCan();
-            if (!hasStudioBlastedOnScroll) {
-              hasStudioBlastedOnScroll = true;
-              setTimeout(() => triggerStudioCrackBlast(1.15, true), 260);
-            }
-          } else {
-            hasStudioBlastedOnScroll = false;
           }
+          studioBlastEngine?.setVisible?.(entry.isIntersecting);
+          visibilityChanged = true;
         }
         if (studioCan && entry.target === studioCan.canvas) {
           studioCan.setVisible(entry.isIntersecting);
         }
       });
+      if (visibilityChanged) {
+        if (isHeroInView && !isStudioInView) scheduleHeroAutoCycle();
+        else stopHeroAutoCycle();
+      }
     },
-    { rootMargin: '120px 0px', threshold: 0.25 }
+    { rootMargin: '120px 0px', threshold: 0.2 }
   );
   if (heroCan?.canvas) canvasObserver.observe(heroCan.canvas);
   if (studioCard) canvasObserver.observe(studioCard);
 
-  // Double-click the 3D studio can to crack open & blast!
-  studioCard?.addEventListener('dblclick', () => triggerStudioCrackBlast(1.3, true));
+  // Auto-play/pause Altitude Culture bike videos based on viewport visibility
+  const altitudeVideos = document.querySelectorAll('.seam-video');
+  if (altitudeVideos.length && 'IntersectionObserver' in window) {
+    const videoObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (entry.isIntersecting && !prefersReducedMotion) {
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      },
+      { rootMargin: '140px 0px', threshold: 0.15 }
+    );
+    altitudeVideos.forEach((v) => videoObs.observe(v));
+  }
 
   // --- 2. Damped Smooth Scroll Choreography (Zero Wheel Hijack, Pure rAF Fluidity) ---
   const heroTrack = document.getElementById('hero-track');
@@ -228,16 +295,18 @@ async function init() {
     const pastHero = trackRect.bottom <= 76;
     const studioRect = studioCard?.getBoundingClientRect();
     const hallRect = document.getElementById('hall-of-flavors')?.getBoundingClientRect();
+    const benefitsRect = document.querySelector('.benefits-section')?.getBoundingClientRect();
     const closingRect = closingBand?.getBoundingClientRect();
     const onBlue = Boolean(
       (studioRect && studioRect.top <= 68 && studioRect.bottom >= 68) ||
+      (hallRect && hallRect.top <= 68 && hallRect.bottom >= 68) ||
+      (benefitsRect && benefitsRect.top <= 68 && benefitsRect.bottom >= 68) ||
       (closingRect && closingRect.top <= 68)
     );
-    const onDarkHall = Boolean(hallRect && hallRect.top <= 68 && hallRect.bottom >= 68);
 
-    header?.classList.toggle('is-scrolled', pastHero && !onBlue && !onDarkHall);
+    header?.classList.toggle('is-scrolled', pastHero && !onBlue);
     header?.classList.toggle('is-on-blue', pastHero && onBlue);
-    header?.classList.toggle('is-on-dark', pastHero && onDarkHall);
+    header?.classList.remove('is-on-dark');
   }
 
   function tickParallax(now) {
@@ -312,10 +381,8 @@ async function init() {
   const activeEditionNameEl = document.getElementById('active-edition-name');
   const editionNotesEl = document.getElementById('edition-notes');
   const editionSpecsEl = document.getElementById('edition-specs');
-  const studioStuntBtn = document.getElementById('studio-stunt-btn');
   const studioPrevBtn = document.getElementById('studio-prev-btn');
   const studioNextBtn = document.getElementById('studio-next-btn');
-  const studioRouletteBtn = document.getElementById('studio-roulette-btn');
 
   function fireShockwave() {
     if (prefersReducedMotion) return;
@@ -340,11 +407,11 @@ async function init() {
 
   const heroFlavorLabelEl = document.getElementById('hero-flavor-label');
 
-  // Dialed-style smooth curtain wipe + depth-layered floating flavor objects (Hero & Flavor Lab)
+  // Hero sky curtain transition (no floating fruits on Hero — fruits live in Studio Mode only)
   const heroStageTransition = new FlavorStageTransition({
     curtainBaseEl: document.getElementById('hero-curtain-base'),
     curtainWipeEl: document.getElementById('hero-curtain-wipe'),
-    objectsStageEl: document.getElementById('hero-flavor-objects'),
+    objectsStageEl: null,
     mode: 'hero',
     initialEdition: state.activeEdition,
   });
@@ -357,7 +424,36 @@ async function init() {
     initialEdition: state.activeEdition,
   });
 
-  function selectEdition(key, withBurst = false, burstStudio = false) {
+  const heroPrevFlavorBtn = document.getElementById('hero-prev-flavor');
+  const heroNextFlavorBtn = document.getElementById('hero-next-flavor');
+
+  function updateHeroPreviewBoxes(activeKey) {
+    const idx = EDITION_ORDER.indexOf(activeKey);
+    const prevKey = EDITION_ORDER[(idx - 1 + EDITION_ORDER.length) % EDITION_ORDER.length];
+    const nextKey = EDITION_ORDER[(idx + 1) % EDITION_ORDER.length];
+    const prevEd = EDITIONS[prevKey];
+    const nextEd = EDITIONS[nextKey];
+
+    if (heroPrevFlavorBtn && prevEd) {
+      heroPrevFlavorBtn.style.setProperty('--preview-accent', prevEd.swatch);
+      heroPrevFlavorBtn.setAttribute('aria-label', `Previous flavor: ${prevEd.name}`);
+      const nameEl = heroPrevFlavorBtn.querySelector('.hero-preview-name');
+      const thumbEl = heroPrevFlavorBtn.querySelector('.hero-preview-thumb');
+      if (nameEl) nameEl.textContent = prevEd.shortName;
+      if (thumbEl) thumbEl.src = `./assets/fruits/${prevKey}.png`;
+    }
+    if (heroNextFlavorBtn && nextEd) {
+      heroNextFlavorBtn.style.setProperty('--preview-accent', nextEd.swatch);
+      heroNextFlavorBtn.setAttribute('aria-label', `Next flavor: ${nextEd.name}`);
+      const nameEl = heroNextFlavorBtn.querySelector('.hero-preview-name');
+      const thumbEl = heroNextFlavorBtn.querySelector('.hero-preview-thumb');
+      if (nameEl) nameEl.textContent = nextEd.shortName;
+      if (thumbEl) thumbEl.src = `./assets/fruits/${nextKey}.png`;
+    }
+  }
+  updateHeroPreviewBoxes(state.activeEdition);
+
+  function selectEdition(key, isManual = true) {
     if (!EDITIONS[key] || key === state.activeEdition) return;
     const prevIdx = EDITION_ORDER.indexOf(state.activeEdition);
     const nextIdx = EDITION_ORDER.indexOf(key);
@@ -366,8 +462,9 @@ async function init() {
     state.activeEdition = key;
     const ed = EDITIONS[key];
     document.body.dataset.edition = key;
+    updateHeroPreviewBoxes(key);
 
-    // 1. Unified 0.85s ambient backdrop crossfade + pooled orbital fruit drift
+    // 1. Unified 0.85s ambient backdrop crossfade + Studio Mode orbital fruit drift
     heroStageTransition.transitionTo(key, dir);
     studioStageTransition.transitionTo(key, dir);
 
@@ -377,10 +474,6 @@ async function init() {
         heroFlavorLabelEl.textContent = `${ed.name} · ${ed.subtitle}`;
         heroFlavorLabelEl.classList.remove('is-sliding');
       }, 280);
-    }
-
-    if (withBurst) {
-      sweepStudioColorWave();
     }
 
     heroDots.forEach((btn) => {
@@ -409,60 +502,48 @@ async function init() {
       }, 280);
     }
 
-    // 2. Synchronized 180° Backface Spin-Reveal + lerped rim light on both Hero & Studio cans
+    // 2. Synchronized 180° Backface Spin-Reveal on both Hero & Studio cans
     if (heroCan) heroCan.setEdition(key, dir);
+    if (heroLightning) heroLightning.setEdition(key);
     if (studioCan) studioCan.setEdition(key, dir);
     if (studioBlastEngine) studioBlastEngine.setEdition(key);
-    if (burstStudio) triggerStudioCrackBlast(1.05, false);
+
+    if (isManual) {
+      scheduleHeroAutoCycle();
+    }
   }
 
-  function stepEdition(delta) {
+  function stepEdition(delta, isManual = true) {
     const idx = EDITION_ORDER.indexOf(state.activeEdition);
     const nextIdx = (idx + delta + EDITION_ORDER.length) % EDITION_ORDER.length;
-    selectEdition(EDITION_ORDER[nextIdx], false, false);
+    selectEdition(EDITION_ORDER[nextIdx], isManual);
   }
 
-  heroDots.forEach((btn) => btn.addEventListener('click', () => selectEdition(btn.dataset.edition, false, false)));
-  editionTabs.forEach((tab) => tab.addEventListener('click', () => selectEdition(tab.dataset.edition, false, false)));
+  heroDots.forEach((btn) => btn.addEventListener('click', () => selectEdition(btn.dataset.edition, true)));
+  editionTabs.forEach((tab) => tab.addEventListener('click', () => selectEdition(tab.dataset.edition, true)));
 
-  studioPrevBtn?.addEventListener('click', () => stepEdition(-1));
-  studioNextBtn?.addEventListener('click', () => stepEdition(1));
+  heroPrevFlavorBtn?.addEventListener('click', () => stepEdition(-1, true));
+  heroNextFlavorBtn?.addEventListener('click', () => stepEdition(1, true));
+  studioPrevBtn?.addEventListener('click', () => stepEdition(-1, true));
+  studioNextBtn?.addEventListener('click', () => stepEdition(1, true));
 
-  studioStuntBtn?.addEventListener('click', () => {
-    triggerStudioCrackBlast(1.3, true);
-  });
-
-  // Flavor Roulette: rapidly spins through flavors & blasts into a surprise pick!
-  let rouletteTimer = null;
-  studioRouletteBtn?.addEventListener('click', () => {
-    if (rouletteTimer) return;
-    ensureStudioCan();
-    const others = EDITION_ORDER.filter((k) => k !== state.activeEdition);
-    const finalKey = others[Math.floor(Math.random() * others.length)];
-    let step = 0;
-    const totalSteps = 6;
-    const tick = () => {
-      step++;
-      if (step < totalSteps) {
-        const pick = EDITION_ORDER[(EDITION_ORDER.indexOf(state.activeEdition) + 1) % EDITION_ORDER.length];
-        selectEdition(pick, false, false);
-        studioCan?.triggerStunt?.(0.65);
-        rouletteTimer = setTimeout(tick, 95 + step * 35);
-      } else {
-        rouletteTimer = null;
-        selectEdition(finalKey, true, false);
-        triggerStudioCrackBlast(1.35, true);
-      }
-    };
-    tick();
-  });
-
-  // Keyboard Left / Right flavor switching when viewing the Flavor Lab
+  // Keyboard Left / Right flavor switching on Hero landing page or Flavor Lab
   document.addEventListener('keydown', (e) => {
-    if (!isStudioInView) return;
-    if (e.key === 'ArrowRight') stepEdition(1);
-    if (e.key === 'ArrowLeft') stepEdition(-1);
+    if (!isHeroInView && !isStudioInView) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowRight') stepEdition(1, true);
+    if (e.key === 'ArrowLeft') stepEdition(-1, true);
   });
+
+  // Pause Hero auto-cycle when tab is hidden; resume when visible again
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopHeroAutoCycle();
+    else scheduleHeroAutoCycle();
+  });
+
+  // Start Hero-only 4.5s–6.0s flavor auto-cycle on initial load
+  scheduleHeroAutoCycle();
 
   // --- 4B. Lenis Smooth Scroll + GSAP ScrollTrigger + Kinetic Stunts ---
   const scrollProgressBar = document.getElementById('scroll-progress-bar');

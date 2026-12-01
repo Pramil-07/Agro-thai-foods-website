@@ -11,40 +11,46 @@
 
 export const STAGE_BACKDROPS = {
   classic: {
+    // Deep midnight royal blue matched to Classic Xtreme royal blue + gold
     studioBg:
-      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 219, 88, 0.24) 0%, #1e2ede 52%, #111b96 100%)',
+      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(56, 108, 255, 0.28) 0%, #0d1a66 48%, #060b2e 100%)',
     heroTint:
-      'linear-gradient(180deg, rgba(17, 28, 163, 0.88) 0%, rgba(30, 46, 222, 0.56) 44%, rgba(17, 28, 163, 0.14) 100%)',
+      'linear-gradient(180deg, #050a2c 0%, #0e1e7a 46%, #1832b8 82%, rgba(14, 30, 122, 0.72) 100%)',
   },
   green: {
+    // Deep forest-emerald matched to Green Maniac (#48a848 emerald + #d8d830 lime)
     studioBg:
-      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(140, 224, 75, 0.28) 0%, #0b5d36 52%, #052e1b 100%)',
+      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(112, 218, 72, 0.24) 0%, #0b3a18 48%, #041809 100%)',
     heroTint:
-      'linear-gradient(180deg, rgba(5, 46, 27, 0.88) 0%, rgba(11, 93, 54, 0.54) 44%, rgba(5, 46, 27, 0.14) 100%)',
+      'linear-gradient(180deg, #031408 0%, #0a3617 48%, #155c27 82%, rgba(10, 54, 23, 0.72) 100%)',
   },
   tropical: {
+    // Deep burnt-amber matched to Tropical Punch (#f09018 orange + #f0a800 gold)
     studioBg:
-      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 200, 87, 0.28) 0%, #c44714 52%, #5c1c07 100%)',
+      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(248, 160, 28, 0.26) 0%, #4d2206 48%, #1d0b02 100%)',
     heroTint:
-      'linear-gradient(180deg, rgba(92, 28, 7, 0.86) 0%, rgba(196, 71, 20, 0.52) 44%, rgba(92, 28, 7, 0.14) 100%)',
+      'linear-gradient(180deg, #1b0a02 0%, #4f2206 48%, #8f3f0c 82%, rgba(79, 34, 6, 0.72) 100%)',
   },
   shrek: {
+    // Deep ocean-teal matched to Shrek Attack (#78c0d8 aqua + #d8d818 electric lime)
     studioBg:
-      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(197, 155, 255, 0.26) 0%, #4b1c7a 52%, #20093b 100%)',
+      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(168, 224, 64, 0.22) 0%, #0b3a44 48%, #04191f 100%)',
     heroTint:
-      'linear-gradient(180deg, rgba(32, 9, 59, 0.88) 0%, rgba(75, 28, 122, 0.54) 44%, rgba(32, 9, 59, 0.14) 100%)',
+      'linear-gradient(180deg, #04171d 0%, #0b3944 48%, #155f6b 82%, rgba(11, 57, 68, 0.72) 100%)',
   },
   rasp: {
+    // Deep berry-plum with aqua/magenta studio glow matched to Rasp & Furious (#78c0d8 + #d84890)
     studioBg:
-      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 92, 147, 0.3) 0%, #8e0e3f 52%, #40051b 100%)',
+      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(226, 76, 152, 0.28) 0%, #3a0e32 48%, #160516 100%)',
     heroTint:
-      'linear-gradient(180deg, rgba(64, 5, 27, 0.88) 0%, rgba(142, 14, 63, 0.54) 44%, rgba(64, 5, 27, 0.14) 100%)',
+      'linear-gradient(180deg, #150516 0%, #3c0f36 48%, #6e1c5c 82%, rgba(60, 15, 54, 0.72) 100%)',
   },
   lite: {
+    // Deep royal cobalt & ice blue matched to Xtremely Light (#3048a8 + #3090d8)
     studioBg:
-      'radial-gradient(ellipse 68% 58% at 50% 44%, rgba(154, 212, 240, 0.3) 0%, #1b4d6e 52%, #0c2638 100%)',
+      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(68, 176, 244, 0.28) 0%, #102a66 48%, #071333 100%)',
     heroTint:
-      'linear-gradient(180deg, rgba(12, 38, 56, 0.86) 0%, rgba(27, 77, 110, 0.52) 44%, rgba(12, 38, 56, 0.14) 100%)',
+      'linear-gradient(180deg, #061230 0%, #102d6e 48%, #1b4ea8 82%, rgba(16, 45, 110, 0.72) 100%)',
   },
 };
 
@@ -108,17 +114,19 @@ export class FlavorStageTransition {
     this._swapTimers = [];
 
     this._applyStaticBackdrop(initialEdition);
-    this._initFruitPool(initialEdition);
+    if (this.mode === 'studio' && this.objectsStageEl) {
+      this._initFruitPool(initialEdition);
+    }
     this._tick = this._tick.bind(this);
     this._bindEvents();
 
-    if (!this.reducedMotion && this.isVisible) {
+    if (!this.reducedMotion && this.isVisible && this.objectsStageEl) {
       this._startLoop();
     }
   }
 
   _startLoop() {
-    if (this._rafId || this.reducedMotion || !this.isVisible) return;
+    if (this._rafId || this.reducedMotion || !this.isVisible || !this.objectsStageEl) return;
     this.lastTime = performance.now();
     this._rafId = requestAnimationFrame(this._tick);
   }
