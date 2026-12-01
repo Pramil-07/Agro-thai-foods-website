@@ -2523,16 +2523,6 @@ body[data-edition='classic'] .hero-sticky {
   color: #7dd3fc;
 }
 
-.sticky-product-art--tall {
-  height: min(78vh, 720px);
-}
-
-.sticky-product-art--wide {
-  height: auto;
-  max-height: min(64vh, 560px);
-  width: min(100%, 620px);
-}
-
 .w-can-official-shot {
   height: 76% !important;
   width: auto !important;
@@ -2553,19 +2543,42 @@ body[data-edition='classic'] .hero-sticky {
   padding: 0 32px;
 }
 
+.sticky-panel--3 .sticky-panel-inner {
+  max-width: 1400px;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 440px);
+  column-gap: clamp(32px, 4vw, 56px);
+}
+
 .sticky-panel-visual {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
+  overflow: visible;
 }
 
+/* Default product cans (Xtreme Classic & Max Tiger have 75.5% vertical fill;
+   scaled to 92vh/856px so visible can height matches BamBam's 69.3vh/646px exactly) */
 .sticky-product-art {
-  height: min(74vh, 690px);
+  height: min(92vh, 856px);
   width: auto;
-  max-width: 100%;
+  max-width: none;
   object-fit: contain;
   filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.16));
+  pointer-events: none;
+}
+
+/* Tightly-cropped tall bottle (BamBam: 93.7% vertical fill -> 69.3vh/646px visible height) */
+.sticky-product-art--tall {
+  height: min(74vh, 690px);
+  max-width: 100%;
+}
+
+/* Wide 5-bottle fan (Juice Jelly: 100% fill -> matches BamBam's ~69vh/646px height) */
+.sticky-product-art--wide {
+  height: min(69.5vh, 646px);
+  width: auto;
+  max-width: 100%;
 }
 
 .sticky-panel-copy {
@@ -2656,6 +2669,12 @@ body[data-edition='classic'] .hero-sticky {
     column-gap: 40px;
     padding: 0 24px;
   }
+
+  .sticky-panel--3 .sticky-panel-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 380px);
+    column-gap: 32px;
+    padding: 0 24px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2664,7 +2683,8 @@ body[data-edition='classic'] .hero-sticky {
     height: 100svh;
   }
 
-  .sticky-panel-inner {
+  .sticky-panel-inner,
+  .sticky-panel--3 .sticky-panel-inner {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
     align-content: center;
@@ -2674,8 +2694,16 @@ body[data-edition='classic'] .hero-sticky {
   }
 
   .sticky-product-art {
+    height: 52vh;
+    max-height: 52vh;
+    max-width: none;
+  }
+
+  .sticky-product-art--tall,
+  .sticky-product-art--wide {
     height: auto;
     max-height: 42vh;
+    max-width: 100%;
   }
 
   .sticky-panel-copy {
@@ -4064,7 +4092,7 @@ body[data-edition] .hero-sticky {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.55rem 1.45rem;
+  padding: 0.65rem 1.55rem;
   margin-bottom: -0.75rem;
   z-index: 2;
   background-color: #131ea8;
@@ -4074,6 +4102,14 @@ body[data-edition] .hero-sticky {
   transform: rotate(-4.5deg);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
   animation: badgeWiggle 4.4s ease-in-out infinite;
+}
+
+.sweet-crest-logo {
+  display: block;
+  width: clamp(28px, 3vw, 38px);
+  height: auto;
+  margin-bottom: 0.25rem;
+  object-fit: contain;
 }
 
 .sweet-crest-badge span {
