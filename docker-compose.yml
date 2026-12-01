@@ -1,0 +1,7 @@
+services:
+  xtreme-website:
+    build: .
+    container_name: xtreme-website
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8085}:80"
