@@ -100,14 +100,14 @@ const BRAND_STORY_META = {
     pastel: '#93c5fd',
     cta: '#fde047',
     visualGrad: 'linear-gradient(155deg, #2554e8 0%, #091547 100%)',
-    trioIndices: [1, 0, 3],
-    subtitle: 'Nepal’s flagship 330ml carbonated energy lineup — 105mg caffeine, 1,000mg taurine, and five electric fruit editions.',
-    cardTitle: 'Five Electric Editions, One Iconic Charge',
-    cardSub: 'From Royal Blue Classic Citrus to Green Maniac and Rasp & Furious — built for gaming, concerts, sports, and everyday clarity.',
+    trioIndices: [1, 0, 4],
+    subtitle: 'Nepal’s flagship 330ml carbonated energy lineup — 105mg caffeine, 1,000mg taurine, and six electric fruit editions.',
+    cardTitle: 'Six Electric Editions, One Iconic Charge',
+    cardSub: 'From Royal Blue Classic Citrus to Green Maniac, Shrek Attack, and Rasp & Furious — built for gaming, concerts, sports, and everyday clarity.',
     col1: [
       { icon: './assets/fruits/drinks/cut-citrus.webp', text: '105mg caffeine + 1,000mg taurine' },
       { icon: './assets/fruits/drinks/cut-green-apple.webp', text: 'Essential B-group vitamin blend' },
-      { icon: './assets/fruits/drinks/cut-tropical.webp', text: '5 distinct high-impact fruit editions' },
+      { icon: './assets/fruits/drinks/cut-tropical.webp', text: '6 distinct high-impact fruit editions' },
     ],
     col2: [
       { icon: './assets/fruits/drinks/cut-strawberry.webp', text: '24 × 330ml sleek aluminum trays' },
@@ -117,7 +117,7 @@ const BRAND_STORY_META = {
     badge: '105mg Caffeine · 330ml Can',
     accordion: [
       { icon: './assets/fruits/drinks/cut-citrus.webp', title: '105mg Caffeine & 1,000mg Taurine', body: 'Instant mental focus and sustained physical drive backed by Thai beverage formulation.' },
-      { icon: './assets/fruits/drinks/cut-green-apple.webp', title: 'Five Flagship Flavor Worlds', body: 'Classic Xtreme, Green Maniac, Tropical Punch, Rasp & Furious, and Xtremely Light.' },
+      { icon: './assets/fruits/drinks/cut-green-apple.webp', title: 'Six Flagship Flavor Worlds', body: 'Classic Xtreme, Green Maniac, Tropical Punch, Shrek Attack, Rasp & Furious, and Xtremely Light.' },
       { icon: './assets/fruits/drinks/cut-tropical.webp', title: 'Event, Retail & Mixed Case Supply', body: '24 × 330ml trays with mixed-edition tasting cases for retailers, esports venues, and events.' },
       { icon: ICE_A, title: '77-District Cold-Store Network', body: 'Nationwide cold-chain readiness across Nepal from Agro Thai Foods.' },
     ],
@@ -136,7 +136,7 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · TROPICAL VELVET',
         desc: 'Fragrant, velvety pink guava juice packed with tender, chewy Nata De Coco jelly cubes — a playful tropical treat loved across hospitality and retail.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/juice%20jelly/PINKGUAVA250.png',
+        image: './assets/products/juice%20jelly/pink-guava.webp',
         colTop: '#e73257',
         colMid: '#f26a86',
         colSoft: '#fde9ee',
@@ -150,7 +150,7 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · GOLDEN NECTAR',
         desc: 'Rich, sun-ripened golden mango nectar packed with plump Nata De Coco jelly cubes — an instant tropical crowd favorite for all ages.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/juice%20jelly/MANGO250b.png',
+        image: './assets/products/juice%20jelly/mango.webp',
         colTop: '#f5cd19',
         colMid: '#f8de57',
         colSoft: '#fef9de',
@@ -164,7 +164,7 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · FLORAL COOL',
         desc: 'Aromatic, delicately sweet summer litchi nectar paired with cool, bouncy Nata De Coco cubes — light, fragrant, and endlessly sippable.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/juice%20jelly/LITCHI250b.png',
+        image: './assets/products/juice%20jelly/litchi.webp',
         colTop: '#f5b982',
         colMid: '#f9cfa6',
         colSoft: '#fef4ea',
@@ -178,7 +178,7 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · VINEYARD SWEET',
         desc: 'Juicy purple grape refreshment bursting with real fruit character and springy Nata De Coco jelly bites in every satisfying sip.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/juice%20jelly/GRAPES250.png',
+        image: './assets/products/juice%20jelly/grapes.webp',
         colTop: '#7f3ea3',
         colMid: '#a46cc5',
         colSoft: '#f2e8f9',
@@ -192,7 +192,7 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · ELECTRIC BERRY',
         desc: 'Bold, electric-blue blackcurrant fruit juice balanced with juicy Nata De Coco bites — deep berry flavor with a crisp, memorable finish.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/juice%20jelly/BLACKCURRANT250.png',
+        image: './assets/products/juice%20jelly/blackcurrant.webp',
         colTop: '#2563eb',
         colMid: '#5b90f5',
         colSoft: '#e8f0fe',
@@ -214,7 +214,7 @@ const BRAND_CATALOG = {
         tagline: 'JUICY STRAWBERRY · CRISP WATERMELON · 500ML PET',
         desc: 'Sun-ripened red strawberry sweetness balanced by an ultra-crisp chilled watermelon finish — smooth, light, and effortlessly crushable.',
         specValue: '500 ml PET · Electrolytes',
-        image: './assets/products/bambam/STRAWBERRY%20WATERMELON%202.png',
+        image: './assets/products/bambam/strawberry-watermelon.webp',
         colTop: '#e73257',
         colMid: '#f36d89',
         colSoft: '#fde8ed',
@@ -228,7 +228,7 @@ const BRAND_CATALOG = {
         tagline: 'ZESTY CITRUS SNAP · BEAT THE HEAT · 500ML PET',
         desc: 'Bright orchard lemon and sharp lime acidity engineered to cut straight through heat and fatigue with maximum thirst-quenching crispness.',
         specValue: '500 ml PET · Electrolytes',
-        image: './assets/products/bambam/LEMON%20LIME%202.png',
+        image: './assets/products/bambam/lemon-lime.webp',
         colTop: '#78b81e',
         colMid: '#a4d952',
         colSoft: '#f0fae0',
@@ -256,7 +256,7 @@ const BRAND_CATALOG = {
         tagline: 'CONCORD GRAPE · WILD BERRY POP · 500ML PET',
         desc: 'Deep purple grape richness layered with playful wild-berry candy sweetness — an unapologetically fun electrolyte hit built to stand out.',
         specValue: '500 ml PET · Electrolytes',
-        image: './assets/products/bambam/GRAPE%20BERRY%20CANDY%202.png',
+        image: './assets/products/bambam/grape-berry.webp',
         colTop: '#7f3ea3',
         colMid: '#a870c7',
         colSoft: '#f3e9fa',
@@ -274,11 +274,11 @@ const BRAND_CATALOG = {
     flavors: [
       {
         id: 'classic-surge',
-        name: 'CLASSIC SURGE',
+        name: 'BIG CAN 330ML',
         tagline: '330ML BIG CAN · +80ML EXTRA · THAI PRECISION',
-        desc: 'An unapologetic golden citrus taurine surge engineered in our signature 330ml Big Can for long drives, late nights, and relentless endurance.',
-        specValue: '330 ml Big Can · 1,000mg Taurine',
-        image: './assets/products/maxTiger/max-tiger.webp',
+        desc: 'An unapologetic golden citrus taurine surge engineered in our signature 330ml Big Can (+80ml extra) for long drives, late nights, and relentless endurance.',
+        specValue: '330 ml Big Can · +80 ml Extra',
+        image: './assets/products/maxTiger/max-tiger-big-330.webp',
         colTop: '#f4c414',
         colMid: '#f8da5e',
         colSoft: '#fef9e0',
@@ -288,11 +288,11 @@ const BRAND_CATALOG = {
       },
       {
         id: 'big-can-extra',
-        name: 'CHILLED SURGE',
-        tagline: '32% MORE VOLUME · STAY CHARGED · GO FURTHER',
-        desc: 'Built for maximum value and stamina — our taller 330ml aluminum Big Can locks in sharp alpine carbonation well past the final whistle.',
-        specValue: '330 ml Big Can · +80 ml Bonus',
-        image: './assets/products/maxTiger/max-tiger-splash.webp',
+        name: 'CLASSIC 330ML',
+        tagline: 'ROYAL BLUE EDITION · STAY CHARGED · GO FURTHER',
+        desc: 'Our sleek Royal Blue 330ml Max Tiger Classic can — locking in sharp alpine carbonation and sustained taurine focus well past the final whistle.',
+        specValue: '330 ml Classic · 1,000mg Taurine',
+        image: './assets/products/maxTiger/max-tiger-classic-330.webp',
         colTop: '#1d4ed8',
         colMid: '#5282f2',
         colSoft: '#e8f0fe',
@@ -304,9 +304,9 @@ const BRAND_CATALOG = {
         id: 'taurine-vitamins',
         name: 'CLASSIC 250ML',
         tagline: 'TAURINE + B3 · B5 · B6 · B12 · 77 DISTRICTS',
-        desc: 'Balanced with essential B-group vitamins and pure taurine to vitalize body and mind — crisp, clean focus in a classic 250ml can.',
+        desc: 'Balanced with essential B-group vitamins and pure taurine to vitalize body and mind — crisp, clean focus in our iconic 250ml chilled can.',
         specValue: '250 ml Classic · B-Vitamins',
-        image: './assets/products/maxTiger/max-tiger-250.webp',
+        image: './assets/products/maxTiger/max-tiger-250-chilled.webp',
         colTop: '#dc2626',
         colMid: '#ef5b5b',
         colSoft: '#fde9e9',
@@ -342,7 +342,7 @@ const BRAND_CATALOG = {
         tagline: '330ML CAN · GREEN APPLE · 1,000MG TAURINE',
         desc: 'Crisp orchard green apple infused into high-pressure carbonation for sharp, tangy refreshment and relentless afternoon stamina.',
         specValue: '330 ml Can · Green Apple',
-        image: './assets/products/xtreme/xtreme-classic.webp',
+        image: './assets/products/xtreme/green-maniac.webp',
         colTop: '#1f8a3d',
         colMid: '#52c462',
         colSoft: '#eafae9',
@@ -356,7 +356,7 @@ const BRAND_CATALOG = {
         tagline: '330ML CAN · GRAPEFRUIT & PINEAPPLE · THAI PRECISION',
         desc: 'Bright ruby grapefruit layered over sun-ripened tropical pineapple — a bold tribute to Agro Thai’s beverage mastery.',
         specValue: '330 ml Can · Grapefruit & Pineapple',
-        image: './assets/products/xtreme/xtreme-classic.webp',
+        image: './assets/products/xtreme/tropical-punch.webp',
         colTop: '#dd502a',
         colMid: '#f29f3d',
         colSoft: '#fef3e5',
@@ -365,12 +365,26 @@ const BRAND_CATALOG = {
         fruitSecondary: './assets/fruits/drinks/cut-mango.webp',
       },
       {
+        id: 'shrek-attack',
+        name: 'SHREK ATTACK',
+        tagline: '330ML CAN · MUSCAT GRAPE · 1,000MG TAURINE',
+        desc: 'Deep aromatic Muscat grape with lush sweetness and an unmistakable electric finish crafted to stand apart across Nepal.',
+        specValue: '330 ml Can · Muscat Grape',
+        image: './assets/products/xtreme/shrek-attack.webp',
+        colTop: '#6d28d9',
+        colMid: '#9f67f0',
+        colSoft: '#f2ebfe',
+        fruitPrimary: './assets/fruits/shrek.png',
+        fruitCut: './assets/fruits/drinks/cut-grapes.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-grapes.webp',
+      },
+      {
         id: 'rasp-furious',
         name: 'RASP & FURIOUS',
         tagline: '330ML CAN · BOLD RASPBERRY · 1,000MG TAURINE',
         desc: 'Tart, juicy crimson raspberry charged with full taurine and B-vitamin intensity for a fast, fearless flavor rush.',
         specValue: '330 ml Can · Bold Raspberry',
-        image: './assets/products/xtreme/xtreme-classic.webp',
+        image: './assets/products/xtreme/rasp-furious.webp',
         colTop: '#c81450',
         colMid: '#f24b82',
         colSoft: '#fde9f0',
@@ -384,7 +398,7 @@ const BRAND_CATALOG = {
         tagline: '330ML CAN · CRISP LIGHT CITRUS · 95MG CAFFEINE',
         desc: 'Weightless, ultra-clean citrus refreshment — full functional focus in a lighter, ultra-crisp 330ml pour.',
         specValue: '330 ml Can · Crisp Light Citrus',
-        image: './assets/products/xtreme/xtreme-classic.webp',
+        image: './assets/products/xtreme/xtremely-light.webp',
         colTop: '#2678a8',
         colMid: '#6bb8de',
         colSoft: '#eaf6fc',
@@ -582,7 +596,7 @@ function initVerticalSplitShowcase() {
   let switchTimer = null;
   let settleTimer = null;
 
-  const STACK_ROTATIONS = [0, -1.2, -2.2, -3.0, -3.6];
+  const STACK_ROTATIONS = [0, -1.0, -1.9, -2.7, -3.4, -4.0];
 
   // Damped 3D Cursor Parallax State for Hero Floating Fruit & Crystal Ice
   let targetX = 0;
@@ -1122,6 +1136,23 @@ function initVerticalSplitShowcase() {
   syncHeaderScroll();
 
   loadBrand(currentBrandId);
+
+  // Warm-cache all other brand WebP bottle cutouts during browser idle time for 0ms tab switches
+  const warmCacheOtherBrands = () => {
+    Object.values(BRAND_CATALOG).forEach((brand) => {
+      if (brand.id === currentBrandId) return;
+      brand.flavors.forEach((f) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = f.image;
+      });
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(warmCacheOtherBrands, { timeout: 2200 });
+  } else {
+    window.setTimeout(warmCacheOtherBrands, 900);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', initVerticalSplitShowcase);

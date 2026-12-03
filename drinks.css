@@ -812,12 +812,10 @@ body {
 .vs-detail-pills,
 .vs-detail-actions {
   opacity: 0;
-  transform: translateY(20px);
-  filter: blur(6px);
+  transform: translate3d(0, 16px, 0);
   transition:
-    opacity 0.65s var(--ease-luxury),
-    transform 0.75s var(--ease-luxury),
-    filter 0.65s var(--ease-luxury);
+    opacity 0.55s var(--ease-luxury),
+    transform 0.65s var(--ease-luxury);
 }
 
 .vs-detail-copy.is-revealed .vs-detail-brand {
