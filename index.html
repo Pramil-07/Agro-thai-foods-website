@@ -775,19 +775,20 @@
         <!-- Giant Kinetic Background Flavor Watermark -->
         <div class="studio-bg-watermark" id="studio-bg-title" aria-hidden="true">CLASSIC XTREME</div>
 
-        <!-- Top Utility Bar -->
-        <div class="studio-top-bar">
-          <span class="section-pill studio-live-badge" id="studio-subtitle-pill">CLASSIC CITRUS</span>
-        </div>
-
         <!-- Left / Right Kinetic Flavor Carousel Arrows -->
         <button type="button" class="studio-nav-arrow studio-nav-arrow--prev magnetic-btn" id="studio-prev-btn"
           aria-label="Previous flavor">
-          <span aria-hidden="true">←</span>
+          <svg class="studio-nav-chevron" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
         </button>
         <button type="button" class="studio-nav-arrow studio-nav-arrow--next magnetic-btn" id="studio-next-btn"
           aria-label="Next flavor">
-          <span aria-hidden="true">→</span>
+          <svg class="studio-nav-chevron" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
         </button>
 
         <!-- 3D Turntable Can Canvas -->
@@ -799,40 +800,11 @@
         <!-- Carbonated Water Micro-Bubbles Backdrop Canvas -->
         <canvas id="studio-blast-canvas" class="studio-blast-canvas" aria-hidden="true"></canvas>
 
-        <!-- Bottom Full-Width Interactive Flavor Dock & Metadata -->
+        <!-- Bottom Full-Width HUD & Metadata -->
         <div class="studio-bottom-hud">
-          <!-- Creative Orbital Color Orb Switcher -->
-          <div class="flavor-orb-dock" role="tablist" aria-label="Select Xtreme Flavor">
-            <button type="button" class="flavor-orb edition-tab is-active" role="tab" aria-selected="true"
-              data-edition="classic" style="--orb-a: #1e5bff; --orb-b: #ff6a00;">
-              <span class="orb-sphere"></span>
-              <span class="orb-name">Classic</span>
-            </button>
-            <button type="button" class="flavor-orb edition-tab" role="tab" aria-selected="false" data-edition="green"
-              style="--orb-a: #7cff00; --orb-b: #00b85c;">
-              <span class="orb-sphere"></span>
-              <span class="orb-name">Green Maniac</span>
-            </button>
-            <button type="button" class="flavor-orb edition-tab" role="tab" aria-selected="false"
-              data-edition="tropical" style="--orb-a: #ff7a00; --orb-b: #ff2a6d;">
-              <span class="orb-sphere"></span>
-              <span class="orb-name">Tropical</span>
-            </button>
-            <button type="button" class="flavor-orb edition-tab" role="tab" aria-selected="false" data-edition="shrek"
-              style="--orb-a: #b54cff; --orb-b: #ff3ea5;">
-              <span class="orb-sphere"></span>
-              <span class="orb-name">Shrek Attack</span>
-            </button>
-            <button type="button" class="flavor-orb edition-tab" role="tab" aria-selected="false" data-edition="rasp"
-              style="--orb-a: #ff2a6d; --orb-b: #8e0e3f;">
-              <span class="orb-sphere"></span>
-              <span class="orb-name">Rasp &amp; Furious</span>
-            </button>
-            <button type="button" class="flavor-orb edition-tab" role="tab" aria-selected="false" data-edition="lite"
-              style="--orb-a: #00e5ff; --orb-b: #5b8cff;">
-              <span class="orb-sphere"></span>
-              <span class="orb-name">Xtremely Light</span>
-            </button>
+          <!-- Centered Active Flavor Badge -->
+          <div class="studio-subtitle-dock">
+            <span class="section-pill studio-live-badge" id="studio-subtitle-pill">CLASSIC CITRUS</span>
           </div>
 
           <div class="feature-card-meta">

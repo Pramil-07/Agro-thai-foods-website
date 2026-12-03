@@ -2229,39 +2229,108 @@ body[data-edition='classic'] .hero-sticky {
 
 /* Left / Right Kinetic Flavor Carousel Arrows */
 .studio-nav-arrow {
+  --arrow-size: clamp(58px, 4.8vw, 72px);
   position: absolute;
   top: 45%;
-  transform: translateY(-50%);
+  margin-top: calc(var(--arrow-size) * -0.5);
   z-index: 6;
-  width: clamp(46px, 4.2vw, 60px);
-  height: clamp(46px, 4.2vw, 60px);
+  width: var(--arrow-size);
+  height: var(--arrow-size);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 1.35rem;
   color: #ffffff;
-  background: rgba(8, 12, 24, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 219, 88, 0.65);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.32),
+    0 0 0 5px rgba(255, 219, 88, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
   transition:
-    border-color 0.3s var(--ease-editorial),
-    background-color 0.3s var(--ease-editorial),
-    box-shadow 0.3s var(--ease-editorial),
-    transform 0.3s var(--ease-editorial);
+    border-color 0.28s var(--ease-editorial),
+    background-color 0.28s var(--ease-editorial),
+    color 0.28s var(--ease-editorial),
+    box-shadow 0.28s var(--ease-editorial),
+    transform 0.28s var(--ease-editorial);
+}
+
+.studio-nav-arrow::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 219, 88, 0.55);
+  pointer-events: none;
+  animation: studioArrowPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes studioArrowPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.studio-nav-chevron {
+  width: clamp(24px, 2vw, 30px);
+  height: clamp(24px, 2vw, 30px);
+  display: block;
+  transition: transform 0.28s var(--ease-editorial);
 }
 
 .studio-nav-arrow--prev {
-  left: clamp(1rem, 3vw, 2.75rem);
+  left: clamp(1.25rem, 8vw, 7.5rem);
 }
 
 .studio-nav-arrow--next {
-  right: clamp(1rem, 3vw, 2.75rem);
+  right: clamp(1.25rem, 8vw, 7.5rem);
 }
 
 .studio-nav-arrow:hover,
 .studio-nav-arrow:focus-visible {
-  border-color: var(--brand-accent);
-  background: rgba(14, 20, 42, 0.85);
-  box-shadow: 0 0 28px var(--brand-glow);
+  border-color: #ffdb58;
+  background: #ffdb58;
+  color: #11131a;
+  box-shadow:
+    0 14px 36px rgba(255, 219, 88, 0.45),
+    0 0 0 6px rgba(255, 219, 88, 0.22);
+  outline: none;
+}
+
+.studio-nav-arrow:hover::after,
+.studio-nav-arrow:focus-visible::after {
+  animation: none;
+  opacity: 0;
+}
+
+.studio-nav-arrow--prev:hover .studio-nav-chevron,
+.studio-nav-arrow--prev:focus-visible .studio-nav-chevron {
+  transform: translateX(-3px);
+}
+
+.studio-nav-arrow--next:hover .studio-nav-chevron,
+.studio-nav-arrow--next:focus-visible .studio-nav-chevron {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-nav-arrow::after {
+    animation: none;
+    opacity: 0.35;
+  }
 }
 
 /* Bottom Full-Width HUD (Orbital Flavor Dock + Dark-Mode Metadata) */
@@ -2274,6 +2343,22 @@ body[data-edition='classic'] .hero-sticky {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+}
+
+/* Centered Flavor Badge Dock (Replaces Orbital Switcher) */
+.studio-subtitle-dock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.studio-subtitle-dock .studio-live-badge {
+  margin-bottom: 0;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Creative Orbital Flavor Orb Switcher */
@@ -2395,7 +2480,16 @@ body[data-edition='classic'] .hero-sticky {
 
 @media (max-width: 900px) {
   .studio-nav-arrow {
+    --arrow-size: 50px;
     top: 38%;
+  }
+
+  .studio-nav-arrow--prev {
+    left: 1rem;
+  }
+
+  .studio-nav-arrow--next {
+    right: 1rem;
   }
 
   .studio-bottom-hud .feature-card-actions {
@@ -3736,8 +3830,8 @@ body[data-edition] .hero-sticky {
 }
 
 .studio-nav-arrow {
-  background: rgba(17, 24, 110, 0.45);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 219, 88, 0.65);
 }
 
 .studio-nav-arrow:hover,
@@ -3745,7 +3839,9 @@ body[data-edition] .hero-sticky {
   background: #ffdb58;
   color: #11131a;
   border-color: #ffdb58;
-  box-shadow: 0 0 24px rgba(255, 219, 88, 0.45);
+  box-shadow:
+    0 14px 36px rgba(255, 219, 88, 0.45),
+    0 0 0 6px rgba(255, 219, 88, 0.22);
 }
 
 .flavor-orb {

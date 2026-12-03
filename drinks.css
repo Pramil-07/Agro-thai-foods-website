@@ -563,16 +563,18 @@ body {
   display: block;
   height: 100%;
   max-height: 100%;
-  max-width: 84%;
+  max-width: none;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
+  transform-origin: center bottom;
+  transform: translateY(var(--img-offset-y, 0%)) scale(var(--img-scale, 1));
   filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.16));
   transition: transform 0.65s var(--ease-luxury), filter 0.55s ease;
 }
 
 .vs-stage:not(.is-detail-open) .vs-col:hover .vs-product-img {
-  transform: translateY(-10px) scale(1.05);
+  transform: translateY(calc(var(--img-offset-y, 0%) - 10px)) scale(calc(var(--img-scale, 1) * 1.05));
   filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.24));
 }
 
@@ -620,12 +622,12 @@ body {
 .vs-reflection-img {
   display: block;
   height: clamp(290px, 44vh, 430px);
-  max-width: 84%;
+  max-width: none;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
-  transform: scaleY(-1);
-  transform-origin: center center;
+  transform-origin: center top;
+  transform: translateY(calc(-1 * var(--img-offset-y, 0%))) scale(var(--img-scale, 1)) scaleY(-1) translateY(-100%);
   opacity: 0.32;
   filter: blur(1px) saturate(0.92);
   transition: transform 0.65s var(--ease-luxury), opacity 0.55s ease;
@@ -633,7 +635,7 @@ body {
 
 /* Synchronized optical reflection drop when product lifts on hover */
 .vs-stage:not(.is-detail-open) .vs-col:hover .vs-reflection-img {
-  transform: scaleY(-1) translateY(10px) scale(1.05);
+  transform: translateY(calc(-1 * var(--img-offset-y, 0%) + 10px)) scale(calc(var(--img-scale, 1) * 1.05)) scaleY(-1) translateY(-100%);
   opacity: 0.18;
 }
 
@@ -1022,13 +1024,14 @@ body {
   display: block;
   height: 100%;
   max-height: 100%;
-  max-width: 96%;
+  max-width: none;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 24px 38px rgba(0, 0, 0, 0.24));
   opacity: 0;
-  transform: translateY(24px) scale(0.93);
+  transform-origin: center bottom;
+  transform: translateY(calc(var(--img-offset-y, 0%) + 24px)) scale(calc(var(--img-scale, 1) * 0.93));
   transition:
     transform 0.78s var(--ease-silk),
     opacity 0.52s ease;
@@ -1036,7 +1039,7 @@ body {
 
 .vs-detail-visual.is-revealed .vs-hero-img {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(var(--img-offset-y, 0%)) scale(var(--img-scale, 1));
 }
 
 .vs-hero-contact-shadow {
@@ -1075,12 +1078,12 @@ body {
 .vs-hero-reflection-img {
   display: block;
   height: clamp(390px, 58vh, 565px);
-  max-width: 96%;
+  max-width: none;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
-  transform: scaleY(-1) translateY(20px) scale(0.93);
-  transform-origin: center center;
+  transform-origin: center top;
+  transform: translateY(calc(-1 * var(--img-offset-y, 0%) - 20px)) scale(calc(var(--img-scale, 1) * 0.93)) scaleY(-1) translateY(-100%);
   opacity: 0;
   filter: blur(1px) saturate(0.92);
   transition:
@@ -1090,7 +1093,7 @@ body {
 
 .vs-detail-visual.is-revealed .vs-hero-reflection-img {
   opacity: 0.32;
-  transform: scaleY(-1) translateY(0) scale(1);
+  transform: translateY(calc(-1 * var(--img-offset-y, 0%))) scale(var(--img-scale, 1)) scaleY(-1) translateY(-100%);
 }
 
 /* Compact Whole & Cut Fruits, Delicate Crystal Ice & Splash Framing Hero Bottle */
@@ -1349,11 +1352,13 @@ body {
 }
 
 .vs-trio-item--side {
+  width: clamp(92px, 11vw, 132px);
   height: clamp(175px, 24vh, 235px);
   z-index: 2;
 }
 
 .vs-trio-item--center {
+  width: clamp(118px, 14vw, 168px);
   height: clamp(225px, 31vh, 305px);
   z-index: 5;
   margin: 0 -0.8rem;
@@ -1367,9 +1372,11 @@ body {
   display: block;
   height: 100%;
   width: auto;
-  max-width: 100%;
+  max-width: none;
   object-fit: contain;
   object-position: bottom center;
+  transform-origin: center bottom;
+  transform: translateY(var(--img-offset-y, 0%)) scale(var(--img-scale, 1));
   filter: drop-shadow(0 18px 26px rgba(10, 20, 18, 0.28));
 }
 
@@ -1656,8 +1663,10 @@ body {
   z-index: 3;
   height: clamp(220px, 30vh, 290px);
   width: auto;
-  max-width: 82%;
+  max-width: none;
   object-fit: contain;
+  transform-origin: center bottom;
+  transform: translateY(var(--img-offset-y, 0%)) scale(var(--img-scale, 1));
   filter: drop-shadow(0 20px 28px rgba(10, 20, 18, 0.28));
 }
 

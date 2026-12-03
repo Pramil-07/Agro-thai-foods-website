@@ -137,6 +137,8 @@ const BRAND_CATALOG = {
         desc: 'Fragrant, velvety pink guava juice packed with tender, chewy Nata De Coco jelly cubes — a playful tropical treat loved across hospitality and retail.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
         image: './assets/products/juice%20jelly/pink-guava.webp',
+        imgScale: 1.03,
+        imgOffsetY: 3.4,
         colTop: '#e73257',
         colMid: '#f26a86',
         colSoft: '#fde9ee',
@@ -151,6 +153,8 @@ const BRAND_CATALOG = {
         desc: 'Rich, sun-ripened golden mango nectar packed with plump Nata De Coco jelly cubes — an instant tropical crowd favorite for all ages.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
         image: './assets/products/juice%20jelly/mango.webp',
+        imgScale: 1.03,
+        imgOffsetY: 3.4,
         colTop: '#f5cd19',
         colMid: '#f8de57',
         colSoft: '#fef9de',
@@ -165,6 +169,8 @@ const BRAND_CATALOG = {
         desc: 'Aromatic, delicately sweet summer litchi nectar paired with cool, bouncy Nata De Coco cubes — light, fragrant, and endlessly sippable.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
         image: './assets/products/juice%20jelly/litchi.webp',
+        imgScale: 1.03,
+        imgOffsetY: 3.4,
         colTop: '#f5b982',
         colMid: '#f9cfa6',
         colSoft: '#fef4ea',
@@ -179,6 +185,8 @@ const BRAND_CATALOG = {
         desc: 'Juicy purple grape refreshment bursting with real fruit character and springy Nata De Coco jelly bites in every satisfying sip.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
         image: './assets/products/juice%20jelly/grapes.webp',
+        imgScale: 1.03,
+        imgOffsetY: 3.4,
         colTop: '#7f3ea3',
         colMid: '#a46cc5',
         colSoft: '#f2e8f9',
@@ -193,6 +201,8 @@ const BRAND_CATALOG = {
         desc: 'Bold, electric-blue blackcurrant fruit juice balanced with juicy Nata De Coco bites — deep berry flavor with a crisp, memorable finish.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
         image: './assets/products/juice%20jelly/blackcurrant.webp',
+        imgScale: 1.03,
+        imgOffsetY: 2.4,
         colTop: '#2563eb',
         colMid: '#5b90f5',
         colSoft: '#e8f0fe',
@@ -215,6 +225,8 @@ const BRAND_CATALOG = {
         desc: 'Sun-ripened red strawberry sweetness balanced by an ultra-crisp chilled watermelon finish — smooth, light, and effortlessly crushable.',
         specValue: '500 ml PET · Electrolytes',
         image: './assets/products/bambam/strawberry-watermelon.webp',
+        imgScale: 0.99,
+        imgOffsetY: 2.0,
         colTop: '#e73257',
         colMid: '#f36d89',
         colSoft: '#fde8ed',
@@ -229,6 +241,8 @@ const BRAND_CATALOG = {
         desc: 'Bright orchard lemon and sharp lime acidity engineered to cut straight through heat and fatigue with maximum thirst-quenching crispness.',
         specValue: '500 ml PET · Electrolytes',
         image: './assets/products/bambam/lemon-lime.webp',
+        imgScale: 1.01,
+        imgOffsetY: 3.9,
         colTop: '#78b81e',
         colMid: '#a4d952',
         colSoft: '#f0fae0',
@@ -243,6 +257,8 @@ const BRAND_CATALOG = {
         desc: 'Electric tangy raspberry meets rapid-replenishment electrolytes — crafted for athletes, trails, and sun-drenched days across Nepal.',
         specValue: '500 ml PET · Electrolytes',
         image: './assets/products/bambam/bambam.webp',
+        imgScale: 1.0,
+        imgOffsetY: 0.4,
         colTop: '#0284c7',
         colMid: '#38bdf8',
         colSoft: '#e4f6fe',
@@ -257,6 +273,8 @@ const BRAND_CATALOG = {
         desc: 'Deep purple grape richness layered with playful wild-berry candy sweetness — an unapologetically fun electrolyte hit built to stand out.',
         specValue: '500 ml PET · Electrolytes',
         image: './assets/products/bambam/grape-berry.webp',
+        imgScale: 1.0,
+        imgOffsetY: 3.0,
         colTop: '#7f3ea3',
         colMid: '#a870c7',
         colSoft: '#f3e9fa',
@@ -279,6 +297,8 @@ const BRAND_CATALOG = {
         desc: 'An unapologetic golden citrus taurine surge engineered in our signature 330ml Big Can (+80ml extra) for long drives, late nights, and relentless endurance.',
         specValue: '330 ml Big Can · +80 ml Extra',
         image: './assets/products/maxTiger/max-tiger-big-330.webp',
+        imgScale: 0.94,
+        imgOffsetY: 0,
         colTop: '#f4c414',
         colMid: '#f8da5e',
         colSoft: '#fef9e0',
@@ -293,6 +313,8 @@ const BRAND_CATALOG = {
         desc: 'Our sleek Royal Blue 330ml Max Tiger Classic can — locking in sharp alpine carbonation and sustained taurine focus well past the final whistle.',
         specValue: '330 ml Classic · 1,000mg Taurine',
         image: './assets/products/maxTiger/max-tiger-classic-330.webp',
+        imgScale: 1.0,
+        imgOffsetY: 2.2,
         colTop: '#1d4ed8',
         colMid: '#5282f2',
         colSoft: '#e8f0fe',
@@ -307,6 +329,8 @@ const BRAND_CATALOG = {
         desc: 'Balanced with essential B-group vitamins and pure taurine to vitalize body and mind — crisp, clean focus in our iconic 250ml chilled can.',
         specValue: '250 ml Classic · B-Vitamins',
         image: './assets/products/maxTiger/max-tiger-250-chilled.webp',
+        imgScale: 0.78,
+        imgOffsetY: 0,
         colTop: '#dc2626',
         colMid: '#ef5b5b',
         colSoft: '#fde9e9',
@@ -329,6 +353,8 @@ const BRAND_CATALOG = {
         desc: 'Nepal’s iconic Royal Blue Classic Citrus edition — sweet, crisp carbonated citrus with taurine, caffeine, and B-vitamins for instant focus.',
         specValue: '330 ml Can · Classic Citrus',
         image: './assets/products/xtreme/xtreme-classic.webp',
+        imgScale: 1.245,
+        imgOffsetY: 11.6,
         colTop: '#132ea3',
         colMid: '#2554e8',
         colSoft: '#e8effe',
@@ -343,6 +369,8 @@ const BRAND_CATALOG = {
         desc: 'Crisp orchard green apple infused into high-pressure carbonation for sharp, tangy refreshment and relentless afternoon stamina.',
         specValue: '330 ml Can · Green Apple',
         image: './assets/products/xtreme/green-maniac.webp',
+        imgScale: 1.089,
+        imgOffsetY: 4.1,
         colTop: '#1f8a3d',
         colMid: '#52c462',
         colSoft: '#eafae9',
@@ -357,6 +385,8 @@ const BRAND_CATALOG = {
         desc: 'Bright ruby grapefruit layered over sun-ripened tropical pineapple — a bold tribute to Agro Thai’s beverage mastery.',
         specValue: '330 ml Can · Grapefruit & Pineapple',
         image: './assets/products/xtreme/tropical-punch.webp',
+        imgScale: 1.111,
+        imgOffsetY: 1.9,
         colTop: '#dd502a',
         colMid: '#f29f3d',
         colSoft: '#fef3e5',
@@ -371,6 +401,8 @@ const BRAND_CATALOG = {
         desc: 'Deep aromatic Muscat grape with lush sweetness and an unmistakable electric finish crafted to stand apart across Nepal.',
         specValue: '330 ml Can · Muscat Grape',
         image: './assets/products/xtreme/shrek-attack.webp',
+        imgScale: 1.127,
+        imgOffsetY: 3.2,
         colTop: '#6d28d9',
         colMid: '#9f67f0',
         colSoft: '#f2ebfe',
@@ -385,6 +417,8 @@ const BRAND_CATALOG = {
         desc: 'Tart, juicy crimson raspberry charged with full taurine and B-vitamin intensity for a fast, fearless flavor rush.',
         specValue: '330 ml Can · Bold Raspberry',
         image: './assets/products/xtreme/rasp-furious.webp',
+        imgScale: 1.163,
+        imgOffsetY: 6.7,
         colTop: '#c81450',
         colMid: '#f24b82',
         colSoft: '#fde9f0',
@@ -399,6 +433,8 @@ const BRAND_CATALOG = {
         desc: 'Weightless, ultra-clean citrus refreshment — full functional focus in a lighter, ultra-crisp 330ml pour.',
         specValue: '330 ml Can · Crisp Light Citrus',
         image: './assets/products/xtreme/xtremely-light.webp',
+        imgScale: 0.997,
+        imgOffsetY: 0.1,
         colTop: '#2678a8',
         colMid: '#6bb8de',
         colSoft: '#eaf6fc',
@@ -460,6 +496,12 @@ function initVerticalSplitShowcase() {
   const accBadgeEl = document.getElementById('vs-acc-badge');
   const accListEl = document.getElementById('vs-acc-list');
 
+  function applyProductScaleVars(el, flavor) {
+    if (!el || !flavor) return;
+    el.style.setProperty('--img-scale', String(flavor.imgScale ?? 1));
+    el.style.setProperty('--img-offset-y', `${flavor.imgOffsetY ?? 0}%`);
+  }
+
   function renderBrandStory(brand) {
     const meta = BRAND_STORY_META[brand.id] || BRAND_STORY_META['juice-jelly'];
     if (brandStoryEl) {
@@ -481,14 +523,17 @@ function initVerticalSplitShowcase() {
     if (trioImgLeft) {
       trioImgLeft.src = fLeft.image;
       trioImgLeft.alt = `${brand.name} — ${fLeft.name}`;
+      applyProductScaleVars(trioImgLeft, fLeft);
     }
     if (trioImgCenter) {
       trioImgCenter.src = fCenter.image;
       trioImgCenter.alt = `${brand.name} — ${fCenter.name}`;
+      applyProductScaleVars(trioImgCenter, fCenter);
     }
     if (trioImgRight) {
       trioImgRight.src = fRight.image;
       trioImgRight.alt = `${brand.name} — ${fRight.name}`;
+      applyProductScaleVars(trioImgRight, fRight);
     }
     if (trioFruitLeft) trioFruitLeft.src = fLeft.fruitCut || fLeft.fruitPrimary;
     if (trioFruitRight) trioFruitRight.src = fRight.fruitCut || fRight.fruitPrimary;
@@ -537,6 +582,7 @@ function initVerticalSplitShowcase() {
     if (accBottleEl) {
       accBottleEl.src = fCenter.image;
       accBottleEl.alt = `${brand.name} — ${fCenter.name}`;
+      applyProductScaleVars(accBottleEl, fCenter);
     }
     if (accFruitTlEl) accFruitTlEl.src = fCenter.fruitPrimary;
     if (accFruitBrEl) accFruitBrEl.src = fCenter.fruitCut || fCenter.fruitSecondary || fCenter.fruitPrimary;
@@ -857,9 +903,11 @@ function initVerticalSplitShowcase() {
     if (heroImg) {
       heroImg.src = flavor.image;
       heroImg.alt = `${brand.name} — ${flavor.name}`;
+      applyProductScaleVars(heroImg, flavor);
     }
     if (heroReflectionImg) {
       heroReflectionImg.src = flavor.image;
+      applyProductScaleVars(heroReflectionImg, flavor);
     }
     if (heroFruitPrimary) {
       heroFruitPrimary.src = flavor.fruitPrimary;
@@ -992,6 +1040,7 @@ function initVerticalSplitShowcase() {
         col.style.setProperty('--col-top', flavor.colTop);
         col.style.setProperty('--col-mid', flavor.colMid);
         col.style.setProperty('--col-soft', flavor.colSoft);
+        applyProductScaleVars(col, flavor);
 
         const tintCls = flavor.fruitTintClass ? ` ${flavor.fruitTintClass}` : '';
 
