@@ -14,34 +14,38 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./drinks.css?v=12" />
-  <script type="module" src="./js/drinksShowcase.js?v=12"></script>
+  <link rel="stylesheet" href="./drinks.css?v=23" />
+  <script type="module" src="./js/drinksShowcase.js?v=23"></script>
 </head>
 
 <body>
-  <!-- Minimal Floating Translucent Header Over Color Columns -->
-  <header class="vs-header">
-    <a href="./index.html#other-products" class="vs-brand-mark" aria-label="Back to Agro Thai Foods Portfolio">
-      <span aria-hidden="true">←</span>
-      <img src="./assets/logo/atf.png" alt="ATF" width="30" height="22" />
-      <span>Portfolio</span>
+  <!-- Minimal Sticky Header Matching Main Page Navbar + Centered Product Tabs -->
+  <header class="vs-header" id="vs-header">
+    <a href="./index.html#other-products" class="vs-brand-crest" aria-label="Agro Thai Foods — Back to Portfolio">
+      <img src="./assets/logo/atf.png" alt="ATF — Agro Thai Foods" class="vs-brand-logo" width="46" height="35"
+        decoding="async" fetchpriority="high" />
+      <span class="vs-brand-lockup">
+        <span class="vs-brand-main">AGRO THAI</span>
+        <span class="vs-brand-sub">FOODS</span>
+      </span>
     </a>
 
     <nav class="vs-nav" aria-label="Beverage Brand Switcher">
       <button type="button" class="vs-nav-btn" data-brand-switch="juice-jelly">Juice Jelly</button>
       <button type="button" class="vs-nav-btn" data-brand-switch="bambam">BAM BAM!</button>
       <button type="button" class="vs-nav-btn" data-brand-switch="max-tiger">Max Tiger</button>
-      <a href="./index.html#our-drinks" class="vs-nav-btn vs-nav-btn--xtreme">Xtreme 3D ↗</a>
-      <span class="vs-nav-divider" aria-hidden="true"></span>
-      <button type="button" class="vs-nav-icon-btn" data-open-drawer aria-label="Request Tasting Case"
-        title="Request Case / Trade Inquiry">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <rect x="2" y="4.5" width="12" height="9.5" stroke="currentColor" stroke-width="1.4" />
-          <path d="M5.5 4.5V3.5C5.5 2.1 6.6 1 8 1C9.4 1 10.5 2.1 10.5 3.5V4.5" stroke="currentColor"
-            stroke-width="1.4" />
-        </svg>
-      </button>
+      <button type="button" class="vs-nav-btn" data-brand-switch="xtreme">Xtreme</button>
     </nav>
+
+    <button type="button" class="vs-header-utility" data-open-drawer aria-label="Request Tasting Case"
+      title="Request Case / Trade Inquiry">
+      <span>Case</span>
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="2" y="4.5" width="12" height="9.5" stroke="currentColor" stroke-width="1.3" />
+        <path d="M5.5 4.5V3.5C5.5 2.1 6.6 1 8 1C9.4 1 10.5 2.1 10.5 3.5V4.5" stroke="currentColor"
+          stroke-width="1.3" />
+      </svg>
+    </button>
   </header>
 
   <main>
@@ -78,14 +82,22 @@
               </div>
             </div>
 
-            <!-- Hero Standing Product + Real Floating Fruits/Ice + Glossy Studio Floor Reflection -->
+            <!-- Hero Standing Product + Whole & Cut Fruits/Ice + Glossy Studio Floor Reflection -->
             <div class="vs-detail-visual" id="vs-detail-visual">
-              <img src="" alt="" class="vs-hero-fruit vs-hero-fruit--primary" id="vs-hero-fruit-primary" data-parallax="22" aria-hidden="true" />
-              <img src="" alt="" class="vs-hero-fruit vs-hero-fruit--secondary" id="vs-hero-fruit-secondary" data-parallax="14" aria-hidden="true" />
-              <img src="./assets/fruits/drinks/ice-cube-a.webp" alt="" class="vs-hero-ice vs-hero-ice--1" data-parallax="28" aria-hidden="true" />
-              <img src="./assets/fruits/drinks/ice-cube-b.webp" alt="" class="vs-hero-ice vs-hero-ice--2" data-parallax="18" aria-hidden="true" />
-              <img src="./assets/fruits/drinks/ice-cube-a.webp" alt="" class="vs-hero-ice vs-hero-ice--3" data-parallax="12" aria-hidden="true" />
-              <img src="./assets/fruits/drinks/water-splash.webp" alt="" class="vs-hero-splash" data-parallax="8" aria-hidden="true" />
+              <img src="" alt="" class="vs-hero-fruit vs-hero-fruit--primary" id="vs-hero-fruit-primary"
+                data-parallax="20" aria-hidden="true" />
+              <img src="" alt="" class="vs-hero-fruit vs-hero-fruit--cut" id="vs-hero-fruit-cut"
+                data-parallax="16" aria-hidden="true" />
+              <img src="" alt="" class="vs-hero-fruit vs-hero-fruit--secondary" id="vs-hero-fruit-secondary"
+                data-parallax="12" aria-hidden="true" />
+              <img src="./assets/fruits/drinks/ice-cube-a.webp" alt="" class="vs-hero-ice vs-hero-ice--1"
+                data-parallax="24" aria-hidden="true" />
+              <img src="./assets/fruits/drinks/ice-cube-b.webp" alt="" class="vs-hero-ice vs-hero-ice--2"
+                data-parallax="16" aria-hidden="true" />
+              <img src="./assets/fruits/drinks/ice-cube-a.webp" alt="" class="vs-hero-ice vs-hero-ice--3"
+                data-parallax="11" aria-hidden="true" />
+              <img src="./assets/fruits/drinks/water-splash.webp" alt="" class="vs-hero-splash" data-parallax="7"
+                aria-hidden="true" />
 
               <div class="vs-hero-product-zone">
                 <div class="vs-hero-standing">
@@ -100,12 +112,8 @@
           </div>
         </div>
 
-        <!-- Vertical Split Columns (Transforms into Right-Side Stacked Card Deck in Detail Mode) -->
+        <!-- Full-Height Vertical Flavor Columns (Glide Into Right-Side Fanned Paper Stack) -->
         <div class="vs-columns-wrap" id="vs-columns-wrap">
-          <div class="vs-stack-header" aria-hidden="true">
-            <span class="vs-stack-kicker" id="vs-stack-kicker">FLAVOR LINEUP</span>
-            <span class="vs-stack-hint">Select to explore</span>
-          </div>
           <div class="vs-columns" id="vs-columns"></div>
         </div>
       </div>
@@ -121,6 +129,80 @@
         </div>
       </div>
     </section>
+
+    <!-- Brand-Adaptive 3-Band Storytelling: Trio Horizon + Framed Spec Card & Trade CTA + Split Accordion -->
+    <section class="vs-brand-story" id="vs-brand-story" aria-label="Inside the Pour and Trade Distribution">
+      <!-- BAND 1: Product Trio Horizon Bridge -->
+      <div class="vs-band-trio">
+        <div class="vs-trio-head">
+          <h2 class="vs-trio-title" id="vs-trio-title">What's in JUICE JELLY?</h2>
+          <p class="vs-trio-sub" id="vs-trio-sub"></p>
+        </div>
+
+        <div class="vs-trio-stage">
+          <div class="vs-trio-horizon" aria-hidden="true"></div>
+          <div class="vs-trio-lineup">
+            <img src="" alt="" class="vs-trio-fruit vs-trio-fruit--left" id="vs-trio-fruit-left" aria-hidden="true" />
+            <div class="vs-trio-item vs-trio-item--side">
+              <img src="" alt="" class="vs-trio-img" id="vs-trio-img-left" loading="lazy" decoding="async" />
+            </div>
+            <div class="vs-trio-item vs-trio-item--center">
+              <img src="" alt="" class="vs-trio-img" id="vs-trio-img-center" loading="lazy" decoding="async" />
+            </div>
+            <div class="vs-trio-item vs-trio-item--side">
+              <img src="" alt="" class="vs-trio-img" id="vs-trio-img-right" loading="lazy" decoding="async" />
+            </div>
+            <img src="" alt="" class="vs-trio-fruit vs-trio-fruit--right" id="vs-trio-fruit-right" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BAND 2: Saturated Brand Band + Framed Editorial Spec Card + High-Contrast Trade CTA -->
+      <div class="vs-band-card">
+        <div class="vs-card-inner">
+          <h3 class="vs-card-title" id="vs-card-title"></h3>
+          <p class="vs-card-sub" id="vs-card-sub"></p>
+
+          <div class="vs-spec-frame">
+            <div class="vs-frame-bar">Inside the Pour · Formulation &amp; Pack Specs</div>
+            <div class="vs-frame-cols">
+              <div class="vs-frame-col">
+                <h4 class="vs-frame-col-title">Core Formulation</h4>
+                <ul class="vs-frame-list" id="vs-frame-col1"></ul>
+              </div>
+              <div class="vs-frame-col">
+                <h4 class="vs-frame-col-title">Pack &amp; Wholesale Specs</h4>
+                <ul class="vs-frame-list" id="vs-frame-col2"></ul>
+              </div>
+            </div>
+            <div class="vs-frame-bar vs-frame-bar--mid">Signature Fruit &amp; Flavor Lineup</div>
+            <div class="vs-frame-flavors" id="vs-frame-flavors"></div>
+          </div>
+
+          <div class="vs-trade-cta-wrap">
+            <button type="button" class="vs-trade-pill-cta" id="vs-trade-cta">Request Mixed Tasting Case</button>
+            <p class="vs-trade-footnote">*Direct cold-store dispatch · 77 districts across Nepal · Mixed flavor cases available</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAND 3: Clean White Split Interactive Accordion -->
+      <div class="vs-band-accordion">
+        <div class="vs-acc-inner">
+          <h3 class="vs-acc-heading" id="vs-acc-heading">Ingredients &amp; Trade Details</h3>
+          <div class="vs-acc-grid">
+            <div class="vs-acc-visual" id="vs-acc-visual">
+              <img src="" alt="" class="vs-acc-fruit vs-acc-fruit--tl" id="vs-acc-fruit-tl" aria-hidden="true" />
+              <img src="" alt="" class="vs-acc-fruit vs-acc-fruit--br" id="vs-acc-fruit-br" aria-hidden="true" />
+              <img src="" alt="" class="vs-acc-bottle" id="vs-acc-bottle" loading="lazy" decoding="async" />
+              <span class="vs-acc-badge" id="vs-acc-badge">Serve Ice-Cold · 4°C</span>
+            </div>
+
+            <div class="vs-acc-list" id="vs-acc-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Clean Minimal Studio Footer -->
@@ -130,10 +212,11 @@
         <button type="button" data-brand-switch="juice-jelly">Juice Jelly</button>
         <button type="button" data-brand-switch="bambam">BAM BAM!</button>
         <button type="button" data-brand-switch="max-tiger">Max Tiger</button>
-        <a href="./index.html#our-drinks">Xtreme 3D Lab ↗</a>
+        <button type="button" data-brand-switch="xtreme">Xtreme</button>
         <button type="button" data-open-drawer>Request Trade Catalog</button>
       </div>
-      <p class="vs-footer-copy">© 2026 Agro Thai Foods Pvt. Ltd. · Kamaladi, Kathmandu · 77 Districts Cold-Store Reach</p>
+      <p class="vs-footer-copy">© 2026 Agro Thai Foods Pvt. Ltd. · Kamaladi, Kathmandu · 77 Districts Cold-Store Reach
+      </p>
     </div>
   </footer>
 

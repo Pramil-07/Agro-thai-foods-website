@@ -9,6 +9,121 @@ const ICE_A = './assets/fruits/drinks/ice-cube-a.webp';
 const ICE_B = './assets/fruits/drinks/ice-cube-b.webp';
 const WATER_SPLASH = './assets/fruits/drinks/water-splash.webp';
 
+const BRAND_STORY_META = {
+  'juice-jelly': {
+    cream: '#fff7e8',
+    band: '#0c7a62',
+    pastel: '#9ee2c8',
+    cta: '#fde047',
+    visualGrad: 'linear-gradient(155deg, #f5b982 0%, #e73257 100%)',
+    trioIndices: [0, 1, 3],
+    subtitle: '25% real tropical fruit juice paired with tender, chewy Nata De Coco cubes — crafted for chilled, playful refreshment.',
+    cardTitle: 'Real Fruit Juice + Chewy Nata De Coco',
+    cardSub: 'A playful Thai-crafted fruit drink built for instant shelf appeal, chilled cafe pours, and all-age refreshment across Nepal.',
+    col1: [
+      { icon: './assets/fruits/drinks/cut-pink-guava.webp', text: '25% real tropical fruit juice' },
+      { icon: './assets/fruits/drinks/cut-litchi.webp', text: 'Tender Nata De Coco jelly cubes' },
+      { icon: ICE_A, text: 'Smooth, non-carbonated chill' },
+    ],
+    col2: [
+      { icon: './assets/fruits/drinks/cut-mango.webp', text: '24 × 250ml wide-mouth PET case' },
+      { icon: ICE_B, text: 'Best served chilled at 4°C' },
+      { icon: './assets/fruits/drinks/cut-grapes.webp', text: '77-district cold-store reach' },
+    ],
+    badge: 'Serve Ice-Cold · 4°C',
+    accordion: [
+      { icon: './assets/fruits/drinks/cut-pink-guava.webp', title: '25% Real Fruit Juice', body: 'Blended with aromatic tropical fruit concentrates for vibrant natural flavor in every chilled pour.' },
+      { icon: './assets/fruits/drinks/cut-litchi.webp', title: 'Chewy Nata De Coco Cubes', body: 'Bouncy, tender coconut jelly bites suspended throughout the bottle for a signature playful texture.' },
+      { icon: './assets/fruits/drinks/cut-mango.webp', title: 'Retail Case Pack & Mixed Orders', body: '24 × 250ml bottles per tray. Mixed-flavor tasting cases available for cafes, marts, and distributors.' },
+      { icon: ICE_A, title: '77-District Cold-Store Reach', body: 'Direct dispatch from Agro Thai Foods cold-store hubs across Nepal with fast restock turnaround.' },
+    ],
+  },
+  bambam: {
+    cream: '#eef8ff',
+    band: '#075985',
+    pastel: '#7dd3fc',
+    cta: '#fde047',
+    visualGrad: 'linear-gradient(155deg, #38bdf8 0%, #0284c7 100%)',
+    trioIndices: [0, 2, 1],
+    subtitle: 'Rapid-replenishment 500ml electrolyte hydration in four bold fruit flavors — engineered for heat, trails, and nonstop motion.',
+    cardTitle: 'Fast Electrolytes, Zero Heavy Aftertaste',
+    cardSub: 'Light, crisp hydration in an ergonomic 500ml bottle designed for athletes, summer heat, and high-turnover retail chillers.',
+    col1: [
+      { icon: './assets/fruits/drinks/cut-blue-raspberry.webp', text: 'Balanced rapid-hydration electrolytes' },
+      { icon: './assets/fruits/drinks/cut-strawberry.webp', text: 'Crisp fruit-forward refreshment' },
+      { icon: ICE_A, text: 'Clean, light crushable finish' },
+    ],
+    col2: [
+      { icon: './assets/fruits/drinks/cut-citrus.webp', text: '12 × 500ml ergonomic PET case' },
+      { icon: ICE_B, text: 'Serve ice-cold at 3–5°C' },
+      { icon: './assets/fruits/drinks/cut-grapes.webp', text: '77-district gym & retail reach' },
+    ],
+    badge: '500ml Electrolytes · 3–5°C',
+    accordion: [
+      { icon: './assets/fruits/drinks/cut-blue-raspberry.webp', title: 'Rapid Electrolyte Blend', body: 'Formulated to replenish hydration quickly during workouts, treks, and hot afternoons.' },
+      { icon: './assets/fruits/drinks/cut-citrus.webp', title: 'Ergonomic 500ml Grip Bottle', body: 'Generous half-liter pour built for gyms, trails, and grab-and-go retail coolers.' },
+      { icon: './assets/fruits/drinks/cut-strawberry.webp', title: 'Wholesale Case & Tasting Packs', body: '12 × 500ml retail cases with mixed-flavor tasting packs available for new trade partners.' },
+      { icon: ICE_A, title: 'Nationwide Cold-Store Dispatch', body: 'Reliable stock coverage across all 77 districts of Nepal through Agro Thai Foods.' },
+    ],
+  },
+  'max-tiger': {
+    cream: '#fffbeb',
+    band: '#1e293b',
+    pastel: '#fde68a',
+    cta: '#facc15',
+    visualGrad: 'linear-gradient(155deg, #f4c414 0%, #d97706 100%)',
+    trioIndices: [1, 0, 2],
+    subtitle: 'Thai-precision taurine and B-vitamin energy in our signature 330ml Big Can (+80ml extra) for relentless endurance.',
+    cardTitle: '330ml Big Can · +80ml Extra Charge',
+    cardSub: 'Crafted with 1,000mg taurine and B-group vitamins to keep drivers, builders, and night owls sharp past the final mile.',
+    col1: [
+      { icon: './assets/fruits/drinks/cut-citrus.webp', text: '1,000mg pure taurine per can' },
+      { icon: './assets/fruits/drinks/cut-tropical.webp', text: 'Vitamin B3, B5, B6 & B12 complex' },
+      { icon: ICE_A, text: 'Sharp, lasting alpine carbonation' },
+    ],
+    col2: [
+      { icon: './assets/fruits/classic.png', text: '24 × 330ml Big Can / 250ml trays' },
+      { icon: ICE_B, text: 'Best served chilled at 4°C' },
+      { icon: './assets/fruits/lite.png', text: 'High-velocity 77-district reach' },
+    ],
+    badge: '330ml Big Can · +80ml Extra',
+    accordion: [
+      { icon: './assets/fruits/drinks/cut-citrus.webp', title: '1,000mg Taurine + B-Vitamins', body: 'Balanced functional energy engineered with Thai formulation precision for clean endurance.' },
+      { icon: './assets/fruits/classic.png', title: '330ml Big Can Value (+80ml Bonus)', body: '32% more volume than standard 250ml cans — delivering standout consumer value on shelves.' },
+      { icon: './assets/fruits/drinks/cut-tropical.webp', title: 'Trade Trays & Distributor Pricing', body: '24-can aluminum trays engineered for high-velocity highway, retail, and hospitality channels.' },
+      { icon: ICE_A, title: '77-District Cold-Store Reach', body: 'Backed by Agro Thai Foods logistics for uninterrupted nationwide stock availability.' },
+    ],
+  },
+  xtreme: {
+    cream: '#eff6ff',
+    band: '#0f2366',
+    pastel: '#93c5fd',
+    cta: '#fde047',
+    visualGrad: 'linear-gradient(155deg, #2554e8 0%, #091547 100%)',
+    trioIndices: [1, 0, 3],
+    subtitle: 'Nepal’s flagship 330ml carbonated energy lineup — 105mg caffeine, 1,000mg taurine, and five electric fruit editions.',
+    cardTitle: 'Five Electric Editions, One Iconic Charge',
+    cardSub: 'From Royal Blue Classic Citrus to Green Maniac and Rasp & Furious — built for gaming, concerts, sports, and everyday clarity.',
+    col1: [
+      { icon: './assets/fruits/drinks/cut-citrus.webp', text: '105mg caffeine + 1,000mg taurine' },
+      { icon: './assets/fruits/drinks/cut-green-apple.webp', text: 'Essential B-group vitamin blend' },
+      { icon: './assets/fruits/drinks/cut-tropical.webp', text: '5 distinct high-impact fruit editions' },
+    ],
+    col2: [
+      { icon: './assets/fruits/drinks/cut-strawberry.webp', text: '24 × 330ml sleek aluminum trays' },
+      { icon: ICE_B, text: 'Best served ice-cold at 4°C' },
+      { icon: ICE_A, text: 'Flagship visibility across 77 districts' },
+    ],
+    badge: '105mg Caffeine · 330ml Can',
+    accordion: [
+      { icon: './assets/fruits/drinks/cut-citrus.webp', title: '105mg Caffeine & 1,000mg Taurine', body: 'Instant mental focus and sustained physical drive backed by Thai beverage formulation.' },
+      { icon: './assets/fruits/drinks/cut-green-apple.webp', title: 'Five Flagship Flavor Worlds', body: 'Classic Xtreme, Green Maniac, Tropical Punch, Rasp & Furious, and Xtremely Light.' },
+      { icon: './assets/fruits/drinks/cut-tropical.webp', title: 'Event, Retail & Mixed Case Supply', body: '24 × 330ml trays with mixed-edition tasting cases for retailers, esports venues, and events.' },
+      { icon: ICE_A, title: '77-District Cold-Store Network', body: 'Nationwide cold-chain readiness across Nepal from Agro Thai Foods.' },
+    ],
+  },
+};
+
 const BRAND_CATALOG = {
   'juice-jelly': {
     id: 'juice-jelly',
@@ -21,12 +136,13 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · TROPICAL VELVET',
         desc: 'Fragrant, velvety pink guava juice packed with tender, chewy Nata De Coco jelly cubes — a playful tropical treat loved across hospitality and retail.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/flavors/jj-pink-guava.webp',
+        image: './assets/products/juice%20jelly/PINKGUAVA250.png',
         colTop: '#e73257',
         colMid: '#f26a86',
         colSoft: '#fde9ee',
         fruitPrimary: './assets/fruits/drinks/pink-guava.webp',
-        fruitSecondary: './assets/fruits/green.png',
+        fruitCut: './assets/fruits/drinks/cut-pink-guava.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-pink-guava.webp',
       },
       {
         id: 'mango',
@@ -34,12 +150,13 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · GOLDEN NECTAR',
         desc: 'Rich, sun-ripened golden mango nectar packed with plump Nata De Coco jelly cubes — an instant tropical crowd favorite for all ages.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/flavors/jj-mango.webp',
+        image: './assets/products/juice%20jelly/MANGO250b.png',
         colTop: '#f5cd19',
         colMid: '#f8de57',
         colSoft: '#fef9de',
         fruitPrimary: './assets/fruits/drinks/mango.webp',
-        fruitSecondary: './assets/fruits/classic.png',
+        fruitCut: './assets/fruits/drinks/cut-mango.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-mango.webp',
       },
       {
         id: 'litchi',
@@ -47,12 +164,13 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · FLORAL COOL',
         desc: 'Aromatic, delicately sweet summer litchi nectar paired with cool, bouncy Nata De Coco cubes — light, fragrant, and endlessly sippable.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/flavors/jj-litchi.webp',
+        image: './assets/products/juice%20jelly/LITCHI250b.png',
         colTop: '#f5b982',
         colMid: '#f9cfa6',
         colSoft: '#fef4ea',
         fruitPrimary: './assets/fruits/drinks/litchi.webp',
-        fruitSecondary: './assets/fruits/drinks/litchi.webp',
+        fruitCut: './assets/fruits/drinks/cut-litchi.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-litchi.webp',
       },
       {
         id: 'grapes',
@@ -60,12 +178,13 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · VINEYARD SWEET',
         desc: 'Juicy purple grape refreshment bursting with real fruit character and springy Nata De Coco jelly bites in every satisfying sip.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/flavors/jj-grapes.webp',
+        image: './assets/products/juice%20jelly/GRAPES250.png',
         colTop: '#7f3ea3',
         colMid: '#a46cc5',
         colSoft: '#f2e8f9',
         fruitPrimary: './assets/fruits/shrek.png',
-        fruitSecondary: './assets/fruits/shrek.png',
+        fruitCut: './assets/fruits/drinks/cut-grapes.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-grapes.webp',
       },
       {
         id: 'blackcurrant',
@@ -73,12 +192,13 @@ const BRAND_CATALOG = {
         tagline: '25% REAL FRUIT JUICE · NATA DE COCO · ELECTRIC BERRY',
         desc: 'Bold, electric-blue blackcurrant fruit juice balanced with juicy Nata De Coco bites — deep berry flavor with a crisp, memorable finish.',
         specValue: '25% Real Fruit Juice · Nata De Coco',
-        image: './assets/products/flavors/jj-blackcurrant.webp',
+        image: './assets/products/juice%20jelly/BLACKCURRANT250.png',
         colTop: '#2563eb',
         colMid: '#5b90f5',
         colSoft: '#e8f0fe',
         fruitPrimary: './assets/fruits/drinks/blackcurrant.webp',
-        fruitSecondary: './assets/fruits/shrek.png',
+        fruitCut: './assets/fruits/drinks/cut-grapes.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-grapes.webp',
       },
     ],
   },
@@ -94,11 +214,12 @@ const BRAND_CATALOG = {
         tagline: 'JUICY STRAWBERRY · CRISP WATERMELON · 500ML PET',
         desc: 'Sun-ripened red strawberry sweetness balanced by an ultra-crisp chilled watermelon finish — smooth, light, and effortlessly crushable.',
         specValue: '500 ml PET · Electrolytes',
-        image: './assets/products/flavors/bambam-strawberry.webp',
+        image: './assets/products/bambam/STRAWBERRY%20WATERMELON%202.png',
         colTop: '#e73257',
         colMid: '#f36d89',
         colSoft: '#fde8ed',
         fruitPrimary: './assets/fruits/drinks/watermelon.webp',
+        fruitCut: './assets/fruits/drinks/cut-strawberry.webp',
         fruitSecondary: './assets/fruits/drinks/strawberry.webp',
       },
       {
@@ -107,11 +228,12 @@ const BRAND_CATALOG = {
         tagline: 'ZESTY CITRUS SNAP · BEAT THE HEAT · 500ML PET',
         desc: 'Bright orchard lemon and sharp lime acidity engineered to cut straight through heat and fatigue with maximum thirst-quenching crispness.',
         specValue: '500 ml PET · Electrolytes',
-        image: './assets/products/flavors/bambam-lemon-lime.webp',
+        image: './assets/products/bambam/LEMON%20LIME%202.png',
         colTop: '#78b81e',
         colMid: '#a4d952',
         colSoft: '#f0fae0',
         fruitPrimary: './assets/fruits/drinks/lime.webp',
+        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
         fruitSecondary: './assets/fruits/lite.png',
       },
       {
@@ -120,13 +242,13 @@ const BRAND_CATALOG = {
         tagline: '500ML ELECTROLYTES · INSTANT COOL · STAY READY',
         desc: 'Electric tangy raspberry meets rapid-replenishment electrolytes — crafted for athletes, trails, and sun-drenched days across Nepal.',
         specValue: '500 ml PET · Electrolytes',
-        image: './assets/products/bambam.webp',
+        image: './assets/products/bambam/bambam.webp',
         colTop: '#0284c7',
         colMid: '#38bdf8',
         colSoft: '#e4f6fe',
-        fruitPrimary: './assets/fruits/rasp.png',
-        fruitSecondary: './assets/fruits/rasp.png',
-        fruitTintClass: 'vs-fruit-blue-tint',
+        fruitPrimary: './assets/fruits/drinks/blue-raspberry.webp',
+        fruitCut: './assets/fruits/drinks/cut-blue-raspberry.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-blue-raspberry.webp',
       },
       {
         id: 'grape-berry-candy',
@@ -134,11 +256,12 @@ const BRAND_CATALOG = {
         tagline: 'CONCORD GRAPE · WILD BERRY POP · 500ML PET',
         desc: 'Deep purple grape richness layered with playful wild-berry candy sweetness — an unapologetically fun electrolyte hit built to stand out.',
         specValue: '500 ml PET · Electrolytes',
-        image: './assets/products/flavors/bambam-grape-berry.webp',
+        image: './assets/products/bambam/GRAPE%20BERRY%20CANDY%202.png',
         colTop: '#7f3ea3',
         colMid: '#a870c7',
         colSoft: '#f3e9fa',
         fruitPrimary: './assets/fruits/shrek.png',
+        fruitCut: './assets/fruits/drinks/cut-grapes.webp',
         fruitSecondary: './assets/fruits/rasp.png',
       },
     ],
@@ -155,11 +278,12 @@ const BRAND_CATALOG = {
         tagline: '330ML BIG CAN · +80ML EXTRA · THAI PRECISION',
         desc: 'An unapologetic golden citrus taurine surge engineered in our signature 330ml Big Can for long drives, late nights, and relentless endurance.',
         specValue: '330 ml Big Can · 1,000mg Taurine',
-        image: './assets/products/max-tiger.webp',
+        image: './assets/products/maxTiger/max-tiger.webp',
         colTop: '#f4c414',
         colMid: '#f8da5e',
         colSoft: '#fef9e0',
         fruitPrimary: './assets/fruits/classic.png',
+        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
         fruitSecondary: './assets/fruits/lite.png',
       },
       {
@@ -168,11 +292,12 @@ const BRAND_CATALOG = {
         tagline: '32% MORE VOLUME · STAY CHARGED · GO FURTHER',
         desc: 'Built for maximum value and stamina — our taller 330ml aluminum Big Can locks in sharp alpine carbonation well past the final whistle.',
         specValue: '330 ml Big Can · +80 ml Bonus',
-        image: './assets/products/flavors/max-tiger-splash.webp',
+        image: './assets/products/maxTiger/max-tiger-splash.webp',
         colTop: '#1d4ed8',
         colMid: '#5282f2',
         colSoft: '#e8f0fe',
         fruitPrimary: './assets/fruits/drinks/lime.webp',
+        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
         fruitSecondary: './assets/fruits/lite.png',
       },
       {
@@ -181,12 +306,91 @@ const BRAND_CATALOG = {
         tagline: 'TAURINE + B3 · B5 · B6 · B12 · 77 DISTRICTS',
         desc: 'Balanced with essential B-group vitamins and pure taurine to vitalize body and mind — crisp, clean focus in a classic 250ml can.',
         specValue: '250 ml Classic · B-Vitamins',
-        image: './assets/products/flavors/max-tiger-250.webp',
+        image: './assets/products/maxTiger/max-tiger-250.webp',
         colTop: '#dc2626',
         colMid: '#ef5b5b',
         colSoft: '#fde9e9',
         fruitPrimary: './assets/fruits/tropical.png',
+        fruitCut: './assets/fruits/drinks/cut-tropical.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-strawberry.webp',
+      },
+    ],
+  },
+
+  xtreme: {
+    id: 'xtreme',
+    name: 'Xtreme Energy Drink',
+    shortName: 'XTREME',
+    flavors: [
+      {
+        id: 'classic-xtreme',
+        name: 'CLASSIC XTREME',
+        tagline: '330ML CAN · 105MG CAFFEINE · 1,000MG TAURINE',
+        desc: 'Nepal’s iconic Royal Blue Classic Citrus edition — sweet, crisp carbonated citrus with taurine, caffeine, and B-vitamins for instant focus.',
+        specValue: '330 ml Can · Classic Citrus',
+        image: './assets/products/xtreme/xtreme-classic.webp',
+        colTop: '#132ea3',
+        colMid: '#2554e8',
+        colSoft: '#e8effe',
+        fruitPrimary: './assets/fruits/classic.png',
+        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
+        fruitSecondary: './assets/fruits/lite.png',
+      },
+      {
+        id: 'green-maniac',
+        name: 'GREEN MANIAC',
+        tagline: '330ML CAN · GREEN APPLE · 1,000MG TAURINE',
+        desc: 'Crisp orchard green apple infused into high-pressure carbonation for sharp, tangy refreshment and relentless afternoon stamina.',
+        specValue: '330 ml Can · Green Apple',
+        image: './assets/products/xtreme/xtreme-classic.webp',
+        colTop: '#1f8a3d',
+        colMid: '#52c462',
+        colSoft: '#eafae9',
+        fruitPrimary: './assets/fruits/green.png',
+        fruitCut: './assets/fruits/drinks/cut-green-apple.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-green-apple.webp',
+      },
+      {
+        id: 'tropical-punch',
+        name: 'TROPICAL PUNCH',
+        tagline: '330ML CAN · GRAPEFRUIT & PINEAPPLE · THAI PRECISION',
+        desc: 'Bright ruby grapefruit layered over sun-ripened tropical pineapple — a bold tribute to Agro Thai’s beverage mastery.',
+        specValue: '330 ml Can · Grapefruit & Pineapple',
+        image: './assets/products/xtreme/xtreme-classic.webp',
+        colTop: '#dd502a',
+        colMid: '#f29f3d',
+        colSoft: '#fef3e5',
+        fruitPrimary: './assets/fruits/tropical.png',
+        fruitCut: './assets/fruits/drinks/cut-tropical.webp',
+        fruitSecondary: './assets/fruits/drinks/cut-mango.webp',
+      },
+      {
+        id: 'rasp-furious',
+        name: 'RASP & FURIOUS',
+        tagline: '330ML CAN · BOLD RASPBERRY · 1,000MG TAURINE',
+        desc: 'Tart, juicy crimson raspberry charged with full taurine and B-vitamin intensity for a fast, fearless flavor rush.',
+        specValue: '330 ml Can · Bold Raspberry',
+        image: './assets/products/xtreme/xtreme-classic.webp',
+        colTop: '#c81450',
+        colMid: '#f24b82',
+        colSoft: '#fde9f0',
+        fruitPrimary: './assets/fruits/rasp.png',
+        fruitCut: './assets/fruits/drinks/cut-strawberry.webp',
         fruitSecondary: './assets/fruits/drinks/strawberry.webp',
+      },
+      {
+        id: 'xtremely-light',
+        name: 'XTREMELY LIGHT',
+        tagline: '330ML CAN · CRISP LIGHT CITRUS · 95MG CAFFEINE',
+        desc: 'Weightless, ultra-clean citrus refreshment — full functional focus in a lighter, ultra-crisp 330ml pour.',
+        specValue: '330 ml Can · Crisp Light Citrus',
+        image: './assets/products/xtreme/xtreme-classic.webp',
+        colTop: '#2678a8',
+        colMid: '#6bb8de',
+        colSoft: '#eaf6fc',
+        fruitPrimary: './assets/fruits/lite.png',
+        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
+        fruitSecondary: './assets/fruits/drinks/lime.webp',
       },
     ],
   },
@@ -196,10 +400,9 @@ function initVerticalSplitShowcase() {
   const stageEl = document.getElementById('vs-stage');
   const columnsEl = document.getElementById('vs-columns');
   const crestBrandEl = document.getElementById('vs-crest-brand');
-  const stackKickerEl = document.getElementById('vs-stack-kicker');
   const brandButtons = Array.from(document.querySelectorAll('[data-brand-switch]'));
 
-  // Luxury Detail Hero Elements
+  // Editorial Detail Stage & Hero Product Elements
   const detailHero = document.getElementById('vs-detail-hero');
   const detailCopy = document.getElementById('vs-detail-copy');
   const detailVisual = document.getElementById('vs-detail-visual');
@@ -216,8 +419,154 @@ function initVerticalSplitShowcase() {
   const heroImg = document.getElementById('vs-hero-img');
   const heroReflectionImg = document.getElementById('vs-hero-reflection-img');
   const heroFruitPrimary = document.getElementById('vs-hero-fruit-primary');
+  const heroFruitCut = document.getElementById('vs-hero-fruit-cut');
   const heroFruitSecondary = document.getElementById('vs-hero-fruit-secondary');
   const parallaxNodes = Array.from(detailHero?.querySelectorAll('[data-parallax]') || []);
+
+  // Brand-Adaptive 3-Band Storytelling Elements
+  const brandStoryEl = document.getElementById('vs-brand-story');
+  const trioTitleEl = document.getElementById('vs-trio-title');
+  const trioSubEl = document.getElementById('vs-trio-sub');
+  const trioImgLeft = document.getElementById('vs-trio-img-left');
+  const trioImgCenter = document.getElementById('vs-trio-img-center');
+  const trioImgRight = document.getElementById('vs-trio-img-right');
+  const trioFruitLeft = document.getElementById('vs-trio-fruit-left');
+  const trioFruitRight = document.getElementById('vs-trio-fruit-right');
+
+  const cardTitleEl = document.getElementById('vs-card-title');
+  const cardSubEl = document.getElementById('vs-card-sub');
+  const frameCol1El = document.getElementById('vs-frame-col1');
+  const frameCol2El = document.getElementById('vs-frame-col2');
+  const frameFlavorsEl = document.getElementById('vs-frame-flavors');
+  const tradeCtaEl = document.getElementById('vs-trade-cta');
+
+  const accBottleEl = document.getElementById('vs-acc-bottle');
+  const accFruitTlEl = document.getElementById('vs-acc-fruit-tl');
+  const accFruitBrEl = document.getElementById('vs-acc-fruit-br');
+  const accBadgeEl = document.getElementById('vs-acc-badge');
+  const accListEl = document.getElementById('vs-acc-list');
+
+  function renderBrandStory(brand) {
+    const meta = BRAND_STORY_META[brand.id] || BRAND_STORY_META['juice-jelly'];
+    if (brandStoryEl) {
+      brandStoryEl.style.setProperty('--story-cream', meta.cream);
+      brandStoryEl.style.setProperty('--story-band', meta.band);
+      brandStoryEl.style.setProperty('--story-pastel', meta.pastel);
+      brandStoryEl.style.setProperty('--story-cta', meta.cta);
+      brandStoryEl.style.setProperty('--story-visual-grad', meta.visualGrad);
+    }
+
+    const [iL, iC, iR] = meta.trioIndices;
+    const fLeft = brand.flavors[iL] || brand.flavors[0];
+    const fCenter = brand.flavors[iC] || brand.flavors[0];
+    const fRight = brand.flavors[iR] || brand.flavors[brand.flavors.length - 1];
+
+    if (trioTitleEl) trioTitleEl.textContent = `What's in ${brand.shortName}?`;
+    if (trioSubEl) trioSubEl.textContent = meta.subtitle;
+
+    if (trioImgLeft) {
+      trioImgLeft.src = fLeft.image;
+      trioImgLeft.alt = `${brand.name} — ${fLeft.name}`;
+    }
+    if (trioImgCenter) {
+      trioImgCenter.src = fCenter.image;
+      trioImgCenter.alt = `${brand.name} — ${fCenter.name}`;
+    }
+    if (trioImgRight) {
+      trioImgRight.src = fRight.image;
+      trioImgRight.alt = `${brand.name} — ${fRight.name}`;
+    }
+    if (trioFruitLeft) trioFruitLeft.src = fLeft.fruitCut || fLeft.fruitPrimary;
+    if (trioFruitRight) trioFruitRight.src = fRight.fruitCut || fRight.fruitPrimary;
+
+    if (cardTitleEl) cardTitleEl.textContent = meta.cardTitle;
+    if (cardSubEl) cardSubEl.textContent = meta.cardSub;
+
+    const renderList = (items) =>
+      items
+        .map(
+          (row) => `
+            <li>
+              <span class="vs-frame-icon"><img src="${row.icon}" alt="" decoding="async" /></span>
+              <span>${row.text}</span>
+            </li>
+          `
+        )
+        .join('');
+
+    if (frameCol1El) frameCol1El.innerHTML = renderList(meta.col1);
+    if (frameCol2El) frameCol2El.innerHTML = renderList(meta.col2);
+
+    if (frameFlavorsEl) {
+      frameFlavorsEl.innerHTML = brand.flavors
+        .map(
+          (fl, idx) => `
+            <button type="button" class="vs-flavor-chip" data-story-flavor="${idx}">
+              <span class="vs-flavor-chip-img">
+                <img src="${fl.fruitCut || fl.fruitPrimary}" alt="" decoding="async" />
+              </span>
+              <span>${fl.name}</span>
+            </button>
+          `
+        )
+        .join('');
+
+      frameFlavorsEl.querySelectorAll('[data-story-flavor]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const idx = Number(chip.dataset.storyFlavor);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          openDetail(idx);
+        });
+      });
+    }
+
+    if (accBottleEl) {
+      accBottleEl.src = fCenter.image;
+      accBottleEl.alt = `${brand.name} — ${fCenter.name}`;
+    }
+    if (accFruitTlEl) accFruitTlEl.src = fCenter.fruitPrimary;
+    if (accFruitBrEl) accFruitBrEl.src = fCenter.fruitCut || fCenter.fruitSecondary || fCenter.fruitPrimary;
+    if (accBadgeEl) accBadgeEl.textContent = meta.badge;
+
+    if (accListEl) {
+      accListEl.innerHTML = meta.accordion
+        .map(
+          (item, idx) => `
+            <div class="vs-acc-item ${idx === 0 ? 'is-open' : ''}">
+              <button type="button" class="vs-acc-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                <span class="vs-acc-trigger-left">
+                  <span class="vs-acc-icon"><img src="${item.icon}" alt="" decoding="async" /></span>
+                  <span class="vs-acc-item-title">${item.title}</span>
+                </span>
+                <span class="vs-acc-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="vs-acc-body">
+                <div class="vs-acc-body-inner">
+                  <p>${item.body}</p>
+                </div>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+
+      const accItems = Array.from(accListEl.querySelectorAll('.vs-acc-item'));
+      accItems.forEach((item) => {
+        const trigger = item.querySelector('.vs-acc-trigger');
+        trigger?.addEventListener('click', () => {
+          const wasOpen = item.classList.contains('is-open');
+          accItems.forEach((other) => {
+            other.classList.remove('is-open');
+            other.querySelector('.vs-acc-trigger')?.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+  }
 
   // Trade Drawer
   const drawer = document.getElementById('dk-drawer');
@@ -230,7 +579,10 @@ function initVerticalSplitShowcase() {
   let currentBrandId = BRAND_CATALOG[params.get('brand')] ? params.get('brand') : 'juice-jelly';
   let activeFlavorIndex = -1;
   let isDetailOpen = false;
-  let flipCleanupTimer = null;
+  let switchTimer = null;
+  let settleTimer = null;
+
+  const STACK_ROTATIONS = [0, -1.2, -2.2, -3.0, -3.6];
 
   // Damped 3D Cursor Parallax State for Hero Floating Fruit & Crystal Ice
   let targetX = 0;
@@ -277,58 +629,188 @@ function initVerticalSplitShowcase() {
     targetY = 0;
   });
 
-  // FLIP Animation Helper: Smoothly glides every .vs-col between full columns and right card deck
-  function animateColsWithFlip(mutateDomFn) {
-    const cols = Array.from(columnsEl?.querySelectorAll('.vs-col') || []);
-    if (reducedMotion || cols.length === 0 || window.innerWidth <= 1080) {
-      mutateDomFn();
+  function isDesktopStack() {
+    return window.innerWidth > 1080;
+  }
+
+  function clearMotionTimers() {
+    if (switchTimer) {
+      clearTimeout(switchTimer);
+      switchTimer = null;
+    }
+    if (settleTimer) {
+      clearTimeout(settleTimer);
+      settleTimer = null;
+    }
+  }
+
+  function getCols() {
+    return Array.from(columnsEl?.querySelectorAll('.vs-col') || []);
+  }
+
+  function getStackMetrics(count) {
+    const stageW = columnsEl?.clientWidth || window.innerWidth;
+    const cardW = stageW / Math.max(count, 1);
+    const topScale = count <= 3 ? 0.72 : count === 4 ? 0.78 : 0.81;
+    const rightMargin = Math.max(28, Math.min(52, stageW * 0.032));
+    const anchorTx = stageW - rightMargin - cardW * (0.5 + 0.5 * topScale);
+    const stepX = Math.max(22, Math.min(30, stageW * 0.019));
+    const baseY = 18;
+    const stepY = 5;
+    const scaleStep = 0.018;
+    return { stageW, cardW, topScale, anchorTx, stepX, baseY, stepY, scaleStep };
+  }
+
+  function buildStackOrder(selectedIdx, count) {
+    const order = [selectedIdx];
+    for (let offset = 1; offset < count; offset += 1) {
+      order.push((selectedIdx + offset) % count);
+    }
+    return order;
+  }
+
+  function setCardVars(col, { tx, ty, rot, scale, dur, delay, zIndex }) {
+    col.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+    col.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+    col.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
+    col.style.setProperty('--scale', `${scale.toFixed(4)}`);
+    if (dur !== undefined) col.style.setProperty('--move-dur', dur);
+    if (delay !== undefined) col.style.setProperty('--move-delay', delay);
+    if (zIndex !== undefined) col.style.zIndex = String(zIndex);
+  }
+
+  function resetHoverResponsiveness(cols, waitMs) {
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      cols.forEach((col) => {
+        col.style.setProperty('--move-delay', '0ms');
+        col.style.setProperty('--move-dur', '0.36s');
+      });
+      settleTimer = null;
+    }, waitMs);
+  }
+
+  function applyLineupTransforms({ immediate = false, stagger = false } = {}) {
+    const cols = getCols();
+    if (!cols.length || !isDesktopStack()) return;
+
+    const { cardW } = getStackMetrics(cols.length);
+
+    if (immediate || reducedMotion) {
+      cols.forEach((col) => col.classList.add('is-no-transition'));
+    }
+
+    cols.forEach((col, i) => {
+      setCardVars(col, {
+        tx: i * cardW,
+        ty: 0,
+        rot: 0,
+        scale: 1,
+        dur: '0.68s',
+        delay: stagger && !reducedMotion ? `${i * 36}ms` : '0ms',
+        zIndex: 1,
+      });
+    });
+
+    if (immediate || reducedMotion) {
+      columnsEl?.getBoundingClientRect();
+      cols.forEach((col) => col.classList.remove('is-no-transition'));
+    } else if (stagger) {
+      resetHoverResponsiveness(cols, 760 + cols.length * 40);
+    }
+  }
+
+  function applyStackTransforms(selectedIdx, { immediate = false, stagger = false, dur = '0.72s' } = {}) {
+    const cols = getCols();
+    if (!cols.length || !isDesktopStack()) return;
+
+    const count = cols.length;
+    const { topScale, anchorTx, stepX, baseY, stepY, scaleStep } = getStackMetrics(count);
+    const order = buildStackOrder(selectedIdx, count);
+
+    if (immediate || reducedMotion) {
+      cols.forEach((col) => col.classList.add('is-no-transition'));
+    }
+
+    order.forEach((colIdx, rank) => {
+      const col = cols[colIdx];
+      const rot = STACK_ROTATIONS[Math.min(rank, STACK_ROTATIONS.length - 1)];
+      // Deeper sheets start gliding first so the selected flavor lands smoothly on top
+      const delayMs = stagger && !reducedMotion ? (count - 1 - rank) * 40 : 0;
+      setCardVars(col, {
+        tx: anchorTx - rank * stepX,
+        ty: baseY + rank * stepY,
+        rot,
+        scale: topScale - rank * scaleStep,
+        dur,
+        delay: `${delayMs}ms`,
+        zIndex: 30 - rank,
+      });
+    });
+
+    if (immediate || reducedMotion) {
+      columnsEl?.getBoundingClientRect();
+      cols.forEach((col) => col.classList.remove('is-no-transition'));
+    } else {
+      resetHoverResponsiveness(cols, 820 + count * 42);
+    }
+  }
+
+  function animateStackSwitch(newIndex) {
+    const cols = getCols();
+    if (!cols.length || !isDesktopStack() || reducedMotion) {
+      applyStackTransforms(newIndex, { immediate: reducedMotion, dur: '0.45s' });
       return;
     }
 
-    if (flipCleanupTimer) {
-      clearTimeout(flipCleanupTimer);
-      cols.forEach((c) => {
-        c.style.transition = '';
-        c.style.transform = '';
-      });
-    }
+    const count = cols.length;
+    const { topScale, anchorTx, stepX, baseY, stepY, scaleStep } = getStackMetrics(count);
+    const nextOrder = buildStackOrder(newIndex, count);
+    const targetCol = cols[newIndex];
 
-    const firstRects = cols.map((el) => el.getBoundingClientRect());
-    mutateDomFn();
-    const lastRects = cols.map((el) => el.getBoundingClientRect());
+    // Phase 1: Pull the newly selected sheet smoothly out to the left while others tuck into their new slots
+    const currentTx = parseFloat(targetCol.style.getPropertyValue('--tx')) || anchorTx - stepX;
+    const currentTy = parseFloat(targetCol.style.getPropertyValue('--ty')) || baseY + stepY;
 
-    cols.forEach((el, idx) => {
-      const first = firstRects[idx];
-      const last = lastRects[idx];
-      if (!last.width || !last.height) return;
-
-      const dx = first.left - last.left;
-      const dy = first.top - last.top;
-      const sx = first.width / last.width;
-      const sy = first.height / last.height;
-
-      el.style.transition = 'none';
-      el.style.transformOrigin = 'top left';
-      el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+    nextOrder.forEach((colIdx, rank) => {
+      const col = cols[colIdx];
+      if (colIdx === newIndex) {
+        setCardVars(col, {
+          tx: currentTx - 96,
+          ty: currentTy - 10,
+          rot: -3.8,
+          scale: topScale + 0.01,
+          dur: '0.22s',
+          delay: '0ms',
+        });
+      } else {
+        const rot = STACK_ROTATIONS[Math.min(rank, STACK_ROTATIONS.length - 1)];
+        setCardVars(col, {
+          tx: anchorTx - rank * stepX,
+          ty: baseY + rank * stepY,
+          rot,
+          scale: topScale - rank * scaleStep,
+          dur: '0.48s',
+          delay: '0ms',
+          zIndex: 30 - rank,
+        });
+      }
     });
 
-    // Force single synchronous layout commit before launching GPU transition
-    columnsEl.getBoundingClientRect();
-
-    cols.forEach((el, idx) => {
-      const delay = idx * 34;
-      el.style.transition = `transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`;
-      el.style.transform = '';
-    });
-
-    flipCleanupTimer = window.setTimeout(() => {
-      cols.forEach((el) => {
-        el.style.transition = '';
-        el.style.transformOrigin = '';
-        el.style.transform = '';
+    // Phase 2: Raise the pulled sheet to the top of the stack and settle it straight (0deg)
+    switchTimer = window.setTimeout(() => {
+      setCardVars(targetCol, {
+        tx: anchorTx,
+        ty: baseY,
+        rot: 0,
+        scale: topScale,
+        dur: '0.44s',
+        delay: '0ms',
+        zIndex: 30,
       });
-      flipCleanupTimer = null;
-    }, 860 + cols.length * 36);
+      switchTimer = null;
+      resetHoverResponsiveness(cols, 480);
+    }, 215);
   }
 
   function populateHero(flavor, brand, index) {
@@ -337,8 +819,9 @@ function initVerticalSplitShowcase() {
     stageEl.style.setProperty('--active-top', flavor.colTop);
     stageEl.style.setProperty('--active-mid', flavor.colMid);
     stageEl.style.setProperty('--active-soft', flavor.colSoft);
+    brandStoryEl?.style.setProperty('--brand-accent', flavor.colTop);
 
-    // Reset staggered reveal classes to replay silky entrance
+    // Reset staggered editorial & hero visual reveal classes
     detailCopy?.classList.remove('is-revealed');
     detailVisual?.classList.remove('is-revealed');
 
@@ -364,17 +847,20 @@ function initVerticalSplitShowcase() {
     if (heroReflectionImg) {
       heroReflectionImg.src = flavor.image;
     }
-
     if (heroFruitPrimary) {
       heroFruitPrimary.src = flavor.fruitPrimary;
       heroFruitPrimary.classList.toggle('vs-fruit-blue-tint', Boolean(flavor.fruitTintClass));
     }
+    if (heroFruitCut) {
+      heroFruitCut.src = flavor.fruitCut || flavor.fruitSecondary || flavor.fruitPrimary;
+      heroFruitCut.classList.toggle('vs-fruit-blue-tint', Boolean(flavor.fruitTintClass));
+    }
     if (heroFruitSecondary) {
-      heroFruitSecondary.src = flavor.fruitSecondary || flavor.fruitPrimary;
+      heroFruitSecondary.src = flavor.fruitSecondary || flavor.fruitCut || flavor.fruitPrimary;
       heroFruitSecondary.classList.toggle('vs-fruit-blue-tint', Boolean(flavor.fruitTintClass));
     }
 
-    // Trigger silk reveal on next frame
+    // Trigger smooth editorial & hero bottle entrance on next frame
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         detailCopy?.classList.add('is-revealed');
@@ -386,25 +872,27 @@ function initVerticalSplitShowcase() {
   function openDetail(index) {
     const brand = BRAND_CATALOG[currentBrandId];
     if (!brand || !brand.flavors[index]) return;
+    if (isDetailOpen && index === activeFlavorIndex) return;
+
+    clearMotionTimers();
 
     const flavor = brand.flavors[index];
     const wasOpen = isDetailOpen;
     activeFlavorIndex = index;
     isDetailOpen = true;
 
-    const applyState = () => {
-      stageEl?.classList.add('is-detail-open');
-      detailHero?.setAttribute('aria-hidden', 'false');
-      Array.from(columnsEl?.querySelectorAll('.vs-col') || []).forEach((col, i) => {
-        col.classList.toggle('is-selected', i === index);
-        col.setAttribute('aria-pressed', i === index ? 'true' : 'false');
-      });
-    };
+    stageEl?.classList.add('is-detail-open');
+    detailHero?.setAttribute('aria-hidden', 'false');
+
+    getCols().forEach((col, i) => {
+      col.classList.toggle('is-selected', i === index);
+      col.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
 
     if (!wasOpen) {
-      animateColsWithFlip(applyState);
+      applyStackTransforms(index, { stagger: true, dur: '0.72s' });
     } else {
-      applyState();
+      animateStackSwitch(index);
     }
 
     populateHero(flavor, brand, index);
@@ -416,6 +904,8 @@ function initVerticalSplitShowcase() {
 
   function closeDetail() {
     if (!isDetailOpen) return;
+    clearMotionTimers();
+
     isDetailOpen = false;
     activeFlavorIndex = -1;
     targetX = 0;
@@ -423,15 +913,15 @@ function initVerticalSplitShowcase() {
 
     detailCopy?.classList.remove('is-revealed');
     detailVisual?.classList.remove('is-revealed');
+    stageEl?.classList.remove('is-detail-open');
+    detailHero?.setAttribute('aria-hidden', 'true');
 
-    animateColsWithFlip(() => {
-      stageEl?.classList.remove('is-detail-open');
-      detailHero?.setAttribute('aria-hidden', 'true');
-      Array.from(columnsEl?.querySelectorAll('.vs-col') || []).forEach((col) => {
-        col.classList.remove('is-selected');
-        col.setAttribute('aria-pressed', 'false');
-      });
+    getCols().forEach((col) => {
+      col.classList.remove('is-selected');
+      col.setAttribute('aria-pressed', 'false');
     });
+
+    applyLineupTransforms({ stagger: true });
   }
 
   function openDrawer(prefillText) {
@@ -456,6 +946,7 @@ function initVerticalSplitShowcase() {
   function loadBrand(brandId) {
     const brand = BRAND_CATALOG[brandId] || BRAND_CATALOG['juice-jelly'];
     currentBrandId = brand.id;
+    clearMotionTimers();
 
     // Reset detail mode cleanly when switching brands
     if (isDetailOpen) {
@@ -472,10 +963,10 @@ function initVerticalSplitShowcase() {
     });
 
     if (crestBrandEl) crestBrandEl.textContent = brand.name;
-    if (stackKickerEl) stackKickerEl.textContent = `${brand.shortName} LINEUP`;
 
     if (columnsEl) {
       columnsEl.innerHTML = '';
+      columnsEl.style.setProperty('--col-count', String(brand.flavors.length));
 
       brand.flavors.forEach((flavor, idx) => {
         const col = document.createElement('article');
@@ -489,7 +980,6 @@ function initVerticalSplitShowcase() {
         col.style.setProperty('--col-soft', flavor.colSoft);
 
         const tintCls = flavor.fruitTintClass ? ` ${flavor.fruitTintClass}` : '';
-        const numLabel = String(idx + 1).padStart(2, '0');
 
         col.innerHTML = `
           <div class="vs-top-art" aria-hidden="true">
@@ -505,19 +995,9 @@ function initVerticalSplitShowcase() {
           </div>
 
           <img src="${WATER_SPLASH}" alt="" class="vs-col-splash" aria-hidden="true" decoding="async" />
-          <img src="${flavor.fruitSecondary || flavor.fruitPrimary}" alt="" class="vs-fruit-base${tintCls}" aria-hidden="true" decoding="async" />
+          <img src="${flavor.fruitCut || flavor.fruitSecondary || flavor.fruitPrimary}" alt="" class="vs-fruit-base${tintCls}" aria-hidden="true" decoding="async" />
           <img src="${ICE_B}" alt="" class="vs-ice vs-ice--base-l" aria-hidden="true" decoding="async" />
           <img src="${ICE_A}" alt="" class="vs-ice vs-ice--base-r" aria-hidden="true" decoding="async" />
-
-          <!-- Compact Stacked-Card Metadata (Shown when cards stack on right) -->
-          <div class="vs-card-meta">
-            <div class="vs-card-top-row">
-              <span class="vs-card-num">${numLabel}</span>
-              <span class="vs-card-viewing">Viewing</span>
-            </div>
-            <span class="vs-card-title">${flavor.name}</span>
-            <span class="vs-card-spec">${flavor.specValue}</span>
-          </div>
 
           <div class="vs-product-zone">
             <div class="vs-product-standing">
@@ -547,12 +1027,30 @@ function initVerticalSplitShowcase() {
 
         columnsEl.appendChild(col);
       });
+
+      applyLineupTransforms({ immediate: true });
     }
+
+    renderBrandStory(brand);
 
     const nextUrl = `${window.location.pathname}?brand=${brand.id}`;
     window.history.replaceState(null, '', nextUrl);
     document.title = `${brand.name} — Agro Thai Foods`;
   }
+
+  tradeCtaEl?.addEventListener('click', () => {
+    const brand = BRAND_CATALOG[currentBrandId];
+    openDrawer(brand ? `${brand.name} — Mixed Flavor Tasting Case` : 'Mixed Flavor Tasting Case');
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isDesktopStack()) return;
+    if (isDetailOpen && activeFlavorIndex >= 0) {
+      applyStackTransforms(activeFlavorIndex, { immediate: true });
+    } else {
+      applyLineupTransforms({ immediate: true });
+    }
+  });
 
   backBtn?.addEventListener('click', closeDetail);
 
@@ -615,6 +1113,13 @@ function initVerticalSplitShowcase() {
     drawerForm.reset();
     if (drawerProductInput) drawerProductInput.value = savedProduct;
   });
+
+  const vsHeader = document.getElementById('vs-header');
+  const syncHeaderScroll = () => {
+    vsHeader?.classList.toggle('is-scrolled', window.scrollY > 36);
+  };
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  syncHeaderScroll();
 
   loadBrand(currentBrandId);
 }

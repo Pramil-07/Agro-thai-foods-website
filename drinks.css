@@ -36,7 +36,7 @@ body {
 }
 
 /* ==========================================================================
-   1. Minimal Floating Glass Header Over Full-Bleed Columns
+   1. Minimal Sticky Header (Matching Main Page Navbar + Centered Product Tabs)
    ========================================================================== */
 .vs-header {
   position: fixed;
@@ -44,71 +44,124 @@ body {
   left: 0;
   right: 0;
   z-index: 60;
-  display: flex;
+  height: 68px;
+  padding: 0 clamp(1.25rem, 3.6vw, 3.2rem);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  padding: 0.95rem clamp(1rem, 3vw, 2.2rem);
-  pointer-events: none;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(12, 14, 22, 0.28) 0%, rgba(12, 14, 22, 0) 100%);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.4s var(--ease-luxury),
+    color 0.4s var(--ease-luxury),
+    border-color 0.4s var(--ease-luxury);
 }
 
-.vs-brand-mark {
-  pointer-events: auto;
+.vs-header.is-scrolled {
+  background: rgba(248, 248, 246, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-dark);
+  border-bottom-color: rgba(20, 22, 29, 0.08);
+}
+
+.vs-brand-crest {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: #ffffff;
+  gap: 0.62rem;
+  color: inherit;
   text-decoration: none;
-  padding: 0.44rem 0.92rem;
-  border-radius: 999px;
-  background: rgba(16, 18, 26, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+}
+
+.vs-brand-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+  transition: filter 0.3s ease, transform 0.35s var(--ease-luxury);
+}
+
+.vs-brand-crest:hover .vs-brand-logo {
+  transform: scale(1.05);
+}
+
+.vs-header.is-scrolled .vs-brand-logo {
+  filter: brightness(0) opacity(0.92);
+}
+
+.vs-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 0.22rem;
+}
+
+.vs-brand-main {
   font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 800;
+  font-size: clamp(0.84rem, 1.1vw, 1.02rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: background-color 0.28s ease, transform 0.28s var(--ease-luxury);
+  color: currentColor;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
 }
 
-.vs-brand-mark:hover {
-  background: rgba(16, 18, 26, 0.72);
-  transform: translateX(-3px);
+.vs-header.is-scrolled .vs-brand-main {
+  text-shadow: none;
 }
 
-.vs-brand-mark img {
-  width: 26px;
-  height: 20px;
-  object-fit: contain;
+.vs-brand-sub {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(0.52rem, 0.68vw, 0.62rem);
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: #ffdb58;
+  opacity: 0.96;
 }
 
+.vs-header.is-scrolled .vs-brand-sub {
+  color: #1e2ede;
+}
+
+/* Centered Product Switcher Pill Tabs (Preserving Current Tab Design) */
 .vs-nav {
-  pointer-events: auto;
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   gap: 0.18rem;
-  padding: 0.28rem 0.36rem;
+  padding: 0.26rem 0.34rem;
   border-radius: 999px;
-  background: rgba(16, 18, 26, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(16, 18, 26, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.vs-header.is-scrolled .vs-nav {
+  background: rgba(20, 22, 29, 0.08);
+  border-color: rgba(20, 22, 29, 0.12);
+  box-shadow: none;
 }
 
 .vs-nav-btn {
   appearance: none;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.46rem 0.92rem;
+  padding: 0.44rem 0.9rem;
   border-radius: 999px;
   cursor: pointer;
   text-decoration: none;
@@ -116,9 +169,18 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-luxury);
 }
 
+.vs-header.is-scrolled .vs-nav-btn {
+  color: rgba(20, 22, 29, 0.78);
+}
+
 .vs-nav-btn:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.18);
+}
+
+.vs-header.is-scrolled .vs-nav-btn:hover {
+  color: var(--ink-dark);
+  background: rgba(20, 22, 29, 0.08);
 }
 
 .vs-nav-btn.is-active {
@@ -127,8 +189,17 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
+.vs-header.is-scrolled .vs-nav-btn.is-active {
+  background: var(--ink-dark);
+  color: #ffffff;
+}
+
 .vs-nav-btn--xtreme {
   color: #ffe266;
+}
+
+.vs-header.is-scrolled .vs-nav-btn--xtreme {
+  color: #1e2ede;
 }
 
 .vs-nav-btn--xtreme:hover {
@@ -136,33 +207,41 @@ body {
   background: rgba(255, 226, 102, 0.22);
 }
 
-.vs-nav-divider {
-  width: 1px;
-  height: 16px;
-  background: rgba(255, 255, 255, 0.25);
-  margin: 0 0.2rem;
-}
-
-.vs-nav-icon-btn {
+/* Right Utility Action (Matching Main Page .header-utility) */
+.vs-header-utility {
+  justify-self: end;
   appearance: none;
   border: none;
   background: transparent;
-  color: #ffffff;
-  width: 32px;
-  height: 30px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
+  color: inherit;
+  padding: 0.35rem 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.92;
   cursor: pointer;
-  transition: background-color 0.22s ease;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.28s ease, transform 0.28s var(--ease-luxury);
 }
 
-.vs-nav-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+.vs-header.is-scrolled .vs-header-utility {
+  text-shadow: none;
+}
+
+.vs-header-utility:hover,
+.vs-header-utility:focus-visible {
+  opacity: 1;
+  transform: translateY(-1px);
+  outline: none;
 }
 
 /* ==========================================================================
-   2. Studio Stage Shell (Full-Bleed Columns <-> Luxury Detail + Right Stack)
+   2. Studio Stage Shell (Full-Bleed Columns <-> Right Fanned Paper Stack)
    ========================================================================== */
 .vs-stage {
   position: relative;
@@ -173,67 +252,75 @@ body {
 .vs-stage-shell {
   position: relative;
   width: 100%;
-  min-height: 94vh;
-  display: flex;
-  align-items: stretch;
+  height: 94vh;
+  min-height: 680px;
   overflow: hidden;
 }
 
 .vs-columns-wrap {
   position: relative;
-  z-index: 5;
-  flex: 1 1 100%;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  transition: flex-basis 0.78s var(--ease-luxury), background-color 0.65s ease;
-}
-
-.vs-stack-header {
-  display: none;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .vs-columns {
-  display: flex;
+  position: relative;
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 94vh;
-  align-items: stretch;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* ==========================================================================
-   3. Individual Split-Column Flavor Panel (Default Lineup View)
+   3. Individual Full-Height Flavor Poster Card
+      Keeps exact vertical structure & proportions in both Lineup & Stack modes
    ========================================================================== */
 .vs-col {
-  position: relative;
-  flex: 1 1 0%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--col-count, 4));
+  height: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: 5.1rem 0.85rem 0;
-  /* Crisp Reference Studio Horizon: Saturated color meets pure white glossy floor at 76% */
+  /* Crisp Studio Horizon: Saturated color meets pure white glossy floor at 76% */
   background: linear-gradient(180deg,
       var(--col-top) 0%,
       var(--col-mid) 56%,
       var(--col-soft) 74.5%,
       #ffffff 76.2%,
       #ffffff 100%);
+  border-radius: 0px;
+  box-shadow: 0 0 0 rgba(10, 12, 20, 0);
   overflow: hidden;
   cursor: pointer;
-  transition: flex 0.68s var(--ease-luxury), filter 0.5s ease;
+  pointer-events: auto;
   isolation: isolate;
-  will-change: transform, flex;
+  transform-origin: center center;
+  transform: translate3d(calc(var(--tx, 0px) + var(--hover-x, 0px)), var(--ty, 0px), 0)
+    rotate(var(--rot, 0deg))
+    scale(var(--scale, 1));
+  transition:
+    transform var(--move-dur, 0.72s) var(--ease-silk) var(--move-delay, 0ms),
+    border-radius 0.56s var(--ease-silk) var(--move-delay, 0ms),
+    box-shadow 0.52s ease,
+    filter 0.36s ease;
+  will-change: transform;
 }
 
-.vs-stage:not(.is-detail-open) .vs-columns:hover .vs-col {
-  flex: 0.93 1 0%;
+.vs-col.is-no-transition {
+  transition: none !important;
 }
 
-.vs-stage:not(.is-detail-open) .vs-columns:hover .vs-col:hover,
+.vs-stage:not(.is-detail-open) .vs-col:hover,
 .vs-stage:not(.is-detail-open) .vs-col:focus-visible {
-  flex: 1.42 1 0%;
+  z-index: 4;
+  filter: brightness(1.03);
   outline: none;
 }
 
@@ -254,8 +341,8 @@ body {
 .vs-top-art {
   position: relative;
   z-index: 4;
-  width: min(215px, 82%);
-  height: clamp(128px, 17vh, 178px);
+  width: min(175px, 72%);
+  height: clamp(82px, 11.5vh, 118px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -268,7 +355,7 @@ body {
   animation-delay: -2.4s;
 }
 
-.vs-col:hover .vs-top-art {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-top-art {
   transform: translateY(-9px) scale(1.08) rotate(-2deg);
 }
 
@@ -330,19 +417,19 @@ body {
   z-index: 6;
 }
 
-.vs-col:hover .vs-ice--upper {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-ice--upper {
   transform: translateY(-10px) rotate(28deg) scale(1.1);
 }
 
-.vs-col:hover .vs-ice--mid {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-ice--mid {
   transform: translateY(-8px) rotate(-32deg) scale(1.08);
 }
 
-.vs-col:hover .vs-ice--base-l {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-ice--base-l {
   transform: translate(-6px, -7px) rotate(-22deg) scale(1.06);
 }
 
-.vs-col:hover .vs-ice--base-r {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-ice--base-r {
   transform: translate(6px, -7px) rotate(32deg) scale(1.06);
 }
 
@@ -367,11 +454,11 @@ body {
   transform: rotate(15deg);
 }
 
-.vs-col:hover .vs-fruit-base {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-fruit-base {
   transform: translateY(-8px) rotate(-22deg) scale(1.1);
 }
 
-.vs-col:nth-child(even):hover .vs-fruit-base {
+.vs-stage:not(.is-detail-open) .vs-col:nth-child(even):hover .vs-fruit-base {
   transform: translateY(-8px) rotate(22deg) scale(1.1);
 }
 
@@ -390,7 +477,7 @@ body {
   transition: transform 0.72s var(--ease-luxury), opacity 0.5s ease;
 }
 
-.vs-col:hover .vs-col-splash {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-col-splash {
   transform: translateX(-50%) translateY(-6px) scale(1.08);
   opacity: 0.84;
 }
@@ -405,7 +492,7 @@ body {
   }
 }
 
-/* Center Vertical Rotated Typography (Signature Reference Feature) */
+/* Center Vertical Rotated Typography (Behind Hero Bottle Overlap) */
 .vs-vertical-text {
   position: relative;
   z-index: 4;
@@ -415,14 +502,14 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.18rem;
-  margin: 0.35rem 0 0.75rem;
+  gap: 0.16rem;
+  margin: 0.2rem 0 -7.5vh;
   user-select: none;
   pointer-events: none;
   transition: transform 0.6s var(--ease-luxury), opacity 0.4s ease;
 }
 
-.vs-col:hover .vs-vertical-text {
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-vertical-text {
   transform: rotate(180deg) scale(1.05);
 }
 
@@ -450,11 +537,11 @@ body {
 }
 
 /* ==========================================================================
-   4. Standing Product + Crisp Flush Glossy Floor Reflection (Reference Match)
+   4. Hero-Dominant Standing Product + Realistic Flush Studio Floor Reflection
    ========================================================================== */
 .vs-product-zone {
   position: relative;
-  z-index: 5;
+  z-index: 6;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -464,8 +551,9 @@ body {
 
 .vs-product-standing {
   position: relative;
-  z-index: 5;
-  height: clamp(185px, 25vh, 265px);
+  z-index: 6;
+  width: 100%;
+  height: clamp(290px, 44vh, 430px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -473,79 +561,80 @@ body {
 
 .vs-product-img {
   display: block;
+  height: 100%;
   max-height: 100%;
-  max-width: 176px;
+  max-width: 84%;
   width: auto;
-  height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.14));
+  object-position: bottom center;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.16));
   transition: transform 0.65s var(--ease-luxury), filter 0.55s ease;
 }
 
-.vs-col:hover .vs-product-img {
-  transform: translateY(-12px) scale(1.065);
-  filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.22));
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-product-img {
+  transform: translateY(-10px) scale(1.05);
+  filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.24));
 }
 
-/* Subtle Ground Contact Shadow Right at the Studio Horizon Seam */
+/* Tight Ground Contact Shadow Right at the Studio Horizon Seam */
 .vs-contact-shadow {
-  width: 118px;
-  height: 10px;
+  width: 146px;
+  height: 11px;
   margin-top: -5px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(16, 18, 26, 0.24) 0%, rgba(16, 18, 26, 0.08) 48%, transparent 74%);
+  background: radial-gradient(ellipse at center, rgba(16, 18, 26, 0.28) 0%, rgba(16, 18, 26, 0.1) 46%, transparent 74%);
   pointer-events: none;
-  z-index: 4;
+  z-index: 5;
   transition: transform 0.65s var(--ease-luxury), opacity 0.5s ease;
 }
 
-.vs-col:hover .vs-contact-shadow {
-  transform: scale(0.82);
-  opacity: 0.55;
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-contact-shadow {
+  transform: scale(0.84);
+  opacity: 0.52;
 }
 
-/* Glossy Pure-White Studio Floor Mirror Reflection (Flush with Product Base) */
+/* Glossy Pure-White Studio Floor Mirror Reflection (Seamless Fade, Zero Cutoff) */
 .vs-reflection-wrap {
   position: relative;
   width: 100%;
-  height: clamp(118px, 16.5vh, 162px);
+  height: clamp(132px, 20.5vh, 198px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   overflow: hidden;
   pointer-events: none;
-  margin-top: -2px;
-  z-index: 3;
+  margin-top: -3px;
+  z-index: 4;
+  mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.36) 24%,
+      rgba(0, 0, 0, 0.08) 48%,
+      transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.36) 24%,
+      rgba(0, 0, 0, 0.08) 48%,
+      transparent 70%);
 }
 
 .vs-reflection-img {
   display: block;
-  max-height: clamp(185px, 25vh, 265px);
-  max-width: 176px;
+  height: clamp(290px, 44vh, 430px);
+  max-width: 84%;
   width: auto;
-  height: auto;
   object-fit: contain;
+  object-position: bottom center;
   transform: scaleY(-1);
-  transform-origin: center top;
-  opacity: 0.34;
-  filter: blur(0.45px) saturate(0.92);
-  mask-image: linear-gradient(to bottom,
-      rgba(0, 0, 0, 0.85) 0%,
-      rgba(0, 0, 0, 0.42) 26%,
-      rgba(0, 0, 0, 0.12) 52%,
-      transparent 76%);
-  -webkit-mask-image: linear-gradient(to bottom,
-      rgba(0, 0, 0, 0.85) 0%,
-      rgba(0, 0, 0, 0.42) 26%,
-      rgba(0, 0, 0, 0.12) 52%,
-      transparent 76%);
+  transform-origin: center center;
+  opacity: 0.32;
+  filter: blur(1px) saturate(0.92);
   transition: transform 0.65s var(--ease-luxury), opacity 0.55s ease;
 }
 
-/* Synchronized optical reflection lift when product hovers */
-.vs-col:hover .vs-reflection-img {
-  transform: scaleY(-1) translateY(-12px) scale(1.065);
-  opacity: 0.2;
+/* Synchronized optical reflection drop when product lifts on hover */
+.vs-stage:not(.is-detail-open) .vs-col:hover .vs-reflection-img {
+  transform: scaleY(-1) translateY(10px) scale(1.05);
+  opacity: 0.18;
 }
 
 /* Hover Floating Action Pill on White Studio Floor */
@@ -583,40 +672,29 @@ body {
   background: var(--col-top, #11131a);
 }
 
-/* Stacked-card internal metadata (hidden in column lineup, revealed in right stack) */
-.vs-card-meta {
-  display: none;
-}
-
 /* ==========================================================================
-   5. Luxury Click-to-Stack Detail Mode (.vs-stage.is-detail-open)
-      Left ~70%: Hero Product + Description + Glossy Floor Reflection
-      Right ~30%: Sleek Vertical Stacked Card Deck of All Flavors
+   5. Full-Bleed Detail Stage (.vs-detail-hero)
+      Reveals behind the right-side fanned paper stack when a flavor is clicked
    ========================================================================== */
 .vs-detail-hero {
-  position: relative;
-  flex: 0 0 0%;
-  width: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   opacity: 0;
   pointer-events: none;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition:
-    flex-basis 0.78s var(--ease-luxury),
-    opacity 0.55s ease;
+  transition: opacity 0.55s ease;
 }
 
 .vs-stage.is-detail-open .vs-detail-hero {
-  flex: 1 1 70%;
-  width: auto;
-  min-width: 0;
   opacity: 1;
   pointer-events: auto;
 }
 
-/* Cross-fading full-height hero color studio backdrop */
+/* Full-bleed active flavor studio backdrop */
 .vs-detail-backdrop {
   position: absolute;
   inset: 0;
@@ -627,14 +705,18 @@ body {
       var(--active-soft, #fef9e0) 74.5%,
       #ffffff 76.2%,
       #ffffff 100%);
-  transition: background 0.72s var(--ease-luxury);
+  transition: background 0.65s var(--ease-silk);
 }
 
 .vs-detail-backdrop::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 66% 42%, rgba(255, 255, 255, 0.28) 0%, transparent 56%);
+  background:
+    linear-gradient(90deg, rgba(14, 16, 24, 0.24) 0%, rgba(14, 16, 24, 0.1) 28%, transparent 50%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.34) 0%, transparent 38%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 76%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 76%);
   pointer-events: none;
 }
 
@@ -649,30 +731,32 @@ body {
   pointer-events: none;
 }
 
-/* Detail Top Bar (Back to All Flavors + Counter) */
+/* Detail Top Bar (Anchored Cleanly Above Left Editorial Column) */
 .vs-detail-topbar {
   position: relative;
   z-index: 12;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 5.2rem clamp(1.6rem, 4vw, 3.6rem) 0.5rem;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 5.2rem clamp(1.8rem, 3.6vw, 3.6rem) 0.4rem;
 }
 
 .vs-back-btn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  background: rgba(16, 18, 26, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(16, 18, 26, 0.34);
   color: #ffffff;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.54rem 1.12rem;
+  gap: 0.5rem;
+  padding: 0.48rem 1rem;
   border-radius: 999px;
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -681,41 +765,44 @@ body {
 }
 
 .vs-back-btn:hover {
-  background: rgba(16, 18, 26, 0.58);
-  transform: translateX(-4px);
+  background: rgba(16, 18, 26, 0.62);
+  transform: translateX(-3px);
 }
 
 .vs-detail-counter {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.88);
-  padding: 0.38rem 0.85rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.94);
+  padding: 0.46rem 0.85rem;
   border-radius: 999px;
-  background: rgba(16, 18, 26, 0.18);
+  background: rgba(16, 18, 26, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
 }
 
-/* Main Hero Two-Column Content Grid */
+/* Balanced 3-Column Stage: Left Editorial Copy | Dead-Center Hero Bottle (50%) | Right Stack Space */
 .vs-detail-grid {
   position: relative;
   z-index: 6;
   flex: 1 1 auto;
+  width: 100%;
   display: grid;
-  grid-template-columns: minmax(290px, 1.05fr) minmax(280px, 1fr);
+  grid-template-columns: 1fr minmax(320px, 440px) 1fr;
   align-items: stretch;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  padding: 0 clamp(1.6rem, 4vw, 3.6rem);
+  gap: clamp(1rem, 2vw, 2.2rem);
+  padding: 0 clamp(1.8rem, 3.6vw, 3.6rem);
 }
 
-/* Editorial Product Description Column */
+/* Editorial Product Description Column (Left 1fr) */
 .vs-detail-copy {
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-bottom: 14vh;
-  max-width: 500px;
+  padding-bottom: 16vh;
+  max-width: 390px;
 }
 
 .vs-detail-brand,
@@ -777,114 +864,112 @@ body {
 
 .vs-detail-brand {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 0.55rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.65rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
 }
 
 .vs-detail-title {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.85rem;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.2vw, 3.85rem);
+  font-size: clamp(2.5rem, 4.5vw, 4.25rem);
   font-weight: 900;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   color: #ffffff;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
 }
 
 .vs-detail-spec {
-  margin: 0 0 0.95rem;
+  margin: 0 0 1.15rem;
+  padding-left: 0.75rem;
+  border-left: 2.5px solid rgba(255, 255, 255, 0.85);
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.95);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
 .vs-detail-desc {
-  margin: 0 0 1.25rem;
-  font-size: 0.94rem;
-  line-height: 1.72;
-  color: rgba(255, 255, 255, 0.94);
-  background: rgba(16, 18, 26, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 1rem 1.2rem;
-  border-radius: 16px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+  margin: 0 0 1.45rem;
+  max-width: 36ch;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
 }
 
 .vs-detail-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .vs-detail-pill {
   font-family: var(--font-display);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  padding: 0.38rem 0.78rem;
+  padding: 0.4rem 0.82rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(16, 18, 26, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   color: #ffffff;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .vs-detail-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .vs-detail-cta {
   appearance: none;
   border: none;
   border-radius: 999px;
-  padding: 0.92rem 1.75rem;
+  padding: 0.92rem 1.7rem;
   background: var(--ink-dark);
   color: #ffffff;
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 16px 34px rgba(16, 18, 26, 0.26);
+  box-shadow: 0 16px 34px rgba(16, 18, 26, 0.28);
   transition: transform 0.35s var(--ease-luxury), background-color 0.25s ease, box-shadow 0.35s ease;
 }
 
 .vs-detail-cta:hover {
   background: #232736;
   transform: translateY(-2px);
-  box-shadow: 0 22px 42px rgba(16, 18, 26, 0.32);
+  box-shadow: 0 22px 42px rgba(16, 18, 26, 0.34);
 }
 
 .vs-detail-next {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.36);
   border-radius: 999px;
   padding: 0.88rem 1.35rem;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(16, 18, 26, 0.28);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #ffffff;
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -896,14 +981,17 @@ body {
 }
 
 .vs-detail-next:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(16, 18, 26, 0.48);
   transform: translateX(3px);
 }
 
 /* ==========================================================================
-   6. Hero Visual Stage (Large Standing Product + Floating Fruits/Ice + Reflection)
+   6. Dead-Center Hero Visual Stage (Centered Product + Whole/Cut Fruit Halo)
    ========================================================================== */
 .vs-detail-visual {
+  grid-column: 2;
+  justify-self: center;
+  width: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -925,7 +1013,8 @@ body {
 .vs-hero-standing {
   position: relative;
   z-index: 6;
-  height: clamp(260px, 38vh, 390px);
+  width: 100%;
+  height: clamp(390px, 58vh, 565px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -933,17 +1022,18 @@ body {
 
 .vs-hero-img {
   display: block;
+  height: 100%;
   max-height: 100%;
-  max-width: 260px;
+  max-width: 96%;
   width: auto;
-  height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
+  object-position: bottom center;
+  filter: drop-shadow(0 24px 38px rgba(0, 0, 0, 0.24));
   opacity: 0;
-  transform: translateY(28px) scale(0.92);
+  transform: translateY(24px) scale(0.93);
   transition:
-    transform 0.82s var(--ease-luxury),
-    opacity 0.58s ease;
+    transform 0.78s var(--ease-silk),
+    opacity 0.52s ease;
 }
 
 .vs-detail-visual.is-revealed .vs-hero-img {
@@ -952,11 +1042,11 @@ body {
 }
 
 .vs-hero-contact-shadow {
-  width: 165px;
-  height: 13px;
+  width: 210px;
+  height: 14px;
   margin-top: -6px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(16, 18, 26, 0.26) 0%, rgba(16, 18, 26, 0.08) 52%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(16, 18, 26, 0.3) 0%, rgba(16, 18, 26, 0.1) 48%, transparent 76%);
   z-index: 5;
   pointer-events: none;
 }
@@ -964,48 +1054,48 @@ body {
 .vs-hero-reflection-wrap {
   position: relative;
   width: 100%;
-  height: clamp(140px, 20vh, 210px);
+  height: clamp(138px, 20.5vh, 202px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   overflow: hidden;
   pointer-events: none;
-  margin-top: -2px;
+  margin-top: -3px;
   z-index: 4;
+  mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.36) 24%,
+      rgba(0, 0, 0, 0.08) 48%,
+      transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.36) 24%,
+      rgba(0, 0, 0, 0.08) 48%,
+      transparent 70%);
 }
 
 .vs-hero-reflection-img {
   display: block;
-  max-height: clamp(260px, 38vh, 390px);
-  max-width: 260px;
+  height: clamp(390px, 58vh, 565px);
+  max-width: 96%;
   width: auto;
-  height: auto;
   object-fit: contain;
-  transform: scaleY(-1) translateY(24px) scale(0.92);
-  transform-origin: center top;
+  object-position: bottom center;
+  transform: scaleY(-1) translateY(20px) scale(0.93);
+  transform-origin: center center;
   opacity: 0;
-  filter: blur(0.55px) saturate(0.92);
-  mask-image: linear-gradient(to bottom,
-      rgba(0, 0, 0, 0.86) 0%,
-      rgba(0, 0, 0, 0.42) 28%,
-      rgba(0, 0, 0, 0.12) 56%,
-      transparent 80%);
-  -webkit-mask-image: linear-gradient(to bottom,
-      rgba(0, 0, 0, 0.86) 0%,
-      rgba(0, 0, 0, 0.42) 28%,
-      rgba(0, 0, 0, 0.12) 56%,
-      transparent 80%);
+  filter: blur(1px) saturate(0.92);
   transition:
-    transform 0.82s var(--ease-luxury),
-    opacity 0.62s ease;
+    transform 0.78s var(--ease-silk),
+    opacity 0.56s ease;
 }
 
 .vs-detail-visual.is-revealed .vs-hero-reflection-img {
-  opacity: 0.34;
+  opacity: 0.32;
   transform: scaleY(-1) translateY(0) scale(1);
 }
 
-/* Floating Real Fruits, Crystal Ice & Splash Around Hero Product */
+/* Compact Whole & Cut Fruits, Delicate Crystal Ice & Splash Framing Hero Bottle */
 .vs-hero-fruit,
 .vs-hero-ice,
 .vs-hero-splash {
@@ -1014,7 +1104,7 @@ body {
   object-fit: contain;
   will-change: transform, opacity;
   opacity: 0;
-  transition: opacity 0.65s ease;
+  transition: opacity 0.6s ease;
 }
 
 .vs-detail-visual.is-revealed .vs-hero-fruit,
@@ -1023,245 +1113,103 @@ body {
 }
 
 .vs-detail-visual.is-revealed .vs-hero-splash {
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
 .vs-hero-fruit--primary {
-  top: 6%;
-  left: 6%;
-  width: clamp(120px, 13vw, 188px);
+  top: 11%;
+  left: 5%;
+  width: clamp(66px, 6.6vw, 96px);
   z-index: 5;
-  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.24));
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.22));
+}
+
+.vs-hero-fruit--cut {
+  top: 22%;
+  right: 4%;
+  width: clamp(60px, 5.8vw, 86px);
+  z-index: 5;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.22));
 }
 
 .vs-hero-fruit--secondary {
-  bottom: 26%;
-  right: 8%;
-  width: clamp(82px, 8.5vw, 128px);
+  bottom: 22%;
+  right: 6%;
+  width: clamp(54px, 5.2vw, 76px);
   z-index: 7;
-  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.24));
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.24));
 }
 
 .vs-hero-ice--1 {
-  top: 16%;
-  right: 10%;
-  width: clamp(54px, 5vw, 76px);
-  z-index: 7;
-  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.22));
-}
-
-.vs-hero-ice--2 {
-  bottom: 30%;
-  left: 8%;
-  width: clamp(48px, 4.6vw, 68px);
-  z-index: 7;
-  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.22));
-}
-
-.vs-hero-ice--3 {
-  bottom: 24%;
-  left: 20%;
-  width: clamp(36px, 3.4vw, 50px);
+  top: 10%;
+  right: 14%;
+  width: clamp(32px, 3vw, 46px);
   z-index: 7;
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.2));
 }
 
+.vs-hero-ice--2 {
+  bottom: 28%;
+  left: 6%;
+  width: clamp(28px, 2.6vw, 40px);
+  z-index: 7;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.2));
+}
+
+.vs-hero-ice--3 {
+  bottom: 22.5%;
+  left: 17%;
+  width: clamp(22px, 2.1vw, 32px);
+  z-index: 7;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
 .vs-hero-splash {
-  bottom: 23%;
+  bottom: 21%;
   left: 50%;
-  width: clamp(260px, 28vw, 390px);
+  width: clamp(220px, 22vw, 310px);
   z-index: 3;
   mix-blend-mode: screen;
 }
 
 /* ==========================================================================
-   7. Right-Side Vertical Stacked Card Deck (.vs-stage.is-detail-open)
+   7. Right-Side Fanned Paper Stack (.vs-stage.is-detail-open .vs-col)
+      Full-height vertical poster structure preserved — zero shrinking/morphing
    ========================================================================== */
-.vs-stage.is-detail-open .vs-columns-wrap {
-  flex: 0 0 clamp(300px, 29vw, 410px);
-  background: linear-gradient(180deg, #fafbfd 0%, #ffffff 100%);
-  border-left: 1px solid rgba(20, 22, 29, 0.08);
-  padding: 5.1rem 1.35rem 1.8rem 1.45rem;
-  box-shadow: -20px 0 50px rgba(16, 18, 26, 0.08);
-  z-index: 15;
-}
-
-.vs-stage.is-detail-open .vs-stack-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  padding: 0 0.2rem;
-}
-
-.vs-stack-kicker {
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-dark);
-}
-
-.vs-stack-hint {
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: rgba(20, 22, 29, 0.48);
-}
-
-.vs-stage.is-detail-open .vs-columns {
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.85rem;
-  min-height: 0;
-  flex: 1 1 auto;
-}
-
-/* Each Flavor Column Morphs Into a Sleek Stacked Card on the Right */
 .vs-stage.is-detail-open .vs-col {
-  flex: 0 0 auto;
-  width: 100%;
-  min-height: 112px;
-  max-height: 132px;
-  padding: 0.95rem 1.15rem;
-  border-radius: 20px;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  background: linear-gradient(135deg, var(--col-top) 0%, var(--col-mid) 100%);
+  border-radius: 22px;
   box-shadow:
-    0 12px 26px rgba(16, 18, 26, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36);
-  border: 2px solid transparent;
-  overflow: visible;
-  transition:
-    transform 0.55s var(--ease-luxury),
-    box-shadow 0.45s ease,
-    border-color 0.35s ease,
-    opacity 0.4s ease;
+    0 20px 46px rgba(10, 12, 20, 0.24),
+    0 4px 12px rgba(10, 12, 20, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.24);
+  filter: brightness(0.95);
 }
 
-.vs-stage.is-detail-open .vs-col::after {
-  display: none;
-}
-
-.vs-stage.is-detail-open .vs-col:hover {
-  transform: translateX(-8px) scale(1.015);
+.vs-stage.is-detail-open .vs-col:not(.is-selected):hover,
+.vs-stage.is-detail-open .vs-col:not(.is-selected):focus-visible {
+  --hover-x: -18px;
+  filter: brightness(1.02);
   box-shadow:
-    0 18px 36px rgba(16, 18, 26, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    0 26px 56px rgba(10, 12, 20, 0.3),
+    0 6px 16px rgba(10, 12, 20, 0.16),
+    0 0 0 1.5px rgba(255, 255, 255, 0.42);
+  outline: none;
 }
 
 .vs-stage.is-detail-open .vs-col.is-selected {
-  transform: translateX(-14px) scale(1.03);
-  border-color: #ffffff;
+  --hover-x: 0px;
+  cursor: default;
+  filter: brightness(1);
   box-shadow:
-    0 22px 44px rgba(16, 18, 26, 0.24),
-    0 0 0 4px rgba(20, 22, 29, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  z-index: 4;
+    0 32px 72px rgba(10, 12, 20, 0.34),
+    0 8px 22px rgba(10, 12, 20, 0.18),
+    0 0 0 1.5px rgba(255, 255, 255, 0.38);
 }
 
-/* Hide Full-Column Elements in Stacked Card Mode */
-.vs-stage.is-detail-open .vs-top-art,
-.vs-stage.is-detail-open .vs-vertical-text,
-.vs-stage.is-detail-open .vs-ice,
-.vs-stage.is-detail-open .vs-fruit-base,
-.vs-stage.is-detail-open .vs-col-splash,
-.vs-stage.is-detail-open .vs-contact-shadow,
-.vs-stage.is-detail-open .vs-reflection-wrap,
+/* Hide only the lineup hover CTA pill while in stacked detail mode */
 .vs-stage.is-detail-open .vs-col-cta {
-  display: none;
-}
-
-/* Reveal Compact Luxury Card Copy on Left of Each Stacked Card */
-.vs-stage.is-detail-open .vs-card-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0.22rem;
-  min-width: 0;
-  flex: 1 1 auto;
-  z-index: 2;
-}
-
-.vs-card-top-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.48rem;
-}
-
-.vs-card-num {
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.vs-card-viewing {
-  display: none;
-  font-family: var(--font-display);
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 0.16rem 0.5rem;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ink-dark);
-}
-
-.vs-col.is-selected .vs-card-viewing {
-  display: inline-flex;
-}
-
-.vs-card-title {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #ffffff;
-  line-height: 1.1;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-}
-
-.vs-card-spec {
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-/* Product Can/Bottle Scales Smoothly Into Crisp Thumbnail Inside Stacked Card */
-.vs-stage.is-detail-open .vs-product-zone {
-  width: auto;
-  flex: 0 0 64px;
-  margin-top: 0;
-  align-items: center;
-  justify-content: center;
-}
-
-.vs-stage.is-detail-open .vs-product-standing {
-  height: 98px;
-  align-items: center;
-}
-
-.vs-stage.is-detail-open .vs-product-img {
-  max-height: 98px;
-  max-width: 64px;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.26));
-}
-
-.vs-stage.is-detail-open .vs-col:hover .vs-product-img,
-.vs-stage.is-detail-open .vs-col.is-selected .vs-product-img {
-  transform: translateY(-4px) scale(1.1) rotate(-3deg);
+  opacity: 0 !important;
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -1313,6 +1261,551 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(20, 22, 29, 0.54);
+}
+
+/* ==========================================================================
+   8B. Brand-Adaptive 3-Band Editorial Storytelling
+       Band 1: Product Trio Horizon Bridge
+       Band 2: Saturated Brand Band + Framed Cream Spec Card + Trade Pill CTA
+       Band 3: Clean White Split Interactive Accordion
+   ========================================================================== */
+.vs-brand-story {
+  --story-cream: #fff7e8;
+  --story-band: #0c7a62;
+  --story-pastel: #9ee2c8;
+  --story-cta: #fde047;
+  --story-ink: #142b24;
+  --story-visual-grad: linear-gradient(155deg, #f5b982 0%, #e73257 100%);
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* --- Band 1: Product Trio Horizon Bridge (Seamless Melt from Pure White Floor) --- */
+.vs-band-trio {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, var(--story-cream) 26%, var(--story-cream) 100%);
+  padding-top: clamp(3.6rem, 6.2vw, 5.4rem);
+  transition: background 0.5s ease;
+}
+
+.vs-trio-head {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 0 1.4rem 1.8rem;
+  text-align: center;
+}
+
+.vs-trio-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--story-ink);
+}
+
+.vs-trio-sub {
+  margin: 0 auto;
+  max-width: 52ch;
+  font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(20, 43, 36, 0.78);
+}
+
+.vs-trio-stage {
+  position: relative;
+  padding-top: 1.2rem;
+}
+
+.vs-trio-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(104px, 14vh, 138px);
+  background: var(--story-band);
+  border-top: 2px solid var(--story-ink);
+  transition: background-color 0.5s ease;
+}
+
+.vs-trio-lineup {
+  position: relative;
+  z-index: 4;
+  width: min(860px, 100%);
+  margin: 0 auto;
+  padding: 0 1.2rem clamp(1.8rem, 3vw, 2.6rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.4rem);
+}
+
+.vs-trio-item {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.45s var(--ease-luxury);
+}
+
+.vs-trio-item--side {
+  height: clamp(175px, 24vh, 235px);
+  z-index: 2;
+}
+
+.vs-trio-item--center {
+  height: clamp(225px, 31vh, 305px);
+  z-index: 5;
+  margin: 0 -0.8rem;
+}
+
+.vs-trio-item:hover {
+  transform: translateY(-6px);
+}
+
+.vs-trio-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 26px rgba(10, 20, 18, 0.28));
+}
+
+.vs-trio-fruit {
+  width: clamp(72px, 8.5vw, 118px);
+  height: auto;
+  object-fit: contain;
+  margin-bottom: clamp(5.2rem, 8vh, 6.8rem);
+  filter: drop-shadow(0 12px 18px rgba(10, 20, 18, 0.18));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vs-trio-fruit--left {
+  transform: rotate(-10deg);
+  margin-right: -0.6rem;
+}
+
+.vs-trio-fruit--right {
+  transform: rotate(10deg);
+  margin-left: -0.6rem;
+}
+
+/* --- Band 2: Saturated Brand Band + Framed Cream Spec Card + Trade CTA --- */
+.vs-band-card {
+  background: var(--story-band);
+  color: #ffffff;
+  padding: clamp(1.6rem, 3vw, 2.6rem) clamp(1.25rem, 4vw, 3rem) clamp(3.8rem, 6.5vw, 5.5rem);
+  text-align: center;
+  transition: background-color 0.5s ease;
+}
+
+.vs-card-inner {
+  width: min(780px, 100%);
+  margin: 0 auto;
+}
+
+.vs-card-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.vs-card-sub {
+  margin: 0 auto clamp(2rem, 3.6vw, 2.8rem);
+  max-width: 54ch;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.vs-spec-frame {
+  background: #fffaf0;
+  color: var(--story-ink);
+  border: 1.5px solid var(--story-ink);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 22px 48px rgba(8, 18, 16, 0.22);
+}
+
+.vs-frame-bar {
+  background: var(--story-pastel);
+  color: var(--story-ink);
+  padding: 0.72rem 1.2rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--story-ink);
+  transition: background-color 0.45s ease;
+}
+
+.vs-frame-bar--mid {
+  border-top: 1.5px solid var(--story-ink);
+}
+
+.vs-frame-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vs-frame-col {
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.vs-frame-col + .vs-frame-col {
+  border-left: 1.5px solid var(--story-ink);
+}
+
+.vs-frame-col-title {
+  margin: 0 0 1.15rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--story-ink);
+}
+
+.vs-frame-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.vs-frame-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--story-ink);
+}
+
+.vs-frame-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(20, 43, 36, 0.18);
+  overflow: hidden;
+  padding: 4px;
+}
+
+.vs-frame-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vs-frame-flavors {
+  padding: clamp(1.35rem, 2.5vw, 1.9rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 2.6vw, 2.2rem);
+}
+
+.vs-flavor-chip {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  color: var(--story-ink);
+  transition: transform 0.28s var(--ease-luxury);
+}
+
+.vs-flavor-chip:hover {
+  transform: translateY(-4px);
+}
+
+.vs-flavor-chip-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(20, 43, 36, 0.18);
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(10, 20, 18, 0.08);
+}
+
+.vs-flavor-chip-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vs-flavor-chip span {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vs-trade-cta-wrap {
+  margin-top: clamp(2rem, 3.5vw, 2.6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.vs-trade-pill-cta {
+  appearance: none;
+  border: 1.5px solid var(--story-ink);
+  border-radius: 999px;
+  padding: 0.96rem 2.1rem;
+  background: var(--story-cta);
+  color: var(--story-ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(8, 18, 16, 0.22);
+  transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s ease, filter 0.25s ease;
+}
+
+.vs-trade-pill-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(8, 18, 16, 0.3);
+  filter: brightness(1.04);
+}
+
+.vs-trade-footnote {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Band 3: Clean White Split Interactive Accordion --- */
+.vs-band-accordion {
+  background: #ffffff;
+  color: var(--story-ink);
+  padding: clamp(3.6rem, 6.2vw, 5.4rem) clamp(1.25rem, 4vw, 3.2rem);
+}
+
+.vs-acc-inner {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+}
+
+.vs-acc-heading {
+  margin: 0 0 clamp(2.2rem, 4vw, 3.2rem);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: var(--story-ink);
+}
+
+.vs-acc-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.2rem);
+}
+
+.vs-acc-visual {
+  position: relative;
+  min-height: clamp(340px, 42vh, 430px);
+  border-radius: 28px;
+  padding: 2.2rem 1.6rem 1.8rem;
+  background: var(--story-visual-grad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.2rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(20, 43, 36, 0.1);
+  box-shadow: 0 22px 48px rgba(16, 18, 26, 0.12);
+}
+
+.vs-acc-bottle {
+  position: relative;
+  z-index: 3;
+  height: clamp(220px, 30vh, 290px);
+  width: auto;
+  max-width: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 28px rgba(10, 20, 18, 0.28));
+}
+
+.vs-acc-fruit {
+  position: absolute;
+  width: clamp(64px, 7vw, 94px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 10px 16px rgba(10, 20, 18, 0.2));
+}
+
+.vs-acc-fruit--tl {
+  top: 1.2rem;
+  left: 1.2rem;
+  transform: rotate(-12deg);
+}
+
+.vs-acc-fruit--br {
+  bottom: 3.4rem;
+  right: 1.2rem;
+  transform: rotate(14deg);
+}
+
+.vs-acc-badge {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--story-ink);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(10, 20, 18, 0.14);
+}
+
+.vs-acc-list {
+  border-top: 1px solid rgba(20, 43, 36, 0.16);
+}
+
+.vs-acc-item {
+  border-bottom: 1px solid rgba(20, 43, 36, 0.16);
+}
+
+.vs-acc-trigger {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 1.15rem 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--story-ink);
+}
+
+.vs-acc-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.vs-acc-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: 0 0 42px;
+  background: var(--story-cream);
+  border: 1.5px solid rgba(20, 43, 36, 0.22);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.vs-acc-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vs-acc-item-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.vs-acc-chevron {
+  font-size: 0.9rem;
+  color: rgba(20, 43, 36, 0.65);
+  transition: transform 0.28s var(--ease-luxury);
+}
+
+.vs-acc-item.is-open .vs-acc-chevron {
+  transform: rotate(180deg);
+}
+
+.vs-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-silk);
+}
+
+.vs-acc-item.is-open .vs-acc-body {
+  grid-template-rows: 1fr;
+}
+
+.vs-acc-body-inner {
+  overflow: hidden;
+}
+
+.vs-acc-body-inner p {
+  margin: 0;
+  padding: 0 1.4rem 1.25rem 3.55rem;
+  font-size: 0.88rem;
+  line-height: 1.66;
+  color: rgba(20, 43, 36, 0.74);
+}
+
+@media (max-width: 860px) {
+  .vs-frame-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .vs-frame-col + .vs-frame-col {
+    border-left: none;
+    border-top: 1.5px solid var(--story-ink);
+  }
+
+  .vs-acc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vs-trio-fruit {
+    display: none;
+  }
 }
 
 .vs-footer {
@@ -1517,51 +2010,61 @@ body {
    10. Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1080px) {
+  .vs-stage-shell {
+    height: auto;
+    min-height: 92vh;
+  }
+
+  .vs-detail-hero {
+    position: relative;
+    display: none;
+  }
+
+  .vs-stage.is-detail-open .vs-detail-hero {
+    display: flex;
+    min-height: 54vh;
+  }
+
+  .vs-detail-topbar {
+    width: 100%;
+    padding: 5.2rem 1.4rem 0.5rem;
+  }
+
   .vs-detail-grid {
+    width: 100%;
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    padding: 0 1.4rem 2.2rem;
   }
 
   .vs-detail-copy {
-    padding-bottom: 0;
-    max-width: 100%;
-  }
-
-  .vs-stage.is-detail-open .vs-stage-shell {
-    flex-direction: column;
-  }
-
-  .vs-stage.is-detail-open .vs-columns-wrap {
-    flex: 0 0 auto;
+    grid-column: auto;
     width: 100%;
-    border-left: none;
-    border-top: 1px solid rgba(20, 22, 29, 0.08);
-    padding: 1.4rem 1.2rem 1.8rem;
+    max-width: 100%;
+    padding-bottom: 0;
   }
 
-  .vs-stage.is-detail-open .vs-columns {
-    flex-direction: row;
-    overflow-x: auto;
-    justify-content: flex-start;
-    padding-bottom: 0.4rem;
+  .vs-detail-visual {
+    grid-column: auto;
   }
 
-  .vs-stage.is-detail-open .vs-col {
-    flex: 0 0 240px;
-    min-height: 102px;
+  .vs-columns-wrap,
+  .vs-columns {
+    height: auto;
+    pointer-events: auto;
   }
 
-  .vs-stage.is-detail-open .vs-col.is-selected,
-  .vs-stage.is-detail-open .vs-col:hover {
-    transform: translateY(-4px);
+  .vs-col {
+    position: relative;
+    width: auto;
+    height: auto;
+    transform: none !important;
+    transition: transform 0.45s var(--ease-silk), box-shadow 0.4s ease, border-radius 0.4s ease;
   }
-}
 
-@media (max-width: 960px) {
   .vs-stage:not(.is-detail-open) .vs-columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: auto;
   }
 
   .vs-stage:not(.is-detail-open) .vs-col {
@@ -1569,45 +2072,70 @@ body {
     padding-top: 5.5rem;
   }
 
-  .vs-stage:not(.is-detail-open) .vs-columns:hover .vs-col,
-  .vs-stage:not(.is-detail-open) .vs-columns:hover .vs-col:hover {
-    flex: initial;
-  }
-
   .vs-stage:not(.is-detail-open) .vs-col-cta {
     opacity: 1;
     transform: translate(-50%, 0);
   }
-}
 
-@media (max-width: 640px) {
-  .vs-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-    padding: 0.7rem 0.85rem;
+  .vs-stage.is-detail-open .vs-columns {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 1.4rem 1.2rem 2rem;
+    background: #ffffff;
   }
 
-  .vs-brand-mark {
-    align-self: flex-start;
+  .vs-stage.is-detail-open .vs-col {
+    flex: 0 0 240px;
+    min-height: 460px;
+    padding-top: 1.8rem;
+  }
+
+  .vs-stage.is-detail-open .vs-col.is-selected {
+    transform: translateY(-6px) !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .vs-header {
+    height: auto;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand utility'
+      'nav nav';
+    row-gap: 0.5rem;
+    padding: 0.65rem 1rem;
+  }
+
+  .vs-brand-crest {
+    grid-area: brand;
+  }
+
+  .vs-header-utility {
+    grid-area: utility;
   }
 
   .vs-nav {
+    grid-area: nav;
+    justify-self: stretch;
     overflow-x: auto;
     justify-content: flex-start;
   }
+}
 
+@media (max-width: 640px) {
   .vs-stage:not(.is-detail-open) .vs-columns {
     grid-template-columns: 1fr;
   }
 
   .vs-stage:not(.is-detail-open) .vs-col {
     min-height: 82vh;
-    padding-top: 6.4rem;
+    padding-top: 7rem;
   }
 
   .vs-detail-topbar {
-    padding-top: 6.6rem;
+    padding-top: 7.2rem;
   }
 }
 
@@ -1620,8 +2148,6 @@ body {
   .vs-product-img,
   .vs-reflection-img,
   .vs-ice,
-  .vs-hero-img,
-  .vs-hero-reflection-img,
   .vs-detail-hero {
     transition: none !important;
   }
