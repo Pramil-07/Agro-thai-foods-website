@@ -717,6 +717,41 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       }))
     : [];
 
+  // Pre-warm and pre-decode all 7 creator images before the user scrolls into the fan deck
+  if (fanSection && fanCards.length) {
+    let fanWarmed = false;
+    const warmFanImages = () => {
+      if (fanWarmed) return;
+      fanWarmed = true;
+      fanCards.forEach(({ el }) => {
+        const img = el.querySelector('img');
+        if (!img) return;
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const fanObs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            warmFanImages();
+            fanObs.disconnect();
+          }
+        },
+        { rootMargin: '1200px 0px' }
+      );
+      fanObs.observe(fanSection);
+    }
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(warmFanImages, { timeout: 2500 });
+    } else {
+      window.setTimeout(warmFanImages, 1200);
+    }
+  }
+
   // Unified damped scroll state (with cached layout metrics & dirty checks to avoid idle DOM thrashing)
   const state = {
     worldTarget: 0,
