@@ -160,7 +160,7 @@ async function init() {
     },
   };
 
-  // Auto-load actual 3D flavor .glb files from ./assets/can/
+  // Auto-load actual 3D flavor .glb files from ./assets/3dcan/
   async function applyExternalGLB(url) {
     if (!isWebGLAvailable()) return;
     try {

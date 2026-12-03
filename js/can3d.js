@@ -1,6 +1,172 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/**
+ * Alpha-Preserving Studio Packshot Post-Processing Shader
+ * - Contrast-Adaptive Sharpening (CAS) weighted by neighbor alpha (zero silhouette haloing)
+ * - Subtle studio micro-contrast, perceptual vibrance & metallic specular sheen lift
+ */
+const CanCrispPostShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uTexelSize: { value: new THREE.Vector2(1 / 1280, 1 / 720) },
+    uSharpness: { value: 0.58 },
+    uContrast: { value: 1.055 },
+    uVibrance: { value: 0.085 },
+    uSpecBoost: { value: 0.065 },
+  },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform vec2 uTexelSize;
+    uniform float uSharpness;
+    uniform float uContrast;
+    uniform float uVibrance;
+    uniform float uSpecBoost;
+    varying vec2 vUv;
+
+    float luma(vec3 c) {
+      return dot(c, vec3(0.299, 0.587, 0.114));
+    }
+
+    void main() {
+      vec4 c = texture2D(tDiffuse, vUv);
+      if (c.a < 0.002) {
+        gl_FragColor = vec4(0.0);
+        return;
+      }
+
+      vec4 n = texture2D(tDiffuse, vUv + vec2(0.0, uTexelSize.y));
+      vec4 s = texture2D(tDiffuse, vUv - vec2(0.0, uTexelSize.y));
+      vec4 e = texture2D(tDiffuse, vUv + vec2(uTexelSize.x, 0.0));
+      vec4 w = texture2D(tDiffuse, vUv - vec2(uTexelSize.x, 0.0));
+
+      // Only sharpen interior can pixels where all 4 neighbors are opaque (prevents edge halos)
+      float edgeMask = min(min(n.a, s.a), min(e.a, w.a)) * smoothstep(0.65, 0.98, c.a);
+
+      // Contrast-Adaptive Sharpening (CAS-style local min/max weighting)
+      vec3 minRGB = min(c.rgb, min(min(n.rgb, s.rgb), min(e.rgb, w.rgb)));
+      vec3 maxRGB = max(c.rgb, max(max(n.rgb, s.rgb), max(e.rgb, w.rgb)));
+      vec3 amp = clamp(min(minRGB, 1.0 - maxRGB) / max(maxRGB, vec3(0.0001)), 0.0, 1.0);
+      amp = sqrt(amp);
+
+      float weight = -(0.125 + 0.075 * uSharpness) * edgeMask;
+      vec3 w3 = amp * weight;
+      vec3 sharp = (c.rgb + (n.rgb + s.rgb + e.rgb + w.rgb) * w3) / max(vec3(1.0) + 4.0 * w3, vec3(0.0001));
+      sharp = clamp(sharp, 0.0, 1.0);
+
+      // Subtle commercial-packshot micro-contrast
+      vec3 graded = clamp((sharp - 0.5) * uContrast + 0.5, 0.0, 1.0);
+
+      // Perceptual vibrance (lifts muted midtones without oversaturating bright foil)
+      float maxC = max(graded.r, max(graded.g, graded.b));
+      float minC = min(graded.r, min(graded.g, graded.b));
+      float sat = maxC - minC;
+      float avg = luma(graded);
+      graded = mix(vec3(avg), graded, 1.0 + uVibrance * (1.0 - sat));
+
+      // Crisp aluminum specular sheen lift
+      float hi = smoothstep(0.74, 0.99, luma(graded));
+      graded = clamp(graded + vec3(hi * uSpecBoost), 0.0, 1.0);
+
+      gl_FragColor = vec4(graded, c.a);
+    }
+  `,
+};
+
+/**
+ * Upgrade all textures on a loaded GLB can model to max anisotropic filtering
+ * so curved aluminum labels and typography stay razor-sharp at grazing angles.
+ */
+function sharpenModelTextures(root, renderer) {
+  if (!root || !renderer) return;
+  const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy?.() || 8, 16);
+  const texSlots = ['map', 'roughnessMap', 'metalnessMap', 'normalMap', 'emissiveMap', 'aoMap'];
+  root.traverse((obj) => {
+    if (!obj.isMesh || !obj.material) return;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    mats.forEach((mat) => {
+      texSlots.forEach((slot) => {
+        const tex = mat[slot];
+        if (tex && tex.isTexture) {
+          tex.anisotropy = maxAniso;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.needsUpdate = true;
+        }
+      });
+    });
+  });
+}
+
+/**
+ * Creates a hardware-MSAA, alpha-preserving EffectComposer pipeline for crisp 3D cans.
+ * Falls back transparently to direct renderer.render() on software GPUs.
+ */
+function createCanPostPipeline(renderer, scene, camera, gpu) {
+  if (gpu?.isSoftware || !renderer?.capabilities?.isWebGL2) {
+    return {
+      resize() {},
+      render() {
+        renderer.render(scene, camera);
+      },
+    };
+  }
+
+  try {
+    const rt = new THREE.WebGLRenderTarget(1, 1, {
+      type: THREE.HalfFloatType,
+      format: THREE.RGBAFormat,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      samples: 4,
+    });
+
+    const composer = new EffectComposer(renderer, rt);
+    const renderPass = new RenderPass(scene, camera);
+    renderPass.clearAlpha = 0;
+
+    const outputPass = new OutputPass();
+    const crispPass = new ShaderPass(CanCrispPostShader);
+
+    composer.addPass(renderPass);
+    composer.addPass(outputPass);
+    composer.addPass(crispPass);
+
+    return {
+      composer,
+      crispPass,
+      resize(width, height, pixelRatio) {
+        composer.setPixelRatio(pixelRatio);
+        composer.setSize(width, height);
+        const bw = Math.max(width * pixelRatio, 1);
+        const bh = Math.max(height * pixelRatio, 1);
+        crispPass.uniforms.uTexelSize.value.set(1 / bw, 1 / bh);
+      },
+      render() {
+        composer.render();
+      },
+    };
+  } catch {
+    return {
+      resize() {},
+      render() {
+        renderer.render(scene, camera);
+      },
+    };
+  }
+}
 
 /**
  * Agro Thai Foods — Authentic Xtreme Energy Drink Editions
@@ -989,12 +1155,12 @@ const FLAVOR_MATERIAL_RULES = [
 ];
 
 const FLAVOR_GLB_FILES = {
-  lite: './assets/can/Xtremely_light.glb',
-  green: './assets/can/green_maniac.glb',
-  tropical: './assets/can/tropical_punch.glb',
-  rasp: './assets/can/rasp_furious.glb',
-  shrek: './assets/can/shrek_attack.glb',
-  classic: './assets/can/Xtreme_classic.glb',
+  lite: './assets/3dcan/Xtremely_light.glb',
+  green: './assets/3dcan/green_maniac.glb',
+  tropical: './assets/3dcan/tropical_punch.glb',
+  rasp: './assets/3dcan/rasp_furious.glb',
+  shrek: './assets/3dcan/shrek_attack.glb',
+  classic: './assets/3dcan/Xtreme_classic.glb',
 };
 
 function detectEditionFromObject(obj) {
@@ -1163,14 +1329,14 @@ export async function loadNormalizedGLB(url) {
 }
 
 /**
- * Checks for a local downloaded 3D flavor can model (.glb) in ./assets/can/.
+ * Checks for a local downloaded 3D flavor can model (.glb) in ./assets/3dcan/.
  */
 export async function probeDefaultGLB() {
   const candidates = [
-    './assets/can/green_maniac.glb',
-    './assets/can/tropical_punch.glb',
-    './assets/can/rasp_furious.glb',
-    './assets/can/Xtremely_light.glb',
+    './assets/3dcan/green_maniac.glb',
+    './assets/3dcan/tropical_punch.glb',
+    './assets/3dcan/rasp_furious.glb',
+    './assets/3dcan/Xtremely_light.glb',
   ];
   for (const url of candidates) {
     try {
@@ -1231,7 +1397,7 @@ export class HeroEverestCan {
     this.renderer.setPixelRatio(gpu.isSoftware ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.88;
+    this.renderer.toneMappingExposure = 0.95;
 
     this.scene = new THREE.Scene();
     const { rimLight } = addAlpineStudioLights(this.scene, 'alpine', initialEdition, this.renderer);
@@ -1240,6 +1406,8 @@ export class HeroEverestCan {
 
     this.camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
     this.camera.position.set(0, 0.15, 11.2);
+
+    this.post = createCanPostPipeline(this.renderer, this.scene, this.camera, gpu);
 
     this.pivot = new THREE.Group();
     this.can = null;
@@ -1344,6 +1512,7 @@ export class HeroEverestCan {
     };
 
     this.activeModel = packRoot;
+    sharpenModelTextures(this.activeModel, this.renderer);
     this.pivot.add(this.activeModel);
   }
 
@@ -1352,6 +1521,7 @@ export class HeroEverestCan {
     const entries = this.activeModel.userData.entries;
     if (entries.has(key)) return;
     const cloned = group.clone(true);
+    sharpenModelTextures(cloned, this.renderer);
     cloned.visible = key === this.currentEdition;
     this.activeModel.add(cloned);
     entries.set(key, cloned);
@@ -1364,6 +1534,7 @@ export class HeroEverestCan {
     if (!glbGroup) return;
     if (this.activeModel) this.pivot.remove(this.activeModel);
     this.activeModel = glbGroup.clone(true);
+    sharpenModelTextures(this.activeModel, this.renderer);
     this.pivot.add(this.activeModel);
     this.spinPulse += Math.PI * 2;
   }
@@ -1378,6 +1549,7 @@ export class HeroEverestCan {
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / Math.max(height, 1);
     this.camera.updateProjectionMatrix();
+    this.post?.resize(width, height, this.renderer.getPixelRatio());
 
     const fgImg = parent.querySelector('.hero-fg-everest');
     const peak = computeEverestPeakScreenPos(this.canvas, fgImg, 0.5, 0.2);
@@ -1529,7 +1701,7 @@ export class HeroEverestCan {
     this.pivot.rotation.x = 0.05 + sc * 0.22 + this.pointer.sy * 0.08 + this.stuntFlip * 0.35;
     this.pivot.rotation.z = -0.05 - Math.sin(sc * Math.PI) * 0.24 - this.pointer.sx * 0.05 + this.stuntFlip * 0.18 - fa.tiltOffset;
 
-    this.renderer.render(this.scene, this.camera);
+    this.post.render();
   }
 }
 
@@ -1548,7 +1720,7 @@ export class StudioTurntableCan {
     this.renderer.setPixelRatio(gpu.isSoftware ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.88;
+    this.renderer.toneMappingExposure = 0.95;
 
     this.scene = new THREE.Scene();
     const { rimLight } = addAlpineStudioLights(this.scene, 'studio', initialEdition, this.renderer);
@@ -1557,6 +1729,8 @@ export class StudioTurntableCan {
 
     this.camera = new THREE.PerspectiveCamera(31, 1, 0.1, 40);
     this.camera.position.set(0, 0.15, 9.2);
+
+    this.post = createCanPostPipeline(this.renderer, this.scene, this.camera, gpu);
 
     this.pivot = new THREE.Group();
     this.pivot.scale.setScalar(1.0);
@@ -1672,6 +1846,7 @@ export class StudioTurntableCan {
     };
 
     this.activeModel = packRoot;
+    sharpenModelTextures(this.activeModel, this.renderer);
     this.pivot.add(this.activeModel);
     this.precompile();
   }
@@ -1681,6 +1856,7 @@ export class StudioTurntableCan {
     const entries = this.activeModel.userData.entries;
     if (entries.has(key)) return;
     const cloned = group.clone(true);
+    sharpenModelTextures(cloned, this.renderer);
     cloned.visible = key === this.currentEdition;
     this.activeModel.add(cloned);
     entries.set(key, cloned);
@@ -1694,6 +1870,7 @@ export class StudioTurntableCan {
     if (!glbGroup) return;
     if (this.activeModel) this.pivot.remove(this.activeModel);
     this.activeModel = glbGroup.clone(true);
+    sharpenModelTextures(this.activeModel, this.renderer);
     this.pivot.add(this.activeModel);
     this.velocityY = 0.18;
     this.precompile();
@@ -1707,6 +1884,7 @@ export class StudioTurntableCan {
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / Math.max(height, 1);
     this.camera.updateProjectionMatrix();
+    this.post?.resize(width, height, this.renderer.getPixelRatio());
   }
 
   _applyEditionNow(key) {
@@ -1814,7 +1992,7 @@ export class StudioTurntableCan {
     this.pivot.rotation.z = -0.05 + this.stuntFlip * 0.22 - fa.tiltOffset;
     this.pivot.position.y = 0.12 + (this.reducedMotion ? 0 : Math.sin(now * 0.0014) * 0.06) + this.stuntJump * 0.7 + fa.liftOffset;
 
-    this.renderer.render(this.scene, this.camera);
+    this.post.render();
   }
 }
 
@@ -1841,10 +2019,10 @@ export function loadBaked2DLabelsFromGLB() {
   if (_baked2DLabelsPromise) return _baked2DLabelsPromise;
   _baked2DLabelsPromise = (async () => {
     const candidates = [
-      './assets/can/green_maniac.glb',
-      './assets/can/tropical_punch.glb',
-      './assets/can/rasp_furious.glb',
-      './assets/can/Xtremely_light.glb',
+      './assets/3dcan/green_maniac.glb',
+      './assets/3dcan/tropical_punch.glb',
+      './assets/3dcan/rasp_furious.glb',
+      './assets/3dcan/Xtremely_light.glb',
     ];
     let buffer = null;
     for (const url of candidates) {
@@ -1903,7 +2081,7 @@ export function loadBaked2DLabelsFromGLB() {
     // Also extract the baked Classic label from Xtreme_classic.glb if present
     if (!baked2DLabelCache.has('classic')) {
       try {
-        const cres = await fetch('./assets/can/Xtreme_classic.glb');
+        const cres = await fetch('./assets/3dcan/Xtreme_classic.glb');
         if (cres.ok) {
           const cbuf = await cres.arrayBuffer();
           const cview = new DataView(cbuf);
