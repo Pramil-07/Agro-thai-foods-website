@@ -9,6 +9,24 @@
     content="Agro Thai Foods Pvt. Ltd. — Kathmandu, Nepal. Home of Xtreme Energy Drink, uniting Thai beverage precision with Himalayan altitude." />
   <link rel="icon" type="image/png" href="./assets/logo/atf-favicon.png" />
 
+  <!-- On browser reload, always start fresh at the top of the landing page (clear any #hash) -->
+  <script data-cfasync="false">
+    (function () {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var isReload = (nav && nav.type === 'reload') || (performance.navigation && performance.navigation.type === 1);
+      if (isReload) {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+        window.addEventListener('load', function () {
+          window.scrollTo(0, 0);
+        }, { once: true });
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preload" href="./assets/3dcan/Xtreme_classic.glb" as="fetch" crossorigin />
   <link rel="stylesheet" href="./styles.css?v=59" />
