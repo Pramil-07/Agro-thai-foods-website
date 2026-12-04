@@ -9,15 +9,17 @@
     content="Agro Thai Foods Pvt. Ltd. — Kathmandu, Nepal. Home of Xtreme Energy Drink, uniting Thai beverage precision with Himalayan altitude." />
   <link rel="icon" type="image/png" href="./assets/logo/atf-favicon.png" />
 
-  <link rel="stylesheet" href="./styles.css?v=58" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="./assets/3dcan/Xtreme_classic.glb" as="fetch" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=59" />
 
   <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (Zero Build Step) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer data-cfasync="false" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer data-cfasync="false" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer data-cfasync="false" src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <!-- Three.js + GLTFLoader ES Module Import Map -->
-  <script type="importmap">
+  <script type="importmap" data-cfasync="false">
       {
         "imports": {
           "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -241,14 +243,14 @@
             <button type="button" class="hero-preview-box hero-preview-box--prev" id="hero-prev-flavor"
               aria-label="Previous flavor">
               <span class="hero-preview-arrow" aria-hidden="true">←</span>
-              <img src="./assets/fruits/lite.png" alt="" class="hero-preview-thumb" aria-hidden="true" />
+              <img src="./assets/fruits/lite.webp" alt="" class="hero-preview-thumb" aria-hidden="true" decoding="async" />
               <span class="hero-preview-name">Light</span>
             </button>
 
             <button type="button" class="hero-preview-box hero-preview-box--next" id="hero-next-flavor"
               aria-label="Next flavor">
               <span class="hero-preview-name">Green Maniac</span>
-              <img src="./assets/fruits/green.png" alt="" class="hero-preview-thumb" aria-hidden="true" />
+              <img src="./assets/fruits/green.webp" alt="" class="hero-preview-thumb" aria-hidden="true" decoding="async" />
               <span class="hero-preview-arrow" aria-hidden="true">→</span>
             </button>
           </div>
@@ -429,8 +431,8 @@
               data-event-desc="Kickflips, big-air ramp transfers, and night-session BMX tricks at the Sickest 6th Edition—fueled by ice-cold Xtreme Classic cans.">
               <figcaption class="w-caption">XTREME SKATE &amp; BMX · 6TH EDITION</figcaption>
               <div class="w-frame w-frame--tall-sm">
-                <video class="w-editorial-art" src="./assets/events/xtreme_event1.mp4" autoplay muted loop playsinline preload="metadata"
-                  preload="metadata" aria-label="Xtreme Energy Drink Skate and BMX street jam 6th edition"></video>
+                <video class="w-editorial-art" data-src="./assets/events/xtreme_event1.mp4" poster="./assets/events/xtreme_event1-poster.webp" muted loop playsinline preload="none"
+                  aria-label="Xtreme Energy Drink Skate and BMX street jam 6th edition"></video>
                 <div class="w-frame-badge">SKATE &amp; BMX</div>
                 <span class="w-expand-pill" aria-hidden="true">▶ Watch</span>
               </div>
@@ -445,7 +447,7 @@
               data-event-desc="Pure grit inside the octagon—Xtreme stands in the corner for Nepal’s mixed martial arts warriors from opening bell to final round.">
               <figcaption class="w-caption">NEPAL MMA · OCTAGON FIGHT NIGHT</figcaption>
               <div class="w-frame w-frame--wide-sm">
-                <img src="./assets/events/xtreme_event2.jpg"
+                <img src="./assets/events/xtreme_event2.webp"
                   alt="Nepal MMA cage fight with Xtreme Energy Drink octagon corner branding" loading="lazy" />
                 <span class="w-expand-pill" aria-hidden="true">⤢ View</span>
               </div>
@@ -476,8 +478,7 @@
               data-event-desc="Full-throttle dirt-bike jumps, mud-slinging berms, and Himalayan backdrop energy at the Xtreme Moto Enduro Cross Championship in Pame, Pokhara.">
               <figcaption class="w-caption">XTREME MOTO ENDURO · POKHARA, 2026</figcaption>
               <div class="w-frame w-frame--hero">
-                <video class="w-editorial-art" src="./assets/events/xtreme_event.mp4" autoplay muted loop playsinline preload="metadata"
-                  preload="metadata"
+                <video class="w-editorial-art" data-src="./assets/events/xtreme_event.mp4" poster="./assets/events/xtreme_event-poster.webp" muted loop playsinline preload="none"
                   aria-label="Xtreme Moto Enduro Cross Championship dirt bike race in Pokhara"></video>
                 <div class="w-frame-overlay-title">
                   <span>POKHARA · PAME</span>
@@ -496,8 +497,7 @@
               data-event-desc="Carving deep Himalayan powder at sub-zero elevation—Xtreme fuels riders pushing vertical lines and backcountry drops.">
               <figcaption class="w-caption">XTREME SNOWBOARDING · ALPINE POWDER</figcaption>
               <div class="w-frame w-frame--sq">
-                <video class="w-editorial-art" src="./assets/events/xtreme_event4.mp4" autoplay muted loop playsinline preload="metadata"
-                  preload="metadata"
+                <video class="w-editorial-art" data-src="./assets/events/xtreme_event4.mp4" poster="./assets/events/xtreme_event4-poster.webp" muted loop playsinline preload="none"
                   aria-label="Xtreme Energy Drink alpine snowboarding in deep mountain powder"></video>
                 <span class="w-expand-pill" aria-hidden="true">▶ Watch</span>
               </div>
@@ -512,7 +512,7 @@
               data-event-desc="Limited-edition Xtreme Classic 330ml collector cans celebrating all 7 Nepal Premier League teams—Kings, Avengers, Gurkhas, Rhinos, Lions, Bolts, and Yaks.">
               <figcaption class="w-caption">NPL CRICKET EDITION · 7 FRANCHISE CANS</figcaption>
               <div class="w-frame w-frame--wide-sm">
-                <img src="./assets/npl/npl-2.jpg"
+                <img src="./assets/npl/npl-2.webp"
                   alt="Xtreme Classic Cricket Edition collector cans for all 7 Nepal Premier League franchises" loading="lazy" />
                 <div class="w-frame-badge">NPL · OFFICIAL</div>
                 <span class="w-expand-pill" aria-hidden="true">⤢ View</span>
@@ -528,8 +528,7 @@
               data-event-desc="Dust clouds, rocky riverbeds, and raw 4×4 torque—helmeted drivers tearing through rugged mountain terrain on the Xtreme off-road rally.">
               <figcaption class="w-caption">XTREME 4×4 OFF-ROAD · RIVERBED RALLY</figcaption>
               <div class="w-frame w-frame--sq-lg">
-                <video class="w-editorial-art" src="./assets/events/xtreme_event5.mp4" autoplay muted loop playsinline preload="metadata"
-                  preload="metadata"
+                <video class="w-editorial-art" data-src="./assets/events/xtreme_event5.mp4" poster="./assets/events/xtreme_event5-poster.webp" muted loop playsinline preload="none"
                   aria-label="Xtreme 4x4 off-road buggy rally racing across a dusty Himalayan riverbed"></video>
                 <span class="w-expand-pill" aria-hidden="true">▶ Watch</span>
               </div>
@@ -548,7 +547,7 @@
               data-event-desc="Live cricket screening zones across 8 major cities—Kathmandu, Biratnagar, Pokhara, Chitwan, Dhangadhi, Surkhet, Butwal, and Janakpur.">
               <figcaption class="w-caption">XTREME FAN PARK · 8 CITIES, NEPAL</figcaption>
               <div class="w-frame w-frame--wide-sm">
-                <img src="./assets/events/fanfest.jpg"
+                <img src="./assets/events/fanfest.webp"
                   alt="Xtreme Energy Drink Fan Park 8-city Nepal screening tour poster" loading="lazy" />
                 <span class="w-expand-pill" aria-hidden="true">⤢ View</span>
               </div>
@@ -563,7 +562,7 @@
               data-event-desc="Pioneer decks perched beneath snow-capped Himalayan peaks—blending traditional mountain craft with live electronic beats powered by Xtreme.">
               <figcaption class="w-caption">HIMALAYAN ALTITUDE · LIVE DJ SET</figcaption>
               <div class="w-frame w-frame--portrait">
-                <img src="./assets/events/xtreme_event3.jpg"
+                <img src="./assets/events/xtreme_event3.webp"
                   alt="Live DJ set in front of snow-capped Himalayan mountains powered by Xtreme Energy Drink"
                   loading="lazy" />
                 <span class="w-expand-pill" aria-hidden="true">⤢ View</span>
@@ -995,7 +994,7 @@
             </svg>
             <div class="notched-visual notched-visual--photo">
               <span class="notched-index">08</span>
-              <img src="./assets/npl/npl-6.jpg" alt="Welcome to Team Xtreme — Official NPL Franchise Jerseys Launch"
+              <img src="./assets/npl/npl-6.webp" alt="Welcome to Team Xtreme — Official NPL Franchise Jerseys Launch"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1043,21 +1042,21 @@
         <div class="seam-media-col">
           <!-- Primary Seam-Breaking Hero Video Frame -->
           <div class="seam-hero-frame" data-speed="-0.08">
-            <video class="seam-video" src="./assets/events/xtreme_bike_ad.mp4" autoplay muted loop playsinline preload="metadata"
-              preload="metadata" aria-label="Xtreme Energy Drink Himalayan bike adventure film"></video>
+            <video class="seam-video" data-src="./assets/events/xtreme_bike_ad.mp4" poster="./assets/events/xtreme_bike_ad-poster.webp" muted loop playsinline preload="none"
+              aria-label="Xtreme Energy Drink Himalayan bike adventure film"></video>
             <div class="seam-frame-tag">HIMALAYAN RIDE · NEPAL</div>
           </div>
 
           <!-- Floating Multi-Depth Adventure Video Cards -->
           <div class="seam-float-card seam-float-card--a" data-speed="0.22">
-            <video class="seam-video" src="./assets/events/xtreme_bike_ad1.mp4" autoplay muted loop playsinline preload="metadata"
-              preload="metadata" aria-label="Xtreme high-altitude mountain bike action"></video>
+            <video class="seam-video" data-src="./assets/events/xtreme_bike_ad1.mp4" poster="./assets/events/xtreme_bike_ad1-poster.webp" muted loop playsinline preload="none"
+              aria-label="Xtreme high-altitude mountain bike action"></video>
             <span>HIGH-ALTITUDE THRILL</span>
           </div>
 
           <div class="seam-float-card seam-float-card--b" data-speed="0.34">
-            <video class="seam-video" src="./assets/events/xtreme_bike_ad2.mp4" autoplay muted loop playsinline preload="metadata"
-              preload="metadata" aria-label="Xtreme outdoor ridge adventure"></video>
+            <video class="seam-video" data-src="./assets/events/xtreme_bike_ad2.mp4" poster="./assets/events/xtreme_bike_ad2-poster.webp" muted loop playsinline preload="none"
+              aria-label="Xtreme outdoor ridge adventure"></video>
             <span>BORN FOR THE RIDGES</span>
           </div>
         </div>
@@ -1257,7 +1256,7 @@
         <article class="fan-card" data-fan-index="-3" style="--z: 7">
           <img src="./assets/creators/web/cr7-horaa.webp?v=2" width="640" height="896"
             alt="CR7 Horaa holding Xtreme Classic Energy Drink can — Nepali Esports Streamer &amp; Founder of Horaa Esports"
-            loading="eager" fetchpriority="low" decoding="async" />
+            loading="lazy" fetchpriority="low" decoding="async" />
           <div class="fan-card-cap">
             <span>01 · ESPORTS</span>
             <strong>CR7 HORAA</strong>
@@ -1267,7 +1266,7 @@
         <article class="fan-card" data-fan-index="-2" style="--z: 8">
           <img src="./assets/creators/web/anna-sharma.webp?v=2" width="640" height="896"
             alt="Anna Sharma holding Xtreme Energy Drink can — Nepali Actress"
-            loading="eager" fetchpriority="low" decoding="async" />
+            loading="lazy" fetchpriority="low" decoding="async" />
           <div class="fan-card-cap">
             <span>02 · CINEMA</span>
             <strong>ANNA SHARMA</strong>
@@ -1277,7 +1276,7 @@
         <article class="fan-card" data-fan-index="-1" style="--z: 9">
           <img src="./assets/creators/web/yuki-angdembe.webp?v=2" width="442" height="619"
             alt="Yuki Angdembe — The Gurkha, Nepali MMA Fighter on Team Xtreme"
-            loading="eager" fetchpriority="low" decoding="async" />
+            loading="lazy" fetchpriority="low" decoding="async" />
           <div class="fan-card-cap">
             <span>03 · MMA FIGHTER</span>
             <strong>YUKI ANGDEMBE</strong>
@@ -1288,7 +1287,7 @@
         <article class="fan-card fan-card--center" data-fan-index="0" style="--z: 10">
           <img src="./assets/creators/web/rajesh-hamal.webp?v=2" width="640" height="896"
             alt="Rajesh Hamal — Mahanayak of Nepali Cinema on the Xtreme Energy Drink stage"
-            loading="eager" fetchpriority="low" decoding="async" />
+            loading="lazy" fetchpriority="low" decoding="async" />
           <div class="fan-card-cap">
             <span>04 · MAHANAYAK</span>
             <strong>RAJESH HAMAL</strong>
@@ -1298,7 +1297,7 @@
         <article class="fan-card" data-fan-index="1" style="--z: 9">
           <img src="./assets/creators/web/dipendra-airee.webp?v=2" width="640" height="896"
             alt="Dipendra Singh Airee — Nepal National Cricket Star"
-            loading="eager" fetchpriority="low" decoding="async" />
+            loading="lazy" fetchpriority="low" decoding="async" />
           <div class="fan-card-cap">
             <span>05 · NEPAL CRICKET</span>
             <strong>DIPENDRA S. AIREE</strong>
@@ -1308,7 +1307,7 @@
         <article class="fan-card" data-fan-index="2" style="--z: 8">
           <img src="./assets/creators/web/surakshya-kc.webp?v=2" width="640" height="896"
             alt="Surakshya KC holding Xtreme Energy Drink can — Nepali Creator &amp; Rider"
-            loading="eager" fetchpriority="low" decoding="async" />
+            loading="lazy" fetchpriority="low" decoding="async" />
           <div class="fan-card-cap">
             <span>06 · CREATOR</span>
             <strong>SURAKSHYA KC</strong>
@@ -1318,7 +1317,7 @@
         <article class="fan-card" data-fan-index="3" style="--z: 7">
           <img src="./assets/creators/web/vzn.webp?v=2" width="640" height="896"
             alt="VZN (Sajish Shrestha) with Xtreme Energy Drink neon sign — Nepali Music Artist"
-            loading="eager" fetchpriority="low" decoding="async" />
+            loading="lazy" fetchpriority="low" decoding="async" />
           <div class="fan-card-cap">
             <span>07 · MUSIC ARTIST</span>
             <strong>VZN · SAJISH</strong>
@@ -1477,7 +1476,7 @@
               data-product-inquire="Juice Jelly Drinks" aria-label="Juice Jelly Drinks">
               <span class="disc-ring-top">CHEWY FRUIT JELLY</span>
               <span class="disc-center-hole"></span>
-              <img src="./assets/logo/JUICE%20JELLY.png" alt="Juice Jelly" class="disc-logo disc-logo--jelly"
+              <img src="./assets/logo/juice-jelly.webp" alt="Juice Jelly" class="disc-logo disc-logo--jelly"
                 loading="lazy" decoding="async" />
               <span class="disc-ring-bot">GUAVA · STRAWBERRY</span>
             </button>
@@ -1554,7 +1553,7 @@
               data-product-inquire="Juice Jelly Drinks" tabindex="-1">
               <span class="disc-ring-top">CHEWY FRUIT JELLY</span>
               <span class="disc-center-hole"></span>
-              <img src="./assets/logo/JUICE%20JELLY.png" alt="" class="disc-logo disc-logo--jelly" loading="lazy"
+              <img src="./assets/logo/juice-jelly.webp" alt="" class="disc-logo disc-logo--jelly" loading="lazy"
                 decoding="async" />
               <span class="disc-ring-bot">GUAVA · STRAWBERRY</span>
             </button>
@@ -1630,7 +1629,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/main.js?v=53"></script>
+  <script type="module" data-cfasync="false" src="./js/main.js?v=54"></script>
 </body>
 
 </html>

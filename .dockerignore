@@ -4,3 +4,4 @@
 Dockerfile
 docker-compose.yml
 .DS_Store
+_raw_assets_backup

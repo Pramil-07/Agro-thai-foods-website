@@ -6,18 +6,6 @@
    ========================================================================== */
 
 @font-face {
-  font-family: 'Wild Thunder';
-  src:
-    url('./assets/fonts/WildThunder.woff2') format('woff2'),
-    url('./assets/fonts/WildThunder.woff') format('woff'),
-    url('./assets/fonts/WildThunder.ttf') format('truetype'),
-    url('./assets/fonts/WildThunder.otf') format('opentype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Capture it';
   src: url('./assets/fonts/capture_it/Capture%20it.ttf') format('truetype');
   font-weight: 400;

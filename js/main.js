@@ -7,11 +7,11 @@ import {
   loadFlavorCanPack,
   loadNormalizedGLB,
   probeDefaultGLB,
-} from './can3d.js?v=39';
+} from './can3d.js?v=40';
 import { CanBlastEngine } from './blast.js?v=21';
 import { MountainLightningEngine } from './lightning.js?v=8';
 import { FlavorStageTransition } from './flavorObjects.js?v=25';
-import { initEditorialMotion } from './editorialMotion.js?v=21';
+import { initEditorialMotion } from './editorialMotion.js?v=22';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,8 +24,7 @@ async function waitForEditorialFonts() {
 }
 
 async function init() {
-  await waitForEditorialFonts();
-
+  // Do not block 3D can init & GLB streaming on font loading over live networks
   const state = {
     activeEdition: 'classic',
     caseItems: new Map(),
@@ -252,23 +251,29 @@ async function init() {
   if (heroCan?.canvas) canvasObserver.observe(heroCan.canvas);
   if (studioCard) canvasObserver.observe(studioCard);
 
-  // Auto-play/pause Altitude Culture bike videos based on viewport visibility
-  const altitudeVideos = document.querySelectorAll('.seam-video');
-  if (altitudeVideos.length && 'IntersectionObserver' in window) {
+  // Lazy-load and auto-play/pause all below-the-fold videos (events & bike reels) on viewport approach
+  const lazyVideos = document.querySelectorAll('video[data-src], .seam-video, .w-editorial-art');
+  if (lazyVideos.length && 'IntersectionObserver' in window) {
     const videoObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const vid = entry.target;
-          if (entry.isIntersecting && !prefersReducedMotion) {
-            vid.play().catch(() => {});
+          if (entry.isIntersecting) {
+            if (vid.dataset.src && !vid.getAttribute('src')) {
+              vid.src = vid.dataset.src;
+              vid.load();
+            }
+            if (!prefersReducedMotion) {
+              vid.play().catch(() => {});
+            }
           } else {
             vid.pause();
           }
         });
       },
-      { rootMargin: '140px 0px', threshold: 0.15 }
+      { rootMargin: '350px 0px', threshold: 0.05 }
     );
-    altitudeVideos.forEach((v) => videoObs.observe(v));
+    lazyVideos.forEach((v) => videoObs.observe(v));
   }
 
   // --- 2. Damped Smooth Scroll Choreography (Zero Wheel Hijack, Pure rAF Fluidity) ---

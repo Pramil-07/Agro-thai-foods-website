@@ -541,7 +541,7 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       lbMedia.innerHTML = '';
       if (srcVideo) {
         const vid = document.createElement('video');
-        vid.src = srcVideo.getAttribute('src') || '';
+        vid.src = srcVideo.getAttribute('src') || srcVideo.dataset.src || '';
         vid.controls = true;
         vid.autoplay = true;
         vid.loop = true;

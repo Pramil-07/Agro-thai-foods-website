@@ -1159,9 +1159,35 @@ const FLAVOR_GLB_FILES = {
   green: './assets/3dcan/green_maniac.glb',
   tropical: './assets/3dcan/tropical_punch.glb',
   rasp: './assets/3dcan/rasp_furious.glb',
-  shrek: './assets/3dcan/shrek_attack.glb',
   classic: './assets/3dcan/Xtreme_classic.glb',
 };
+
+const RASP_LABEL_TEXTURE = './assets/3dcan/rasp_furious_label.webp';
+const labelTextureLoader = new THREE.TextureLoader();
+
+function cloneCanWithLabelTexture(sourceGroup, texture) {
+  const cloned = sourceGroup.clone(true);
+  cloned.traverse((child) => {
+    if (!child.isMesh || !child.material) return;
+    const swapMat = (mat) => {
+      if (!mat || /metal/i.test(mat.name || '') || !mat.map) return mat;
+      const nextMat = mat.clone();
+      const tex = texture.clone();
+      tex.flipY = false;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = mat.map.wrapS;
+      tex.wrapT = mat.map.wrapT;
+      tex.needsUpdate = true;
+      nextMat.map = tex;
+      nextMat.needsUpdate = true;
+      return nextMat;
+    };
+    child.material = Array.isArray(child.material)
+      ? child.material.map(swapMat)
+      : swapMat(child.material);
+  });
+  return cloned;
+}
 
 function detectEditionFromObject(obj) {
   let found = null;
@@ -1264,22 +1290,33 @@ export async function loadFlavorCanPack(onExtraModel = null) {
     }
   };
 
-  // 1. Load Xtreme_classic.glb FIRST (contains Classic + Green, Tropical, Shrek, Light!)
+  // 1. Load Xtreme_classic.glb FIRST directly (no wasted HEAD round-trip; contains 5 of 6 flavors!)
   try {
-    const head = await fetch(FLAVOR_GLB_FILES.classic, { method: 'HEAD' });
-    if (head.ok) {
-      const gltf = await gltfLoader.loadAsync(FLAVOR_GLB_FILES.classic);
-      extractFromScene(gltf.scene, true);
-    }
+    const gltf = await gltfLoader.loadAsync(FLAVOR_GLB_FILES.classic);
+    extractFromScene(gltf.scene, true);
   } catch {
-    // Fallback to green_maniac.glb below if Xtreme_classic.glb unavailable
+    // Fallback to secondary pack below if Xtreme_classic.glb unavailable
   }
 
-  // 2. Load remaining flavors (e.g. Rasp & Furious) in background if Classic already loaded,
-  //    or synchronously if Xtreme_classic.glb wasn't available.
+  // 2. Load Rasp & Furious via lightweight 156KB WebP label swap on Classic mesh (avoids 2.7MB duplicate GLB!)
   const loadRemaining = async () => {
     const missing = EDITION_ORDER.filter((k) => !modelsByEdition[k] && k !== 'classic');
     if (!missing.length) return;
+
+    if (missing.length === 1 && missing[0] === 'rasp' && modelsByEdition.classic) {
+      try {
+        const raspTex = await labelTextureLoader.loadAsync(RASP_LABEL_TEXTURE);
+        const raspGroup = cloneCanWithLabelTexture(modelsByEdition.classic, raspTex);
+        modelsByEdition.rasp = raspGroup;
+        if (typeof onExtraModel === 'function') {
+          onExtraModel('rasp', raspGroup);
+        }
+        return;
+      } catch {
+        // Fall through to full GLB fallback if WebP label unavailable
+      }
+    }
+
     const secondaryUrls = [
       FLAVOR_GLB_FILES.rasp,
       FLAVOR_GLB_FILES.green,
@@ -1289,8 +1326,6 @@ export async function loadFlavorCanPack(onExtraModel = null) {
     for (const url of secondaryUrls) {
       if (!EDITION_ORDER.some((k) => !modelsByEdition[k] && k !== 'classic')) break;
       try {
-        const head = await fetch(url, { method: 'HEAD' });
-        if (!head.ok) continue;
         const gltf = await gltfLoader.loadAsync(url);
         const beforeKeys = new Set(Object.keys(modelsByEdition));
         extractFromScene(gltf.scene, false);
@@ -1410,7 +1445,9 @@ export class HeroEverestCan {
     this.post = createCanPostPipeline(this.renderer, this.scene, this.camera, gpu);
 
     this.pivot = new THREE.Group();
-    this.can = null;
+    // Instant procedural 3D can while Xtreme_classic.glb streams in over the network
+    this.can = buildProceduralCan(initialEdition);
+    this.pivot.add(this.can.group);
     this.activeModel = null;
     this.scene.add(this.pivot);
 
@@ -1487,6 +1524,10 @@ export class HeroEverestCan {
 
   setFlavorModels(modelsByEdition, editionKey = this.currentEdition) {
     if (!modelsByEdition || !Object.keys(modelsByEdition).length) return;
+    if (this.can?.group) {
+      this.pivot.remove(this.can.group);
+      this.can = null;
+    }
     if (this.activeModel) this.pivot.remove(this.activeModel);
 
     const packRoot = new THREE.Group();
@@ -1532,6 +1573,10 @@ export class HeroEverestCan {
 
   setCustomModel(glbGroup) {
     if (!glbGroup) return;
+    if (this.can?.group) {
+      this.pivot.remove(this.can.group);
+      this.can = null;
+    }
     if (this.activeModel) this.pivot.remove(this.activeModel);
     this.activeModel = glbGroup.clone(true);
     sharpenModelTextures(this.activeModel, this.renderer);
@@ -1734,7 +1779,8 @@ export class StudioTurntableCan {
 
     this.pivot = new THREE.Group();
     this.pivot.scale.setScalar(1.0);
-    this.can = null;
+    this.can = buildProceduralCan(initialEdition);
+    this.pivot.add(this.can.group);
     this.activeModel = null;
     this.scene.add(this.pivot);
 
@@ -1821,6 +1867,10 @@ export class StudioTurntableCan {
 
   setFlavorModels(modelsByEdition, editionKey = this.currentEdition) {
     if (!modelsByEdition || !Object.keys(modelsByEdition).length) return;
+    if (this.can?.group) {
+      this.pivot.remove(this.can.group);
+      this.can = null;
+    }
     if (this.activeModel) this.pivot.remove(this.activeModel);
 
     const packRoot = new THREE.Group();
@@ -1868,6 +1918,10 @@ export class StudioTurntableCan {
 
   setCustomModel(glbGroup) {
     if (!glbGroup) return;
+    if (this.can?.group) {
+      this.pivot.remove(this.can.group);
+      this.can = null;
+    }
     if (this.activeModel) this.pivot.remove(this.activeModel);
     this.activeModel = glbGroup.clone(true);
     sharpenModelTextures(this.activeModel, this.renderer);
