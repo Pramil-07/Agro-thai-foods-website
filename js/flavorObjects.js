@@ -32,18 +32,18 @@ export const STAGE_BACKDROPS = {
       'linear-gradient(180deg, #1b0a02 0%, #4f2206 48%, #8f3f0c 82%, rgba(79, 34, 6, 0.72) 100%)',
   },
   shrek: {
-    // Deep ocean-teal matched to Shrek Attack (#78c0d8 aqua + #d8d818 electric lime)
+    // Vibrant aqua-cyan + electric acid-lime matched to Shrek Attack can (#65cfe0 + #d4e424)
     studioBg:
-      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(168, 224, 64, 0.22) 0%, #0b3a44 48%, #04191f 100%)',
+      'radial-gradient(ellipse 62% 56% at 50% 46%, rgba(212, 232, 42, 0.34) 0%, #1c7e96 46%, #0c3e4d 100%)',
     heroTint:
-      'linear-gradient(180deg, #04171d 0%, #0b3944 48%, #155f6b 82%, rgba(11, 57, 68, 0.72) 100%)',
+      'linear-gradient(180deg, #0b3a47 0%, #19748a 48%, #2da2b8 82%, rgba(25, 116, 138, 0.72) 100%)',
   },
   rasp: {
-    // Deep berry-plum with aqua/magenta studio glow matched to Rasp & Furious (#78c0d8 + #d84890)
+    // Vibrant hot raspberry pink + aqua halo matched to Rasp & Furious can (#f0509b + #65cfe0)
     studioBg:
-      'radial-gradient(ellipse 56% 52% at 50% 46%, rgba(226, 76, 152, 0.28) 0%, #3a0e32 48%, #160516 100%)',
+      'radial-gradient(ellipse 62% 56% at 50% 46%, rgba(101, 207, 224, 0.28) 0%, #a82067 46%, #450b2d 100%)',
     heroTint:
-      'linear-gradient(180deg, #150516 0%, #3c0f36 48%, #6e1c5c 82%, rgba(60, 15, 54, 0.72) 100%)',
+      'linear-gradient(180deg, #420a2b 0%, #9c1d60 48%, #d63384 82%, rgba(156, 29, 96, 0.72) 100%)',
   },
   lite: {
     // Deep royal cobalt & ice blue matched to Xtremely Light (#3048a8 + #3090d8)
@@ -54,17 +54,41 @@ export const STAGE_BACKDROPS = {
   },
 };
 
+const CLASSIC_ENERGY_PROPS = [
+  './assets/fruits/drinks/ice-cube-a.webp',
+  './assets/fruits/drinks/amber-drop.webp',
+  './assets/fruits/drinks/crushed-ice.webp',
+  './assets/fruits/drinks/ice-cube-b.webp',
+];
+
+const LIGHT_ENERGY_PROPS = [
+  './assets/fruits/drinks/ice-cube-a.webp',
+  './assets/fruits/drinks/macro-bubble.webp',
+  './assets/fruits/drinks/glacier-ice.webp',
+  './assets/fruits/drinks/crushed-ice.webp',
+  './assets/fruits/drinks/ice-cube-b.webp',
+];
+
 const FRUIT_ASSETS = {
-  classic: './assets/fruits/classic.png',
+  // Non-fruity original/light energy editions use photorealistic ice, amber droplets, bubbles & glacier ice
+  classic: CLASSIC_ENERGY_PROPS,
   green: './assets/fruits/green.png',
   tropical: './assets/fruits/tropical.png',
   shrek: './assets/fruits/shrek.png',
   rasp: './assets/fruits/rasp.png',
-  lite: './assets/fruits/lite.png',
+  lite: LIGHT_ENERGY_PROPS,
 };
 
-// Preload all 6 transparent studio fruit PNGs for instant transitions
-Object.values(FRUIT_ASSETS).forEach((src) => {
+function getPropSrc(editionKey, slotIndex) {
+  const entry = FRUIT_ASSETS[editionKey] || FRUIT_ASSETS.classic;
+  if (Array.isArray(entry)) {
+    return entry[slotIndex % entry.length];
+  }
+  return entry;
+}
+
+// Preload all studio prop assets (fruits, crystal ice cubes & water splashes) for instant transitions
+Object.values(FRUIT_ASSETS).flat().forEach((src) => {
   const img = new Image();
   img.decoding = 'async';
   img.src = src;
@@ -180,7 +204,6 @@ export class FlavorStageTransition {
 
   _initFruitPool(editionKey) {
     if (!this.objectsStageEl) return;
-    const src = FRUIT_ASSETS[editionKey] || FRUIT_ASSETS.classic;
     const count = this.mode === 'hero' ? 9 : 12;
     const frag = document.createDocumentFragment();
     this.activeItems = [];
@@ -200,7 +223,7 @@ export class FlavorStageTransition {
       inner.className = 'flavor-obj-inner';
 
       const img = document.createElement('img');
-      img.src = src;
+      img.src = getPropSrc(editionKey, i);
       img.alt = '';
       img.draggable = false;
       img.decoding = 'async';
@@ -229,7 +252,6 @@ export class FlavorStageTransition {
 
   _animateFruitPool(editionKey, animate = true) {
     if (!this.activeItems.length) return;
-    const src = FRUIT_ASSETS[editionKey] || FRUIT_ASSETS.classic;
     const gsap = window.gsap;
     const dir = this.transitionDir;
     const shouldAnimate = animate && this.isVisible && Boolean(gsap);
@@ -240,8 +262,8 @@ export class FlavorStageTransition {
     }
 
     if (!shouldAnimate) {
-      this.activeItems.forEach((item) => {
-        item.img.src = src;
+      this.activeItems.forEach((item, idx) => {
+        item.img.src = getPropSrc(editionKey, idx);
         item.inner.style.opacity = String(item.targetOpacity);
         item.inner.style.transform = `rotate(${item.slot.rot}deg)`;
       });
@@ -250,7 +272,7 @@ export class FlavorStageTransition {
 
     // Synchronized 0.85s Orbital Drift (pooled DOM nodes — zero create/remove jitter!)
     // Phase 1 (0.00s -> 0.34s): Drift out gently in the spin direction as the can turns to 180°
-    // Phase 2 (0.34s -> 0.85s): Swap preloaded fruit & float smoothly into place as new can locks forward
+    // Phase 2 (0.34s -> 0.85s): Swap preloaded prop & float smoothly into place as new can locks forward
     this.activeItems.forEach((item, idx) => {
       const { inner, img, slot, targetOpacity } = item;
       const outDelay = idx * 0.01;
@@ -266,7 +288,7 @@ export class FlavorStageTransition {
         delay: outDelay,
         ease: 'power2.in',
         onComplete: () => {
-          img.src = src;
+          img.src = getPropSrc(editionKey, idx);
           gsap.fromTo(
             inner,
             {

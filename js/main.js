@@ -11,7 +11,7 @@ import {
 import { CanBlastEngine } from './blast.js?v=21';
 import { MountainLightningEngine } from './lightning.js?v=8';
 import { FlavorStageTransition } from './flavorObjects.js?v=25';
-import { initEditorialMotion } from './editorialMotion.js?v=22';
+import { initEditorialMotion } from './editorialMotion.js?v=23';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -458,11 +458,11 @@ async function init() {
   }
   updateHeroPreviewBoxes(state.activeEdition);
 
-  function selectEdition(key, isManual = true) {
+  function selectEdition(key, isManual = true, explicitDir = null) {
     if (!EDITIONS[key] || key === state.activeEdition) return;
     const prevIdx = EDITION_ORDER.indexOf(state.activeEdition);
     const nextIdx = EDITION_ORDER.indexOf(key);
-    const dir = nextIdx >= prevIdx ? 1 : -1;
+    const dir = explicitDir !== null ? (explicitDir >= 0 ? 1 : -1) : (nextIdx >= prevIdx ? 1 : -1);
 
     state.activeEdition = key;
     const ed = EDITIONS[key];
@@ -521,7 +521,7 @@ async function init() {
   function stepEdition(delta, isManual = true) {
     const idx = EDITION_ORDER.indexOf(state.activeEdition);
     const nextIdx = (idx + delta + EDITION_ORDER.length) % EDITION_ORDER.length;
-    selectEdition(EDITION_ORDER[nextIdx], isManual);
+    selectEdition(EDITION_ORDER[nextIdx], isManual, delta);
   }
 
   heroDots.forEach((btn) => btn.addEventListener('click', () => selectEdition(btn.dataset.edition, true)));
@@ -855,9 +855,66 @@ async function init() {
     });
   });
 
+  // --- 5B. Responsive Mobile Navigation Drawer (< 960px) ---
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+  const mobileNavBackdrop = document.getElementById('mobile-nav-backdrop');
+  const mobileNavClose = document.getElementById('mobile-nav-close');
+  const mobileNavCaseBtn = document.getElementById('mobile-nav-case-btn');
+
+  function openMobileNav() {
+    if (!mobileNavDrawer) return;
+    mobileNavDrawer.classList.add('is-open');
+    mobileNavBackdrop?.classList.add('is-open');
+    mobileNavDrawer.setAttribute('aria-hidden', 'false');
+    mobileNavBackdrop?.setAttribute('aria-hidden', 'false');
+    mobileMenuBtn?.classList.add('is-open');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('is-mobile-nav-open');
+    mobileNavClose?.focus();
+  }
+
+  function closeMobileNav() {
+    if (!mobileNavDrawer || !mobileNavDrawer.classList.contains('is-open')) return;
+    mobileNavDrawer.classList.remove('is-open');
+    mobileNavBackdrop?.classList.remove('is-open');
+    mobileNavDrawer.setAttribute('aria-hidden', 'true');
+    mobileNavBackdrop?.setAttribute('aria-hidden', 'true');
+    mobileMenuBtn?.classList.remove('is-open');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('is-mobile-nav-open');
+  }
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    if (mobileNavDrawer?.classList.contains('is-open')) closeMobileNav();
+    else openMobileNav();
+  });
+  mobileNavClose?.addEventListener('click', closeMobileNav);
+  mobileNavBackdrop?.addEventListener('click', closeMobileNav);
+
+  mobileNavDrawer?.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      closeMobileNav();
+    });
+  });
+
+  mobileNavCaseBtn?.addEventListener('click', () => {
+    closeMobileNav();
+    openDrawer();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960) closeMobileNav();
+  }, { passive: true });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
-      closeDrawer();
+    if (e.key === 'Escape') {
+      if (mobileNavDrawer?.classList.contains('is-open')) {
+        closeMobileNav();
+        mobileMenuBtn?.focus();
+      } else if (drawer?.classList.contains('is-open')) {
+        closeDrawer();
+      }
     }
   });
 

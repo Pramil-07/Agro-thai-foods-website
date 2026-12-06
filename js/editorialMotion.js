@@ -167,6 +167,27 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       )
     : [];
 
+  // Inject mobile-only editorial card footer (index, title, meta) from data attributes
+  eventCards.forEach((card, idx) => {
+    if (card.querySelector('.w-mobile-card-body')) return;
+    const title = card.dataset.eventTitle || '';
+    const meta = card.dataset.eventMeta || '';
+    if (!title && !meta) return;
+    const body = document.createElement('div');
+    body.className = 'w-mobile-card-body';
+    body.setAttribute('aria-hidden', 'true');
+    const idxStr = String(idx + 1).padStart(2, '0');
+    body.innerHTML =
+      `<div class="w-mobile-card-top">` +
+      `<span class="w-mobile-card-idx">${idxStr}</span>` +
+      `<span class="w-mobile-card-meta"></span>` +
+      `</div>` +
+      `<h3 class="w-mobile-card-title"></h3>`;
+    body.querySelector('.w-mobile-card-meta').textContent = meta;
+    body.querySelector('.w-mobile-card-title').textContent = title;
+    card.appendChild(body);
+  });
+
   const ribbonState = {
     totalLength: 0,
     cardMilestones: [],
@@ -489,7 +510,11 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
     });
   }
 
-  // --- Mobile (< 768px) Horizontal Swipe Progress Bar ---
+  // --- Mobile (< 768px) Horizontal Swipe Progress Bar & Prev/Next Controls ---
+  const mobilePrevBtn = document.getElementById('world-mobile-prev');
+  const mobileNextBtn = document.getElementById('world-mobile-next');
+  let mobileActiveIdx = 0;
+
   if (worldSticky && mobileFill && mobileRunner) {
     const syncMobileSwipe = () => {
       if ((window.innerWidth || 1440) >= 768) return;
@@ -500,14 +525,35 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       mobileRunner.style.left = `${pct}%`;
 
       const idx = Math.min(eventCards.length - 1, Math.round(p * (eventCards.length - 1)));
+      mobileActiveIdx = idx;
       if (mobileCounter) {
         const curStr = String(idx + 1).padStart(2, '0');
         const totStr = String(eventCards.length).padStart(2, '0');
         mobileCounter.textContent = `${curStr} / ${totStr}`;
       }
+      if (mobilePrevBtn) mobilePrevBtn.disabled = idx <= 0;
+      if (mobileNextBtn) mobileNextBtn.disabled = idx >= eventCards.length - 1;
       eventCards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
     };
+
+    const scrollToMobileCard = (targetIdx) => {
+      const clamped = Math.max(0, Math.min(eventCards.length - 1, targetIdx));
+      const card = eventCards[clamped];
+      if (!card) return;
+      const containerRect = worldSticky.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const targetLeft =
+        worldSticky.scrollLeft + (cardRect.left - containerRect.left) - (containerRect.width - cardRect.width) * 0.5;
+      worldSticky.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+    };
+
+    mobilePrevBtn?.addEventListener('click', () => scrollToMobileCard(mobileActiveIdx - 1));
+    mobileNextBtn?.addEventListener('click', () => scrollToMobileCard(mobileActiveIdx + 1));
     worldSticky.addEventListener('scroll', syncMobileSwipe, { passive: true });
+    window.addEventListener('resize', syncMobileSwipe, { passive: true });
     syncMobileSwipe();
   }
 
@@ -685,10 +731,11 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       }))
     : [];
 
-  // --- Nav Scroll-Spy (Active Section Highlight in Primary Navbar) ---
-  const navLinks = Array.from(document.querySelectorAll('.header-nav a[href^="#"]'))
+  // --- Nav Scroll-Spy (Active Section Highlight in Desktop & Mobile Navbars) ---
+  const navLinks = Array.from(document.querySelectorAll('.header-nav a[href^="#"], .mobile-nav-links a[href^="#"]'))
     .map((a) => ({
       link: a,
+      href: a.getAttribute('href'),
       target: document.getElementById(a.getAttribute('href').slice(1)),
     }))
     .filter((item) => item.target);
@@ -696,15 +743,15 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
   function updateNavScrollSpy() {
     if (!navLinks.length) return;
     const triggerY = (window.innerHeight || 900) * 0.34;
-    let activeItem = null;
+    let activeHref = null;
     for (let i = 0; i < navLinks.length; i++) {
       const rect = navLinks[i].target.getBoundingClientRect();
       if (rect.top <= triggerY) {
-        activeItem = navLinks[i];
+        activeHref = navLinks[i].href;
       }
     }
     for (let i = 0; i < navLinks.length; i++) {
-      navLinks[i].link.classList.toggle('is-active', navLinks[i] === activeItem);
+      navLinks[i].link.classList.toggle('is-active', navLinks[i].href === activeHref);
     }
   }
 

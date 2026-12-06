@@ -12,40 +12,56 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./drinks.css?v=26" />
-  <script type="module" data-cfasync="false" src="./js/drinksShowcase.js?v=26"></script>
+  <link rel="stylesheet" href="./drinks.css?v=27" />
+  <link rel="stylesheet" href="./kinetic.css?v=8" />
+  <script type="module" data-cfasync="false" src="./js/drinksShowcase.js?v=28"></script>
 </head>
 
 <body>
-  <!-- Minimal Sticky Header Matching Main Page Navbar + Centered Product Tabs -->
-  <header class="vs-header" id="vs-header">
-    <a href="./index.html#other-products" class="vs-brand-crest" aria-label="Agro Thai Foods — Back to Portfolio">
-      <img src="./assets/logo/atf.webp" alt="ATF — Agro Thai Foods" class="vs-brand-logo" width="46" height="35"
-        decoding="async" fetchpriority="high" />
-      <span class="vs-brand-lockup">
-        <span class="vs-brand-main">AGRO THAI</span>
-        <span class="vs-brand-sub">FOODS</span>
-      </span>
-    </a>
+  <!-- Top-Docked 3-Blade V-Notch Visor Header Matching Index Page -->
+  <header class="vs-header kpe-visor-header" id="vs-header">
+    <!-- Left Wing: ATF Brand Lockup -->
+    <div class="kpe-visor-shell kpe-visor-shell--left">
+      <div class="kpe-visor-blade kpe-visor-blade--left">
+        <a href="./index.html#other-products" class="vs-brand-crest" aria-label="Agro Thai Foods — Back to Portfolio">
+          <img src="./assets/logo/atf.webp" alt="ATF — Agro Thai Foods" class="vs-brand-logo" width="46" height="35"
+            decoding="async" fetchpriority="high" />
+          <span class="vs-brand-lockup">
+            <span class="vs-brand-main">AGRO THAI</span>
+            <span class="vs-brand-sub">FOODS</span>
+          </span>
+        </a>
+      </div>
+    </div>
 
-    <nav class="vs-nav" aria-label="Beverage Brand Switcher">
-      <button type="button" class="vs-nav-btn" data-brand-switch="juice-jelly">Juice Jelly</button>
-      <button type="button" class="vs-nav-btn" data-brand-switch="bambam">BAM BAM!</button>
-      <button type="button" class="vs-nav-btn" data-brand-switch="max-tiger">Max Tiger</button>
-      <button type="button" class="vs-nav-btn" data-brand-switch="xtreme">Xtreme</button>
-    </nav>
+    <!-- Center Inverted Trapezoid: Brand Switcher -->
+    <div class="kpe-visor-shell kpe-visor-shell--center">
+      <div class="kpe-visor-blade kpe-visor-blade--center">
+        <nav class="vs-nav" aria-label="Beverage Brand Switcher">
+          <button type="button" class="vs-nav-btn" data-brand-switch="juice-jelly">Juice Jelly</button>
+          <button type="button" class="vs-nav-btn" data-brand-switch="bambam">BAM BAM!</button>
+          <button type="button" class="vs-nav-btn" data-brand-switch="max-tiger">Max Tiger</button>
+          <button type="button" class="vs-nav-btn" data-brand-switch="xtreme">Xtreme</button>
+        </nav>
+      </div>
+    </div>
 
-    <button type="button" class="vs-header-utility" data-open-drawer aria-label="Request Tasting Case"
-      title="Request Case / Trade Inquiry">
-      <span>Case</span>
-      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <rect x="2" y="4.5" width="12" height="9.5" stroke="currentColor" stroke-width="1.3" />
-        <path d="M5.5 4.5V3.5C5.5 2.1 6.6 1 8 1C9.4 1 10.5 2.1 10.5 3.5V4.5" stroke="currentColor"
-          stroke-width="1.3" />
-      </svg>
-    </button>
+    <!-- Right Wing: Tasting Case -->
+    <div class="kpe-visor-shell kpe-visor-shell--right">
+      <div class="kpe-visor-blade kpe-visor-blade--right">
+        <button type="button" class="vs-header-utility" data-open-drawer aria-label="Request Tasting Case"
+          title="Request Case / Trade Inquiry">
+          <span>Case</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="4.5" width="12" height="9.5" stroke="currentColor" stroke-width="1.3" />
+            <path d="M5.5 4.5V3.5C5.5 2.1 6.6 1 8 1C9.4 1 10.5 2.1 10.5 3.5V4.5" stroke="currentColor"
+              stroke-width="1.3" />
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>

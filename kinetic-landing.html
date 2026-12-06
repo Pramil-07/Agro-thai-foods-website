@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agro Thai Foods — Xtreme Kinetic Landing</title>
+  <meta name="description"
+    content="Agro Thai Foods Pvt. Ltd. — Xtreme Energy Drink kinetic portal-lens editorial landing page." />
+  <link rel="icon" type="image/png" href="./assets/logo/atf-favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="./kinetic.css?v=5" />
+  <script type="importmap" data-cfasync="false">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <!-- ========================================================================
+       POLARITY-INVERTING FLOATING HEADER & SWISS MEGA-MENU (z-40)
+       ======================================================================== -->
+  <div class="kpe-mega-backdrop" id="kpe-mega-backdrop" aria-hidden="true"></div>
+
+  <header class="kpe-header" id="kpe-header" data-polarity="media">
+    <div class="kpe-header__bar">
+      <!-- Left Primary Navigation -->
+      <nav class="kpe-header__left" aria-label="Primary Navigation">
+        <button type="button" class="kpe-nav-item" data-mega-trigger="culture" aria-expanded="false"
+          aria-controls="kpe-mega-drawer">
+          Culture
+        </button>
+        <button type="button" class="kpe-nav-item" data-mega-trigger="lineup" aria-expanded="false"
+          aria-controls="kpe-mega-drawer">
+          Lineup
+        </button>
+        <a href="./index.html#our-story" class="kpe-nav-item">NPL &amp; Events</a>
+        <a href="./index.html#in-the-wild" class="kpe-nav-item kpe-nav-item--outlined">Creators</a>
+      </nav>
+
+      <!-- Geometrically Centered Brand Wordmark -->
+      <a href="#top" class="kpe-brand" aria-label="Agro Thai Foods — Home">
+        <span>AGRO THAI FOODS</span>
+      </a>
+
+      <!-- Right Utility Controls -->
+      <div class="kpe-header__right">
+        <a href="./drinks.html" class="kpe-header-search" aria-label="Explore Xtreme drinks">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <span>Search</span>
+        </a>
+
+        <a href="./index.html#our-drinks" class="kpe-header-outline-btn">
+          <span>Case</span>
+          <span>0</span>
+        </a>
+
+        <a href="./index.html#contact" class="kpe-header-cta">
+          Order Case
+        </a>
+
+        <button type="button" class="kpe-mobile-trigger" id="kpe-mobile-trigger" aria-label="Open menu"
+          aria-expanded="false" aria-controls="kpe-mobile-sheet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            aria-hidden="true">
+            <path d="M4 8h16M4 16h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Width Swiss Mega-Menu Drawer (#FFFFFF Paper Polarity) -->
+    <div class="kpe-mega-drawer" id="kpe-mega-drawer" role="region" aria-label="Expanded Navigation" aria-hidden="true">
+      <div class="kpe-mega-panel" data-mega-panel="culture">
+        <div>
+          <a href="./index.html#our-story" class="kpe-mega-col__title">Film Chapters <span aria-hidden="true">→</span></a>
+          <ul class="kpe-mega-col__list">
+            <li><a href="./index.html#our-story" class="kpe-mega-col__link">01 · Himalayan Moto &amp; Street</a></li>
+            <li><a href="./index.html#our-story" class="kpe-mega-col__link">02 · Floodlights &amp; National Sport</a></li>
+            <li><a href="./index.html#our-story" class="kpe-mega-col__link">03 · Underground Sound &amp; Esports</a></li>
+          </ul>
+        </div>
+        <div>
+          <a href="./index.html#our-story" class="kpe-mega-col__title">Arenas &amp; Live <span aria-hidden="true">→</span></a>
+          <ul class="kpe-mega-col__list">
+            <li><a href="./index.html#our-story" class="kpe-mega-col__link">Nepal Premier League (NPL)</a></li>
+            <li><a href="./index.html#our-story" class="kpe-mega-col__link">Kathmandu FanFest &amp; Concerts</a></li>
+            <li><a href="./index.html#our-story" class="kpe-mega-col__link">PUBG &amp; Free Fire Tournaments</a></li>
+          </ul>
+        </div>
+        <div>
+          <a href="./index.html#in-the-wild" class="kpe-mega-col__title">Xtreme In The Wild <span aria-hidden="true">→</span></a>
+          <ul class="kpe-mega-col__list">
+            <li><a href="./index.html#in-the-wild" class="kpe-mega-col__link">Rajesh Hamal · Cinema</a></li>
+            <li><a href="./index.html#in-the-wild" class="kpe-mega-col__link">Dipendra S. Airee · Cricket</a></li>
+            <li><a href="./index.html#in-the-wild" class="kpe-mega-col__link">Yuki Angdembe · MMA</a></li>
+          </ul>
+        </div>
+        <div class="kpe-mega-feature">
+          <p class="kpe-mega-feature__eyebrow">Kamaladi, Kathmandu</p>
+          <p class="kpe-mega-feature__copy">
+            Sponsoring Nepal's boldest athletes, riders, musicians, and creators from street circuits to national stadiums.
+          </p>
+          <div>
+            <a href="./index.html#contact" class="kpe-pill kpe-pill--solid-dark">Partner With Us →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpe-mega-panel" data-mega-panel="lineup">
+        <div>
+          <a href="./drinks.html" class="kpe-mega-col__title">Xtreme Energy <span aria-hidden="true">→</span></a>
+          <ul class="kpe-mega-col__list">
+            <li><a href="./drinks.html" class="kpe-mega-col__link">Xtreme Classic 330ml</a></li>
+            <li><a href="./drinks.html" class="kpe-mega-col__link">Green Maniac 330ml</a></li>
+            <li><a href="./drinks.html" class="kpe-mega-col__link">Tropical Punch 330ml</a></li>
+            <li><a href="./drinks.html" class="kpe-mega-col__link">Rasp Furious 330ml</a></li>
+            <li><a href="./drinks.html" class="kpe-mega-col__link">Xtremely Light Zero</a></li>
+          </ul>
+        </div>
+        <div>
+          <a href="./drinks.html" class="kpe-mega-col__title">Limited &amp; Craft <span aria-hidden="true">→</span></a>
+          <ul class="kpe-mega-col__list">
+            <li><a href="./drinks.html" class="kpe-mega-col__link">Shrek Attack Edition</a></li>
+            <li><a href="./drinks.html" class="kpe-mega-col__link">Full Beverage Catalog</a></li>
+          </ul>
+        </div>
+        <div>
+          <a href="./index.html#other-products" class="kpe-mega-col__title">ATF Portfolio <span aria-hidden="true">→</span></a>
+          <ul class="kpe-mega-col__list">
+            <li><a href="./index.html#other-products" class="kpe-mega-col__link">Max Tiger Energy (250 / 330ml)</a></li>
+            <li><a href="./index.html#other-products" class="kpe-mega-col__link">Costa Brava BAM BAM! Hydration</a></li>
+            <li><a href="./index.html#other-products" class="kpe-mega-col__link">Juice Jelly Chewy Fruit Drinks</a></li>
+          </ul>
+        </div>
+        <div class="kpe-mega-feature">
+          <p class="kpe-mega-feature__eyebrow">Trade &amp; Tasting</p>
+          <p class="kpe-mega-feature__copy">
+            Curate a custom tasting case or inquire for regional distribution across Nepal. Best served at 4°C.
+          </p>
+          <div>
+            <a href="./index.html#contact" class="kpe-pill kpe-pill--outline-dark">Open Tasting Case</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Navigation Sheet (#FFFFFF Paper Polarity) -->
+  <aside class="kpe-mobile-sheet" id="kpe-mobile-sheet" role="dialog" aria-modal="true"
+    aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="kpe-mobile-sheet__head">
+      <span class="kpe-brand">AGRO THAI FOODS</span>
+      <button type="button" class="kpe-pill kpe-pill--outline-dark kpe-pill--icon" id="kpe-mobile-close"
+        aria-label="Close navigation">
+        ×
+      </button>
+    </div>
+    <nav class="kpe-mobile-sheet__nav" aria-label="Mobile Primary Links">
+      <a href="./index.html#our-story" class="kpe-mobile-sheet__link"><span>Culture &amp; Events</span><span class="kpe-mobile-sheet__num">01</span></a>
+      <a href="./drinks.html" class="kpe-mobile-sheet__link"><span>Lineup</span><span class="kpe-mobile-sheet__num">02</span></a>
+      <a href="./index.html#in-the-wild" class="kpe-mobile-sheet__link"><span>Creators</span><span class="kpe-mobile-sheet__num">03</span></a>
+      <a href="./index.html#contact" class="kpe-mobile-sheet__link"><span>Kathmandu Desk</span><span class="kpe-mobile-sheet__num">04</span></a>
+    </nav>
+    <div class="kpe-mobile-sheet__foot">
+      <a href="./index.html#contact" class="kpe-pill kpe-pill--solid-dark">Request Tasting Case →</a>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       FULL-BLEED KINETIC PORTAL-LENS HERO STAGE (100vw x 100svh)
+       ======================================================================== -->
+  <main id="top">
+    <section class="kpe-hero" id="kpe-hero" tabindex="0" role="region" aria-roledescription="carousel"
+      aria-label="Xtreme Energy & Culture Film Showcase">
+
+      <!-- Hidden Viewport-Locked SVG ClipPath for Organic Morphing Portal -->
+      <svg class="kpe-hero__clip-svg" aria-hidden="true">
+        <defs>
+          <clipPath id="kpe-hero-clip" clipPathUnits="userSpaceOnUse">
+            <path id="kpe-hero-clip-path" d="" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- z-0: Active Base Video Layer -->
+      <div class="kpe-hero__layer kpe-hero__layer--base" id="kpe-hero-base-layer"></div>
+
+      <!-- z-10: Viewport-Locked Organic Portal Peek Video Layer -->
+      <div class="kpe-hero__layer kpe-hero__layer--portal" id="kpe-hero-portal-layer"
+        style="clip-path: url(#kpe-hero-clip);"></div>
+
+      <!-- z-15: Non-Muddy Readability Edge Scrims + Daylight Vignette + Voltage Flash -->
+      <div class="kpe-hero__scrim-top" aria-hidden="true"></div>
+      <div class="kpe-hero__scrim-bottom" aria-hidden="true"></div>
+      <div class="kpe-hero__scrim-vignette" aria-hidden="true"></div>
+      <div class="kpe-hero__voltage" id="kpe-hero-voltage" aria-hidden="true"></div>
+
+      <!-- z-20: Directional Portal Chevron Indicator -->
+      <div class="kpe-portal-chevron" id="kpe-portal-chevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path data-chevron-left d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+          <path data-chevron-right d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- z-30: Foreground Monumental Editorial Layer (Sits ABOVE Portal Mask) -->
+      <div class="kpe-hero__fg">
+        <div class="kpe-hero__meta-row">
+          <div class="kpe-scene-meta-col">
+            <div class="kpe-scene-index" aria-hidden="true">
+              <span id="kpe-scene-num">01</span>
+              <span class="kpe-scene-index__line"></span>
+              <span>05 · CLICK STAGE TO SWITCH</span>
+            </div>
+            <div class="kpe-spec-strip" aria-label="Xtreme key specifications">
+              <span class="kpe-spec-strip__dot" aria-hidden="true"></span>
+              <span>330ML</span>
+              <span class="kpe-spec-strip__sep" aria-hidden="true">·</span>
+              <span>HIGH CAFFEINE</span>
+              <span class="kpe-spec-strip__sep" aria-hidden="true">·</span>
+              <span>SERVE AT 4°C</span>
+              <span class="kpe-spec-strip__sep" aria-hidden="true">·</span>
+              <span>8,848M</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monumental Staggered 2-Line Downward Waterfall Headline -->
+        <h1 class="kpe-waterfall" id="kpe-waterfall">
+          <span class="kpe-waterfall__mask">
+            <span class="kpe-waterfall__line kpe-waterfall__line--top" id="kpe-headline-top">ALTITUDE</span>
+          </span>
+          <span class="kpe-waterfall__mask kpe-waterfall__mask--bottom">
+            <span class="kpe-waterfall__line kpe-waterfall__line--bottom" id="kpe-headline-bottom">MEETS VELOCITY</span>
+          </span>
+        </h1>
+
+        <div class="kpe-hero__bottom-bar">
+          <div class="kpe-hero__bottom-left" data-no-portal>
+            <a href="./drinks.html?brand=xtreme" class="kpe-hero-cta">
+              <span>Explore Flavors</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="./index.html" class="kpe-scroll-cue" aria-label="Scroll to explore">
+              <span aria-hidden="true">↓</span>
+              <span>Scroll to explore</span>
+            </a>
+          </div>
+
+          <!-- Keyboard & Touch Accessible Prev/Next Pill Controls -->
+          <div class="kpe-hero__controls" data-no-portal>
+            <button type="button" class="kpe-pill kpe-pill--outline-light kpe-pill--icon" id="kpe-hero-prev"
+              aria-label="Previous film scene">
+              ←
+            </button>
+            <button type="button" class="kpe-pill kpe-pill--outline-light kpe-pill--icon" id="kpe-hero-next"
+              aria-label="Next film scene">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sr-only" id="kpe-live-announcer" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" data-cfasync="false" src="./js/kinetic.js?v=8"></script>
+</body>
+
+</html>

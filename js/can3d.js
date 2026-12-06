@@ -177,13 +177,13 @@ export const EDITIONS = {
     id: 'classic',
     name: 'Classic Xtreme',
     shortName: 'Classic',
-    subtitle: 'CLASSIC CITRUS',
+    subtitle: 'ORIGINAL ENERGY',
     volume: '330 ML',
     caffeine: '105 MG',
     taurine: '1000 MG',
     serveTemp: '4°C',
     notes:
-      'Nepal’s iconic Royal Blue Classic Citrus edition — sweet, crisp carbonated citrus with taurine, caffeine, and B-vitamins for instant focus.',
+      'Nepal’s iconic Royal Blue original energy edition — crisp ice-cold carbonation with taurine, caffeine, and B-vitamins for instant focus.',
     baseDark: '#091547',
     baseMid: '#132EA3',
     baseGlow: '#1F49E6',
@@ -287,13 +287,13 @@ export const EDITIONS = {
     id: 'lite',
     name: 'Xtremely Light',
     shortName: 'Light',
-    subtitle: 'CRISP LIGHT CITRUS',
+    subtitle: 'LIGHT & CRISP',
     volume: '330 ML',
     caffeine: '95 MG',
     taurine: '1000 MG',
     serveTemp: '3°C',
     notes:
-      'Weightless, ultra-clean citrus refreshment—full functional focus in a lighter, ultra-crisp 330ml pour.',
+      'Weightless, ultra-clean carbonated energy—full functional focus in a lighter, ice-crisp 330ml pour.',
     baseDark: '#182129',
     baseMid: '#293743',
     baseGlow: '#415667',
@@ -1623,6 +1623,8 @@ export class HeroEverestCan {
   setEdition(key, dir = 1) {
     if (this.reducedMotion || !this.isVisible) {
       this._applyEditionNow(key);
+      this.rotY = 0;
+      this.velocityY = 0;
       this.flavorAnim.active = false;
       this.flavorAnim.rotOffset = 0;
       this.flavorAnim.liftOffset = 0;
@@ -1630,11 +1632,13 @@ export class HeroEverestCan {
       return;
     }
 
-    // Smooth 0.85s 360° Backface Spin-Reveal (swaps model at ~45% when facing away)
+    // Smooth 0.85s 360° directional spin-reveal:
+    // Left button (dir < 0) rotates from the left (+2π) -> front branding;
+    // Right button (dir > 0) rotates from the right (-2π) -> front branding.
     this.flavorAnim.active = true;
     this.flavorAnim.elapsed = 0;
     this.flavorAnim.duration = 0.85;
-    this.flavorAnim.dir = dir >= 0 ? 1 : -1;
+    this.flavorAnim.dir = dir >= 0 ? -1 : 1;
     this.flavorAnim.swapped = false;
     this.flavorAnim.pendingKey = key;
   }
@@ -1802,7 +1806,7 @@ export class StudioTurntableCan {
       tiltOffset: 0,
     };
     this._nozzleVec = new THREE.Vector3();
-    this.rotY = -0.22;
+    this.rotY = 0;
     this.isVisible = false;
     this._rafId = 0;
     this.lastTime = performance.now();
@@ -1950,6 +1954,8 @@ export class StudioTurntableCan {
   setEdition(key, dir = 1) {
     if (this.reducedMotion || !this.isVisible) {
       this._applyEditionNow(key);
+      this.rotY = 0;
+      this.velocityY = 0;
       this.flavorAnim.active = false;
       this.flavorAnim.rotOffset = 0;
       this.flavorAnim.liftOffset = 0;
@@ -1957,11 +1963,13 @@ export class StudioTurntableCan {
       return;
     }
 
-    // Smooth 0.85s 360° Backface Spin-Reveal (swaps model at ~45% when facing away)
+    // Smooth 0.85s 360° directional spin-reveal:
+    // Left button (dir < 0) rotates from the left (+2π) -> front branding;
+    // Right button (dir > 0) rotates from the right (-2π) -> front branding.
     this.flavorAnim.active = true;
     this.flavorAnim.elapsed = 0;
     this.flavorAnim.duration = 0.85;
-    this.flavorAnim.dir = dir >= 0 ? 1 : -1;
+    this.flavorAnim.dir = dir >= 0 ? -1 : 1;
     this.flavorAnim.swapped = false;
     this.flavorAnim.pendingKey = key;
   }
@@ -2006,9 +2014,6 @@ export class StudioTurntableCan {
     if (!this.isDragging) {
       this.rotY += this.velocityY;
       this.velocityY *= Math.exp(-4.5 * dt);
-      if (!this.reducedMotion) {
-        this.rotY += 0.22 * dt;
-      }
     }
 
     this.stuntFlip *= Math.exp(-4.2 * dt);
@@ -2027,6 +2032,8 @@ export class StudioTurntableCan {
       const eased = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       if (!fa.swapped && u >= 0.45) {
         fa.swapped = true;
+        this.rotY = 0;
+        this.velocityY = 0;
         this._applyEditionNow(fa.pendingKey);
       }
       const arc = Math.sin(u * Math.PI);
@@ -2041,7 +2048,8 @@ export class StudioTurntableCan {
       }
     }
 
-    this.pivot.rotation.y = this.rotY + fa.rotOffset;
+    const idleSway = (this.reducedMotion || this.isDragging || fa.active) ? 0 : Math.sin(now * 0.0011) * 0.08;
+    this.pivot.rotation.y = this.rotY + idleSway + fa.rotOffset;
     this.pivot.rotation.x = 0.06 + this.stuntFlip * 0.45;
     this.pivot.rotation.z = -0.05 + this.stuntFlip * 0.22 - fa.tiltOffset;
     this.pivot.position.y = 0.12 + (this.reducedMotion ? 0 : Math.sin(now * 0.0014) * 0.06) + this.stuntJump * 0.7 + fa.liftOffset;
@@ -2415,6 +2423,8 @@ class HeroCan2DFallback {
   setEdition(key, dir = 1) {
     if (this.reducedMotion || !this.isVisible) {
       this.currentEdition = key;
+      this.rotY = 0;
+      this.velocityY = 0;
       this.flavorAnim.active = false;
       this.flavorAnim.rotOffset = 0;
       this.flavorAnim.liftOffset = 0;
@@ -2424,7 +2434,7 @@ class HeroCan2DFallback {
     this.flavorAnim.active = true;
     this.flavorAnim.elapsed = 0;
     this.flavorAnim.duration = 0.85;
-    this.flavorAnim.dir = dir >= 0 ? 1 : -1;
+    this.flavorAnim.dir = dir >= 0 ? -1 : 1;
     this.flavorAnim.swapped = false;
     this.flavorAnim.pendingKey = key;
   }
@@ -2625,6 +2635,8 @@ class StudioCan2DFallback {
   setEdition(key, dir = 1) {
     if (this.reducedMotion || !this.isVisible) {
       this.currentEdition = key;
+      this.rotY = 0;
+      this.velocityY = 0;
       this.flavorAnim.active = false;
       this.flavorAnim.rotOffset = 0;
       this.flavorAnim.liftOffset = 0;
@@ -2634,7 +2646,7 @@ class StudioCan2DFallback {
     this.flavorAnim.active = true;
     this.flavorAnim.elapsed = 0;
     this.flavorAnim.duration = 0.85;
-    this.flavorAnim.dir = dir >= 0 ? 1 : -1;
+    this.flavorAnim.dir = dir >= 0 ? -1 : 1;
     this.flavorAnim.swapped = false;
     this.flavorAnim.pendingKey = key;
   }
@@ -2677,7 +2689,6 @@ class StudioCan2DFallback {
     if (!this.isDragging) {
       this.rotY += this.velocityY;
       this.velocityY *= Math.exp(-4.5 * dt);
-      if (!this.reducedMotion) this.rotY += 0.22 * dt;
     }
 
     this.stuntJump *= Math.exp(-5.0 * dt);

@@ -8,6 +8,10 @@
 const ICE_A = './assets/fruits/drinks/ice-cube-a.webp';
 const ICE_B = './assets/fruits/drinks/ice-cube-b.webp';
 const WATER_SPLASH = './assets/fruits/drinks/water-splash.webp';
+const CRUSHED_ICE = './assets/fruits/drinks/crushed-ice.webp';
+const AMBER_DROP = './assets/fruits/drinks/amber-drop.webp';
+const MACRO_BUBBLE = './assets/fruits/drinks/macro-bubble.webp';
+const GLACIER_ICE = './assets/fruits/drinks/glacier-ice.webp';
 
 const BRAND_STORY_META = {
   'juice-jelly': {
@@ -77,20 +81,20 @@ const BRAND_STORY_META = {
     cardTitle: '330ml Big Can · +80ml Extra Charge',
     cardSub: 'Crafted with 1,000mg taurine and B-group vitamins to keep drivers, builders, and night owls sharp past the final mile.',
     col1: [
-      { icon: './assets/fruits/drinks/cut-citrus.webp', text: '1,000mg pure taurine per can' },
-      { icon: './assets/fruits/drinks/cut-tropical.webp', text: 'Vitamin B3, B5, B6 & B12 complex' },
+      { icon: AMBER_DROP, text: '1,000mg pure taurine per can' },
+      { icon: CRUSHED_ICE, text: 'Vitamin B3, B5, B6 & B12 complex' },
       { icon: ICE_A, text: 'Sharp, lasting alpine carbonation' },
     ],
     col2: [
-      { icon: './assets/fruits/classic.png', text: '24 × 330ml Big Can / 250ml trays' },
+      { icon: ICE_A, text: '24 × 330ml Big Can / 250ml trays' },
       { icon: ICE_B, text: 'Best served chilled at 4°C' },
-      { icon: './assets/fruits/lite.png', text: 'High-velocity 77-district reach' },
+      { icon: AMBER_DROP, text: 'High-velocity 77-district reach' },
     ],
     badge: '330ml Big Can · +80ml Extra',
     accordion: [
-      { icon: './assets/fruits/drinks/cut-citrus.webp', title: '1,000mg Taurine + B-Vitamins', body: 'Balanced functional energy engineered with Thai formulation precision for clean endurance.' },
-      { icon: './assets/fruits/classic.png', title: '330ml Big Can Value (+80ml Bonus)', body: '32% more volume than standard 250ml cans — delivering standout consumer value on shelves.' },
-      { icon: './assets/fruits/drinks/cut-tropical.webp', title: 'Trade Trays & Distributor Pricing', body: '24-can aluminum trays engineered for high-velocity highway, retail, and hospitality channels.' },
+      { icon: AMBER_DROP, title: '1,000mg Taurine + B-Vitamins', body: 'Balanced functional energy engineered with Thai formulation precision for clean endurance.' },
+      { icon: CRUSHED_ICE, title: '330ml Big Can Value (+80ml Bonus)', body: '32% more volume than standard 250ml cans — delivering standout consumer value on shelves.' },
+      { icon: ICE_B, title: 'Trade Trays & Distributor Pricing', body: '24-can aluminum trays engineered for high-velocity highway, retail, and hospitality channels.' },
       { icon: ICE_A, title: '77-District Cold-Store Reach', body: 'Backed by Agro Thai Foods logistics for uninterrupted nationwide stock availability.' },
     ],
   },
@@ -103,20 +107,20 @@ const BRAND_STORY_META = {
     trioIndices: [1, 0, 4],
     subtitle: 'Nepal’s flagship 330ml carbonated energy lineup — 105mg caffeine, 1,000mg taurine, and six electric fruit editions.',
     cardTitle: 'Six Electric Editions, One Iconic Charge',
-    cardSub: 'From Royal Blue Classic Citrus to Green Maniac, Shrek Attack, and Rasp & Furious — built for gaming, concerts, sports, and everyday clarity.',
+    cardSub: 'From Royal Blue Original Classic and Xtremely Light to Green Maniac, Shrek Attack, and Rasp & Furious — built for gaming, concerts, sports, and everyday clarity.',
     col1: [
-      { icon: './assets/fruits/drinks/cut-citrus.webp', text: '105mg caffeine + 1,000mg taurine' },
+      { icon: ICE_A, text: '105mg caffeine + 1,000mg taurine' },
       { icon: './assets/fruits/drinks/cut-green-apple.webp', text: 'Essential B-group vitamin blend' },
-      { icon: './assets/fruits/drinks/cut-tropical.webp', text: '6 distinct high-impact fruit editions' },
+      { icon: './assets/fruits/drinks/cut-tropical.webp', text: '6 distinct high-impact editions' },
     ],
     col2: [
-      { icon: './assets/fruits/drinks/cut-strawberry.webp', text: '24 × 330ml sleek aluminum trays' },
+      { icon: ICE_A, text: '24 × 330ml sleek aluminum trays' },
       { icon: ICE_B, text: 'Best served ice-cold at 4°C' },
       { icon: ICE_A, text: 'Flagship visibility across 77 districts' },
     ],
     badge: '105mg Caffeine · 330ml Can',
     accordion: [
-      { icon: './assets/fruits/drinks/cut-citrus.webp', title: '105mg Caffeine & 1,000mg Taurine', body: 'Instant mental focus and sustained physical drive backed by Thai beverage formulation.' },
+      { icon: ICE_A, title: '105mg Caffeine & 1,000mg Taurine', body: 'Instant mental focus and sustained physical drive backed by Thai beverage formulation.' },
       { icon: './assets/fruits/drinks/cut-green-apple.webp', title: 'Six Flagship Flavor Worlds', body: 'Classic Xtreme, Green Maniac, Tropical Punch, Shrek Attack, Rasp & Furious, and Xtremely Light.' },
       { icon: './assets/fruits/drinks/cut-tropical.webp', title: 'Event, Retail & Mixed Case Supply', body: '24 × 330ml trays with mixed-edition tasting cases for retailers, esports venues, and events.' },
       { icon: ICE_A, title: '77-District Cold-Store Network', body: 'Nationwide cold-chain readiness across Nepal from Agro Thai Foods.' },
@@ -294,7 +298,7 @@ const BRAND_CATALOG = {
         id: 'classic-surge',
         name: 'BIG CAN 330ML',
         tagline: '330ML BIG CAN · +80ML EXTRA · THAI PRECISION',
-        desc: 'An unapologetic golden citrus taurine surge engineered in our signature 330ml Big Can (+80ml extra) for long drives, late nights, and relentless endurance.',
+        desc: 'An unapologetic original taurine surge engineered in our signature 330ml Big Can (+80ml extra) for long drives, late nights, and relentless endurance.',
         specValue: '330 ml Big Can · +80 ml Extra',
         image: './assets/products/maxTiger/max-tiger-big-330.webp',
         imgScale: 0.94,
@@ -302,9 +306,9 @@ const BRAND_CATALOG = {
         colTop: '#f4c414',
         colMid: '#f8da5e',
         colSoft: '#fef9e0',
-        fruitPrimary: './assets/fruits/classic.png',
-        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
-        fruitSecondary: './assets/fruits/lite.png',
+        fruitPrimary: ICE_A,
+        fruitCut: AMBER_DROP,
+        fruitSecondary: CRUSHED_ICE,
       },
       {
         id: 'big-can-extra',
@@ -318,9 +322,9 @@ const BRAND_CATALOG = {
         colTop: '#1d4ed8',
         colMid: '#5282f2',
         colSoft: '#e8f0fe',
-        fruitPrimary: './assets/fruits/drinks/lime.webp',
-        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
-        fruitSecondary: './assets/fruits/lite.png',
+        fruitPrimary: CRUSHED_ICE,
+        fruitCut: AMBER_DROP,
+        fruitSecondary: ICE_B,
       },
       {
         id: 'taurine-vitamins',
@@ -334,9 +338,9 @@ const BRAND_CATALOG = {
         colTop: '#dc2626',
         colMid: '#ef5b5b',
         colSoft: '#fde9e9',
-        fruitPrimary: './assets/fruits/tropical.png',
-        fruitCut: './assets/fruits/drinks/cut-tropical.webp',
-        fruitSecondary: './assets/fruits/drinks/cut-strawberry.webp',
+        fruitPrimary: ICE_A,
+        fruitCut: AMBER_DROP,
+        fruitSecondary: CRUSHED_ICE,
       },
     ],
   },
@@ -350,17 +354,17 @@ const BRAND_CATALOG = {
         id: 'classic-xtreme',
         name: 'CLASSIC XTREME',
         tagline: '330ML CAN · 105MG CAFFEINE · 1,000MG TAURINE',
-        desc: 'Nepal’s iconic Royal Blue Classic Citrus edition — sweet, crisp carbonated citrus with taurine, caffeine, and B-vitamins for instant focus.',
-        specValue: '330 ml Can · Classic Citrus',
+        desc: 'Nepal’s iconic Royal Blue original energy edition — crisp ice-cold carbonation with taurine, caffeine, and B-vitamins for instant focus.',
+        specValue: '330 ml Can · Original Energy',
         image: './assets/products/xtreme/xtreme-classic.webp',
         imgScale: 1.245,
         imgOffsetY: 11.6,
         colTop: '#132ea3',
         colMid: '#2554e8',
         colSoft: '#e8effe',
-        fruitPrimary: './assets/fruits/classic.png',
-        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
-        fruitSecondary: './assets/fruits/lite.png',
+        fruitPrimary: ICE_A,
+        fruitCut: AMBER_DROP,
+        fruitSecondary: CRUSHED_ICE,
       },
       {
         id: 'green-maniac',
@@ -429,18 +433,18 @@ const BRAND_CATALOG = {
       {
         id: 'xtremely-light',
         name: 'XTREMELY LIGHT',
-        tagline: '330ML CAN · CRISP LIGHT CITRUS · 95MG CAFFEINE',
-        desc: 'Weightless, ultra-clean citrus refreshment — full functional focus in a lighter, ultra-crisp 330ml pour.',
-        specValue: '330 ml Can · Crisp Light Citrus',
+        tagline: '330ML CAN · LIGHT & CRISP · 95MG CAFFEINE',
+        desc: 'Weightless, ultra-clean carbonated energy — full functional focus in a lighter, ice-crisp 330ml pour.',
+        specValue: '330 ml Can · Light & Crisp',
         image: './assets/products/xtreme/xtremely-light.webp',
         imgScale: 0.997,
         imgOffsetY: 0.1,
         colTop: '#2678a8',
         colMid: '#6bb8de',
         colSoft: '#eaf6fc',
-        fruitPrimary: './assets/fruits/lite.png',
-        fruitCut: './assets/fruits/drinks/cut-citrus.webp',
-        fruitSecondary: './assets/fruits/drinks/lime.webp',
+        fruitPrimary: GLACIER_ICE,
+        fruitCut: MACRO_BUBBLE,
+        fruitSecondary: CRUSHED_ICE,
       },
     ],
   },
@@ -959,6 +963,10 @@ function initVerticalSplitShowcase() {
 
     populateHero(flavor, brand, index);
 
+    if (!isDesktopStack()) {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+
     if (!parallaxRaf && !reducedMotion) {
       parallaxRaf = requestAnimationFrame(runParallaxLoop);
     }
@@ -1021,7 +1029,11 @@ function initVerticalSplitShowcase() {
     }
 
     brandButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.brandSwitch === brand.id);
+      const active = btn.dataset.brandSwitch === brand.id;
+      btn.classList.toggle('is-active', active);
+      if (active && !isDesktopStack() && btn.closest('.vs-nav')) {
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
 
     if (crestBrandEl) crestBrandEl.textContent = brand.name;

@@ -28,8 +28,13 @@
   </script>
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="./assets/fonts/28%20Days%20Later.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="./assets/3dcan/Xtreme_classic.glb" as="fetch" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=59" />
+  <link rel="stylesheet" href="./styles.css?v=64" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./kinetic.css?v=7" />
 
   <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (Zero Build Step) -->
   <script defer data-cfasync="false" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -52,38 +57,102 @@
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   <div class="flavor-shockwave" id="flavor-shockwave" aria-hidden="true"></div>
   <!-- ====================================================================
-         A. STICKY MINIMAL HEADER
+         A. TOP-DOCKED 3-BLADE V-NOTCH MATTE VISOR HEADER
          ==================================================================== -->
-  <header class="site-header" id="site-header">
-    <a href="#top" class="brand-crest-link" aria-label="Agro Thai Foods — Home">
-      <img src="./assets/logo/atf.webp" alt="ATF — Agro Thai Foods" class="brand-logo-img" width="46" height="35"
-        decoding="async" fetchpriority="high" />
-      <span class="brand-lockup-text">
-        <span class="brand-lockup-main">AGRO THAI</span>
-        <span class="brand-lockup-sub">FOODS</span>
-      </span>
-    </a>
+  <header class="site-header kpe-visor-header" id="site-header">
+    <!-- Left Wing: ATF Brand Lockup -->
+    <div class="kpe-visor-shell kpe-visor-shell--left">
+      <div class="kpe-visor-blade kpe-visor-blade--left">
+        <a href="#top" class="brand-crest-link" aria-label="Agro Thai Foods — Home">
+          <img src="./assets/logo/atf.webp" alt="ATF — Agro Thai Foods" class="brand-logo-img" width="46" height="35"
+            decoding="async" fetchpriority="high" />
+          <span class="brand-lockup-text">
+            <span class="brand-lockup-main">AGRO THAI</span>
+            <span class="brand-lockup-sub">FOODS</span>
+          </span>
+        </a>
+      </div>
+    </div>
 
-    <nav class="header-nav" aria-label="Primary Navigation">
-      <a href="#other-products">Products</a>
-      <a href="#our-story">Events</a>
-      <a href="#our-drinks">Flavor Lab</a>
-      <a href="#hall-of-flavors">Limited Edition</a>
-      <a href="#benefits">Benefits</a>
-      <a href="#in-the-wild">Creators</a>
-      <a href="#contact">Contact</a>
+    <!-- Center Inverted Trapezoid: All 7 Primary Nav Links -->
+    <div class="kpe-visor-shell kpe-visor-shell--center">
+      <div class="kpe-visor-blade kpe-visor-blade--center">
+        <nav class="header-nav" aria-label="Primary Navigation">
+          <a href="#other-products">Products</a>
+          <a href="#our-story">Events</a>
+          <a href="#our-drinks">Flavor Lab</a>
+          <a href="#hall-of-flavors">Limited Edition</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#in-the-wild">Creators</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Right Wing: Tasting Case & Mobile Menu Trigger -->
+    <div class="kpe-visor-shell kpe-visor-shell--right">
+      <div class="kpe-visor-blade kpe-visor-blade--right">
+        <div class="header-actions">
+          <button type="button" class="header-utility" id="open-drawer-btn" aria-haspopup="dialog"
+            aria-controls="case-drawer">
+            <span>Case</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="4.5" width="12" height="9.5" stroke="currentColor" stroke-width="1.2" />
+              <path d="M5.5 4.5V3.5C5.5 2.1 6.6 1 8 1C9.4 1 10.5 2.1 10.5 3.5V4.5" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span id="case-count">0</span>
+          </button>
+
+          <button type="button" class="header-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <span class="header-menu-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (< 960px) -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true"
+    aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-nav-head">
+      <a href="#top" class="brand-crest-link mobile-nav-brand" aria-label="Agro Thai Foods — Home">
+        <img src="./assets/logo/atf.webp" alt="ATF — Agro Thai Foods" class="brand-logo-img" width="40" height="30"
+          decoding="async" />
+        <span class="brand-lockup-text">
+          <span class="brand-lockup-main">AGRO THAI</span>
+          <span class="brand-lockup-sub">FOODS</span>
+        </span>
+      </a>
+      <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 3L15 15M15 3L3 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav-links" aria-label="Mobile Primary Navigation">
+      <a href="#other-products"><span class="mobile-nav-num">01</span><span class="mobile-nav-label">Products</span></a>
+      <a href="#our-story"><span class="mobile-nav-num">02</span><span class="mobile-nav-label">Events</span></a>
+      <a href="#our-drinks"><span class="mobile-nav-num">03</span><span class="mobile-nav-label">Flavor Lab</span></a>
+      <a href="#hall-of-flavors"><span class="mobile-nav-num">04</span><span class="mobile-nav-label">Limited Edition</span></a>
+      <a href="#benefits"><span class="mobile-nav-num">05</span><span class="mobile-nav-label">Benefits</span></a>
+      <a href="#in-the-wild"><span class="mobile-nav-num">06</span><span class="mobile-nav-label">Creators</span></a>
+      <a href="#contact"><span class="mobile-nav-num">07</span><span class="mobile-nav-label">Contact</span></a>
     </nav>
 
-    <button type="button" class="header-utility" id="open-drawer-btn" aria-haspopup="dialog"
-      aria-controls="case-drawer">
-      <span>Case</span>
-      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <rect x="2" y="4.5" width="12" height="9.5" stroke="currentColor" stroke-width="1.2" />
-        <path d="M5.5 4.5V3.5C5.5 2.1 6.6 1 8 1C9.4 1 10.5 2.1 10.5 3.5V4.5" stroke="currentColor" stroke-width="1.2" />
-      </svg>
-      <span id="case-count">0</span>
-    </button>
-  </header>
+    <div class="mobile-nav-footer">
+      <button type="button" class="mobile-nav-cta" id="mobile-nav-case-btn">
+        Request Tasting Case
+        <span aria-hidden="true">→</span>
+      </button>
+      <p class="mobile-nav-meta">Kathmandu, Nepal · Thai Beverage Precision</p>
+    </div>
+  </aside>
 
   <main id="top">
     <!-- ====================================================================
@@ -94,29 +163,116 @@
            Front (z:4): everest-bgremoved.png pixel-locked mountain mask
            CTA (z:5): Crisp Rectangular Outline Button ("Browse Drinks")
            ==================================================================== -->
+    <!-- ACTIVE LANDING PAGE SECTION (from kinetic-landing.html) -->
+    <section class="kpe-hero" id="kpe-hero" tabindex="0" role="region" aria-roledescription="carousel"
+      aria-label="Xtreme Energy &amp; Culture Film Showcase">
+      <svg class="kpe-hero__clip-svg" aria-hidden="true">
+        <defs>
+          <clipPath id="kpe-hero-clip" clipPathUnits="userSpaceOnUse">
+            <path id="kpe-hero-clip-path" d="" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div class="kpe-hero__layer kpe-hero__layer--base" id="kpe-hero-base-layer"></div>
+      <div class="kpe-hero__layer kpe-hero__layer--portal" id="kpe-hero-portal-layer"
+        style="clip-path: url(#kpe-hero-clip);"></div>
+
+      <div class="kpe-hero__scrim-top" aria-hidden="true"></div>
+      <div class="kpe-hero__scrim-bottom" aria-hidden="true"></div>
+      <div class="kpe-hero__scrim-vignette" aria-hidden="true"></div>
+      <div class="kpe-hero__voltage" id="kpe-hero-voltage" aria-hidden="true"></div>
+
+      <div class="kpe-portal-chevron" id="kpe-portal-chevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path data-chevron-left d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+          <path data-chevron-right d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="kpe-hero__fg">
+        <div class="kpe-hero__meta-row">
+          <div class="kpe-scene-meta-col">
+            <div class="kpe-scene-index" aria-hidden="true">
+              <span id="kpe-scene-num">01</span>
+              <span class="kpe-scene-index__line"></span>
+              <span>05 · CLICK STAGE TO SWITCH</span>
+            </div>
+            <div class="kpe-spec-strip" aria-label="Xtreme key specifications">
+              <span class="kpe-spec-strip__dot" aria-hidden="true"></span>
+              <span>330ML</span>
+              <span class="kpe-spec-strip__sep" aria-hidden="true">·</span>
+              <span>HIGH CAFFEINE</span>
+              <span class="kpe-spec-strip__sep" aria-hidden="true">·</span>
+              <span>SERVE AT 4°C</span>
+              <span class="kpe-spec-strip__sep" aria-hidden="true">·</span>
+              <span>8,848M</span>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="kpe-waterfall" id="kpe-waterfall">
+          <span class="kpe-waterfall__mask">
+            <span class="kpe-waterfall__line kpe-waterfall__line--top" id="kpe-headline-top">ALTITUDE</span>
+          </span>
+          <span class="kpe-waterfall__mask kpe-waterfall__mask--bottom">
+            <span class="kpe-waterfall__line kpe-waterfall__line--bottom" id="kpe-headline-bottom">MEETS VELOCITY</span>
+          </span>
+        </h1>
+
+        <div class="kpe-hero__bottom-bar">
+          <div class="kpe-hero__bottom-left" data-no-portal>
+            <a href="./drinks.html?brand=xtreme" class="kpe-hero-cta">
+              <span>Explore Flavors</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#other-products" class="kpe-scroll-cue" aria-label="Scroll to explore">
+              <span aria-hidden="true">↓</span>
+              <span>Scroll to explore</span>
+            </a>
+          </div>
+
+          <div class="kpe-hero__controls" data-no-portal>
+            <button type="button" class="kpe-pill kpe-pill--outline-light kpe-pill--icon" id="kpe-hero-prev"
+              aria-label="Previous film scene">
+              ←
+            </button>
+            <button type="button" class="kpe-pill kpe-pill--outline-light kpe-pill--icon" id="kpe-hero-next"
+              aria-label="Next film scene">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpe-sr-only" id="kpe-live-announcer" aria-live="polite"></div>
+    </section>
+
+    <!-- COMMENTED-OUT PREVIOUS LANDING PAGE SECTION (Everest Hero)
+         To restore: uncomment this block and replace "[!-" with standard comment open and "-]" with standard comment close.
     <section class="hero-scroll-track" id="hero-track" aria-label="Agro Thai Foods — Xtreme Himalayan Emergence">
       <div class="hero-sticky" id="hero-sticky">
-        <!-- Back Layer: Ultra-HD Studio-Realistic Himalayan Sky & Distant Ranges SVG -->
+        [!-- Back Layer: Ultra-HD Studio-Realistic Himalayan Sky & Distant Ranges SVG --]
         <img src="./assets/everest-uhd-bg.svg" alt="Mount Everest and the Himalayan range beneath an alpine sky"
           class="hero-everest-layer hero-bg-everest" decoding="async" fetchpriority="high" />
 
         <div class="hero-sky-veil" aria-hidden="true"></div>
-        <!-- Dialed-Style Smooth Sky Flavor Curtain -->
+        [!-- Dialed-Style Smooth Sky Flavor Curtain --]
         <div class="flavor-curtain-base hero-flavor-curtain" id="hero-curtain-base" aria-hidden="true"></div>
         <div class="flavor-curtain-wipe hero-flavor-curtain" id="hero-curtain-wipe" aria-hidden="true"></div>
 
         <div class="hero-energy-aura" id="hero-energy-aura" aria-hidden="true"></div>
         <div class="hero-shock-ring" id="hero-shock-ring" aria-hidden="true"></div>
-        <!-- Realistic Himalayan Mountain Lightning Weather Canvas (Behind Peaks & 3D Can) -->
+        [!-- Realistic Himalayan Mountain Lightning Weather Canvas (Behind Peaks & 3D Can) --]
         <canvas id="hero-lightning-canvas" class="hero-lightning-canvas" aria-hidden="true"></canvas>
 
-        <!-- Unified Monumental Hero Lockup: Cohesive Metallic-Energy [X]TREME Dead-Centered Above Everest -->
+        [!-- Unified Monumental Hero Lockup: Cohesive Metallic-Energy [X]TREME Dead-Centered Above Everest --]
         <div class="hero-wordmark-wrap hero-x-emblem-wrap">
           <h1 class="hero-x-composite-box" aria-label="Xtreme Energy Drink by Agro Thai Foods">
-            <svg class="hero-x-composite-svg" viewBox="0 0 1600 420" fill="none" xmlns="http://www.w3.org/2000/svg"
-              role="img" aria-label="XTREME">
+            <svg class="hero-x-composite-svg" viewBox="0 0 1600 445" fill="none" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-label="XTREME ENERGY DRINK">
               <defs>
-                <!-- Unified Sculpted Metallic-Energy Gradient shared by BOTH [X] and TREME -->
+                [!-- Unified Sculpted Metallic-Energy Gradient shared by BOTH [X] and TREME --]
                 <linearGradient id="xtreme-unified-fill" x1="180" y1="40" x2="1420" y2="380"
                   gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ffffff" />
@@ -125,7 +281,7 @@
                   <stop offset="100%" stop-color="var(--x-grad-c, #ff9900)" />
                 </linearGradient>
 
-                <!-- Top-Half Glossy Metallic Bevel Shared Across the Entire Lockup -->
+                [!-- Top-Half Glossy Metallic Bevel Shared Across the Entire Lockup --]
                 <linearGradient id="xtreme-top-sheen" x1="800" y1="60" x2="800" y2="320" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="rgba(255,255,255,0.68)" />
                   <stop offset="44%" stop-color="rgba(255,255,255,0.12)" />
@@ -133,21 +289,21 @@
                   <stop offset="100%" stop-color="rgba(0,0,0,0)" />
                 </linearGradient>
 
-                <!-- Crisp Flavor-Adaptive Outer Rim -->
+                [!-- Crisp Flavor-Adaptive Outer Rim --]
                 <linearGradient id="atf-neon-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#ffffff" />
                   <stop offset="45%" stop-color="var(--x-grad-a, #fff699)" />
                   <stop offset="100%" stop-color="var(--x-grad-c, #ff9900)" />
                 </linearGradient>
 
-                <!-- Sculpted Inner Bevel Highlight for the Refined "X" -->
+                [!-- Sculpted Inner Bevel Highlight for the Refined "X" --]
                 <linearGradient id="x-bevel-grad" x1="140" y1="40" x2="390" y2="390" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="rgba(255,255,255,0.88)" />
                   <stop offset="45%" stop-color="rgba(255,255,255,0.22)" />
                   <stop offset="100%" stop-color="rgba(255,255,255,0)" />
                 </linearGradient>
 
-                <!-- Crisp Diagonal Chrome Light-Sweep Glinting Across TREME -->
+                [!-- Crisp Diagonal Chrome Light-Sweep Glinting Across TREME --]
                 <linearGradient id="xtreme-chrome-sweep" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="rgba(255,255,255,0)" />
                   <stop offset="38%" stop-color="rgba(255,255,255,0)" />
@@ -159,7 +315,7 @@
                     keyTimes="0; 0.34; 1" dur="4.6s" repeatCount="indefinite" />
                 </linearGradient>
 
-                <!-- Refined Razor-Tapered Curved Brush-Blade "X" Silhouette -->
+                [!-- Refined Razor-Tapered Curved Brush-Blade "X" Silhouette --]
                 <g id="xtreme-brush-x-paths">
                   <path d="M448 16
                          C432 52, 412 88, 390 124
@@ -196,62 +352,72 @@
                 </g>
               </defs>
 
-              <!-- UNIFIED LOCKUP GROUP (Mathematically Centered in 1600px) -->
+              [!-- UNIFIED LOCKUP GROUP (Mathematically Centered in 1600px) --]
               <g class="hero-xtreme-lockup" transform="translate(46, 0)">
-                <!-- A. MONUMENTAL "TREME" IN MATCHED SCULPTED METALLIC-ENERGY FINISH -->
+                [!-- A. MONUMENTAL "TREME" IN MATCHED SCULPTED METALLIC-ENERGY FINISH --]
                 <g class="hero-x-wordmark-layer" transform="skewX(-11) translate(56, 0)">
-                  <!-- 1. Pulsing Electric Plasma Outer Halo -->
+                  [!-- 1. Pulsing Electric Plasma Outer Halo --]
                   <text x="498" y="302" text-anchor="start" class="wm-text wm-text--xtreme-bg wm-text--neon-halo"
                     aria-hidden="true">
                     TREME
                   </text>
-                  <!-- 2. Deep 3D Extruded Dark Block Shadow (Matches X Shadow 1:1) -->
+                  [!-- 2. Deep 3D Extruded Dark Block Shadow (Matches X Shadow 1:1) --]
                   <text x="510" y="314" text-anchor="start" class="wm-text wm-text--xtreme-bg wm-text--depth"
                     aria-hidden="true">
                     TREME
                   </text>
-                  <!-- 3. Crisp Dark Outline Separation Ring -->
+                  [!-- 3. Crisp Dark Outline Separation Ring --]
                   <text x="498" y="302" text-anchor="start" class="wm-text wm-text--xtreme-bg wm-text--dark-frame"
                     aria-hidden="true">
                     TREME
                   </text>
-                  <!-- 4. Unified Sculpted Metallic-Energy Fill (Exact Same Material as the X!) -->
+                  [!-- 4. Unified Sculpted Metallic-Energy Fill (Exact Same Material as the X!) --]
                   <text x="498" y="302" text-anchor="start" class="wm-text wm-text--xtreme-bg wm-text--unified">
                     TREME
                   </text>
-                  <!-- 5. Top-Half Glossy Metallic Split-Bevel Sheen -->
+                  [!-- 5. Top-Half Glossy Metallic Split-Bevel Sheen --]
                   <text x="498" y="302" text-anchor="start" class="wm-text wm-text--xtreme-bg wm-text--top-sheen"
                     aria-hidden="true">
                     TREME
                   </text>
-                  <!-- 6. Periodic Diagonal Chrome Light-Sweep Shimmer -->
+                  [!-- 6. Periodic Diagonal Chrome Light-Sweep Shimmer --]
                   <text x="498" y="302" text-anchor="start" class="wm-text wm-text--xtreme-bg wm-text--chrome-sweep"
                     aria-hidden="true">
                     TREME
                   </text>
                 </g>
 
-                <!-- B. OFFICIAL FIERY-ELECTRIC XTREME "X" LOGO ASSET INTERLOCKING WITH "TREME" -->
+                [!-- B. OFFICIAL FIERY-ELECTRIC XTREME "X" LOGO ASSET INTERLOCKING WITH "TREME" --]
                 <g class="hero-x-slash-layer">
                   <image href="./assets/products/xtreme/x-logo.webp" x="118" y="-2" width="444" height="408"
                     preserveAspectRatio="xMidYMid meet" class="hero-x-official-img" />
+                </g>
+
+                [!-- C. CLEAN BOLD WHITE "ENERGY DRINK" SUB-WORDMARK LOCKED BELOW [X]TREME --]
+                <g class="hero-energy-sub-layer">
+                  <text x="754" y="405" text-anchor="middle" class="wm-sub wm-sub--depth" aria-hidden="true">
+                    ENERGY DRINK
+                  </text>
+                  <text x="754" y="399" text-anchor="middle" class="wm-sub wm-sub--fill">
+                    ENERGY DRINK
+                  </text>
                 </g>
               </g>
             </svg>
           </h1>
         </div>
 
-        <!-- Middle Layer: Real-Time 3D Energy Drink Can -->
+        [!-- Middle Layer: Real-Time 3D Energy Drink Can --]
         <canvas id="hero-can-canvas" class="hero-can-canvas"
           aria-label="3D Xtreme Energy Drink can emerging from behind Mount Everest"></canvas>
 
-        <!-- Front Layer: Pixel-Locked Ultra-HD Geologically Shaded Everest Massif SVG (Apex 1325, 480) -->
+        [!-- Front Layer: Pixel-Locked Ultra-HD Geologically Shaded Everest Massif SVG (Apex 1325, 480) --]
         <img src="./assets/everest-uhd-fg.svg" alt="" aria-hidden="true" class="hero-everest-layer hero-fg-everest"
           decoding="async" fetchpriority="high" />
 
         <div class="hero-bottom-fade" aria-hidden="true"></div>
 
-        <!-- Minimal Modern CTA + Clean Flavor Swatches -->
+        [!-- Minimal Modern CTA + Clean Flavor Swatches --]
         <div class="hero-cta-wrap">
           <div class="hero-flavor-label-mask" aria-live="polite">
             <span class="hero-flavor-label" id="hero-flavor-label">CLASSIC XTREME · CLASSIC CITRUS</span>
@@ -274,7 +440,7 @@
           </div>
         </div>
 
-        <!-- Minimal, Non-Blocking First-Load Audio Prompt (Hero Bottom-Right) -->
+        [!-- Minimal, Non-Blocking First-Load Audio Prompt (Hero Bottom-Right) --]
         <div class="hero-audio-prompt" id="hero-audio-prompt" role="region" aria-label="Audio preference">
           <span class="hero-audio-prompt-text">Storm audio?</span>
           <div class="hero-audio-prompt-actions">
@@ -285,7 +451,7 @@
           </div>
         </div>
 
-        <!-- Subtle Thunder Audio Mute/Unmute Control (Hero Only) -->
+        [!-- Subtle Thunder Audio Mute/Unmute Control (Hero Only) --]
         <button type="button" class="hero-audio-toggle is-muted" id="hero-audio-toggle" aria-pressed="true"
           aria-label="Enable thunder sound" title="Mute / Unmute thunder sound">
           <span class="hero-audio-icon" aria-hidden="true">🔇</span>
@@ -293,6 +459,7 @@
         </button>
       </div>
     </section>
+    -->
 
     <!-- ====================================================================
            D2. SECTION 2: STICKY FULL-VIEWPORT CURTAIN-STACK PARALLAX
@@ -318,7 +485,7 @@
               Our signature 330ml carbonated energy drink crafted with Thai formulation precision—packed
               with 1,000mg taurine, 105mg caffeine, and B-vitamins to vitalize body and mind.
             </p>
-            <a href="#our-drinks" class="sticky-pill-cta sticky-pill-cta--xtreme">
+            <a href="./drinks.html?brand=xtreme" class="sticky-pill-cta sticky-pill-cta--xtreme">
               Explore Xtreme Classic
             </a>
           </div>
@@ -430,6 +597,16 @@
     <section class="atf-world-section" id="our-story" aria-label="Events and Inside World of Agro Thai Foods">
       <!-- Part 1: Pinned Horizontal-Scroll Editorial Collage with Continuous Background Morph -->
       <div class="world-pin-track" id="world-pin-track">
+        <!-- Mobile Editorial Section Header (< 768px only) -->
+        <div class="world-mobile-header">
+          <span class="world-mobile-kicker">AGRO THAI · LIVE WORLD</span>
+          <h2 class="world-mobile-title">Events &amp; Culture</h2>
+          <p class="world-mobile-intro">
+            From Nepal MMA fight nights &amp; skate jams to Pokhara’s dirt-bike tracks, alpine
+            snowboarding, Himalayan DJ sets, and live concerts—Xtreme powers Nepal’s boldest moments.
+          </p>
+        </div>
+
         <div class="world-sticky" id="world-sticky">
           <div class="world-h-canvas" id="world-h-canvas">
             <!-- Scroll-Drawn Organic Looping Ribbon + Pixel-Art Runner & Milestone Layer -->
@@ -664,14 +841,19 @@
             </div>
           </div>
 
-          <!-- Mobile Swipe Pixel-Art Progress Bar (< 768px) -->
-          <div class="world-mobile-track" id="world-mobile-track" aria-hidden="true">
-            <div class="world-mobile-rail">
-              <div class="world-mobile-fill" id="world-mobile-fill"></div>
-              <div class="world-mobile-runner" id="world-mobile-runner"></div>
-            </div>
-            <span class="world-mobile-counter" id="world-mobile-counter">01 / 12</span>
+        </div>
+
+        <!-- Mobile Swipe Controls & Progress Bar (< 768px only) -->
+        <div class="world-mobile-track" id="world-mobile-track">
+          <div class="world-mobile-nav-btns">
+            <button type="button" class="world-mobile-arrow" id="world-mobile-prev" aria-label="Previous event">←</button>
+            <button type="button" class="world-mobile-arrow" id="world-mobile-next" aria-label="Next event">→</button>
           </div>
+          <div class="world-mobile-rail" aria-hidden="true">
+            <div class="world-mobile-fill" id="world-mobile-fill"></div>
+            <div class="world-mobile-runner" id="world-mobile-runner"></div>
+          </div>
+          <span class="world-mobile-counter" id="world-mobile-counter">01 / 12</span>
         </div>
       </div>
 
@@ -821,7 +1003,7 @@
         <div class="studio-bottom-hud">
           <!-- Centered Active Flavor Badge -->
           <div class="studio-subtitle-dock">
-            <span class="section-pill studio-live-badge" id="studio-subtitle-pill">CLASSIC CITRUS</span>
+            <span class="section-pill studio-live-badge" id="studio-subtitle-pill">ORIGINAL ENERGY</span>
           </div>
 
           <div class="feature-card-meta">
@@ -831,7 +1013,7 @@
               </h2>
               <p class="feature-notes-text" id="edition-notes">
                 Nepal’s iconic Royal Blue can with Thai beverage precision — crisp alpine carbonation,
-                bold taurine lift, and unmistakable orange-volt energy.
+                bold taurine lift, and unmistakable original high-volt energy.
               </p>
             </div>
 
@@ -1370,37 +1552,39 @@
         <span class="pull-me-text">PULL ME</span>
       </button>
 
-      <!-- Bold Top Navigation Row with Signature Accent Dots -->
-      <nav class="sweet-footer-nav" aria-label="Footer Navigation">
-        <a href="#other-products" class="sweet-nav-item">
-          <span>PRODUCTS</span>
-          <i class="sweet-nav-dot" aria-hidden="true"></i>
-        </a>
-        <a href="#our-story" class="sweet-nav-item">
-          <span>EVENTS</span>
-          <i class="sweet-nav-dot" aria-hidden="true"></i>
-        </a>
-        <a href="#our-drinks" class="sweet-nav-item">
-          <span>FLAVOR LAB</span>
-          <i class="sweet-nav-dot" aria-hidden="true"></i>
-        </a>
-        <a href="#hall-of-flavors" class="sweet-nav-item">
-          <span>LIMITED EDITION</span>
-          <i class="sweet-nav-dot" aria-hidden="true"></i>
-        </a>
-        <a href="#benefits" class="sweet-nav-item">
-          <span>BENEFITS</span>
-          <i class="sweet-nav-dot" aria-hidden="true"></i>
-        </a>
-        <a href="#in-the-wild" class="sweet-nav-item">
-          <span>CREATORS</span>
-          <i class="sweet-nav-dot" aria-hidden="true"></i>
-        </a>
-        <button type="button" class="sweet-nav-item" id="footer-contact-btn">
-          <span>CONTACT</span>
-          <i class="sweet-nav-dot" aria-hidden="true"></i>
-        </button>
-      </nav>
+      <!-- Kinetic Electric-Yellow Energy Tape Ribbon -->
+      <div class="sweet-yellow-tape" aria-hidden="true">
+        <div class="sweet-yellow-tape-track">
+          <div class="sweet-yellow-tape-group">
+            <span class="tape-word">GO XTREME</span>
+            <span class="tape-bolt">⚡</span>
+            <span class="tape-word tape-word--outline">8,848M ALTITUDE</span>
+            <span class="tape-dot"></span>
+            <span class="tape-word">SERVE ICE COLD · 4°C</span>
+            <span class="tape-bolt">⚡</span>
+            <span class="tape-word tape-word--outline">MADE IN NEPAL</span>
+            <span class="tape-dot"></span>
+            <span class="tape-word">HIGH-OUTPUT CHARGE</span>
+            <span class="tape-bolt">⚡</span>
+            <span class="tape-word tape-word--outline">AGRO THAI FOODS</span>
+            <span class="tape-dot"></span>
+          </div>
+          <div class="sweet-yellow-tape-group">
+            <span class="tape-word">GO XTREME</span>
+            <span class="tape-bolt">⚡</span>
+            <span class="tape-word tape-word--outline">8,848M ALTITUDE</span>
+            <span class="tape-dot"></span>
+            <span class="tape-word">SERVE ICE COLD · 4°C</span>
+            <span class="tape-bolt">⚡</span>
+            <span class="tape-word tape-word--outline">MADE IN NEPAL</span>
+            <span class="tape-dot"></span>
+            <span class="tape-word">HIGH-OUTPUT CHARGE</span>
+            <span class="tape-bolt">⚡</span>
+            <span class="tape-word tape-word--outline">AGRO THAI FOODS</span>
+            <span class="tape-dot"></span>
+          </div>
+        </div>
+      </div>
 
       <!-- Centerpiece Tilted Brand Badge + Chunky Kinetic Animated Headline CTA -->
       <div class="sweet-hero-cta-wrap">
@@ -1647,7 +1831,8 @@
     </div>
   </aside>
 
-  <script type="module" data-cfasync="false" src="./js/main.js?v=54"></script>
+  <script type="module" data-cfasync="false" src="./js/main.js?v=57"></script>
+  <script type="module" data-cfasync="false" src="./js/kinetic.js?v=8"></script>
 </body>
 
 </html>
