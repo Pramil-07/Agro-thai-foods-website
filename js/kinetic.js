@@ -70,13 +70,12 @@ const easeOutSilk = makeCubicBezier(0.22, 1, 0.36, 1);
 
 const HERO_SCENES = [
   {
-    id: "altitude-velocity",
+    id: "ads-velocity",
     editionKey: "classic",
     num: "01",
     headlineTop: "ALTITUDE",
     headlineBottom: "MEETS VELOCITY",
-    videoSrc: "./assets/events/xtreme_bike_ad.mp4",
-    posterSrc: "./assets/events/xtreme_bike_ad-poster.webp",
+    videoSrc: "./assets/LandingPageVideos/ads_edits.mp4",
     canImg: "./assets/products/xtreme/xtreme-classic.webp",
     canName: "XTREME CLASSIC",
     canNote: "Classic Citrus · 330ml",
@@ -86,66 +85,122 @@ const HERO_SCENES = [
     href: "#our-drinks",
   },
   {
-    id: "arena-pulse",
+    id: "flavour-surge",
     editionKey: "green",
     num: "02",
-    headlineTop: "CHARGE",
-    headlineBottom: "EVERY ARENA",
-    videoSrc: "./assets/events/xtreme_event.mp4",
-    posterSrc: "./assets/events/xtreme_event-poster.webp",
+    headlineTop: "FIVE VOLTS",
+    headlineBottom: "PURE FLAVOR",
+    videoSrc: "./assets/LandingPageVideos/flavour_edits.mp4",
     canImg: "./assets/products/xtreme/green-maniac.webp",
     canName: "GREEN MANIAC",
     canNote: "Tart Green Apple · 330ml",
     profile: "SHARP BITE",
-    desc: "Crisp tart green apple surge with sparkling acidity built for floodlit arenas and late-night sessions.",
+    desc: "Crisp tart green apple surge and bold fruit editions engineered for maximum refreshment at 4°C.",
     accent: "#5CFF5C",
     href: "#our-drinks",
   },
   {
-    id: "midnight-throttle",
-    editionKey: "tropical",
-    num: "03",
-    headlineTop: "BUILT",
-    headlineBottom: "FOR THE EDGE",
-    videoSrc: "./assets/events/xtreme_bike_ad1.mp4",
-    posterSrc: "./assets/events/xtreme_bike_ad1-poster.webp",
-    canImg: "./assets/products/xtreme/tropical-punch.webp",
-    canName: "TROPICAL PUNCH",
-    canNote: "Mango & Citrus · 330ml",
-    profile: "SOLAR SURGE",
-    desc: "Sun-ripened tropical mango, passionfruit, and bright citrus voltage crafted for high-output endurance.",
-    accent: "#FF8A1E",
-    href: "#our-drinks",
-  },
-  {
-    id: "crowd-ignition",
-    editionKey: "rasp",
-    num: "04",
-    headlineTop: "SOUND",
-    headlineBottom: "AT FULL VOLT",
-    videoSrc: "./assets/events/xtreme_event1.mp4",
-    posterSrc: "./assets/events/xtreme_event1-poster.webp",
-    canImg: "./assets/products/xtreme/rasp-furious.webp",
-    canName: "RASP FURIOUS",
-    canNote: "Wild Raspberry · 330ml",
-    profile: "WILD BERRY",
-    desc: "Bold wild red raspberry energy engineered for underground sound stages and marathon gaming runs.",
-    accent: "#FF3B6B",
-    href: "#our-drinks",
-  },
-  {
-    id: "peak-endurance",
+    id: "mountain-stunt",
     editionKey: "lite",
-    num: "05",
-    headlineTop: "ZERO",
-    headlineBottom: "HESITATION",
-    videoSrc: "./assets/events/xtreme_event4.mp4",
-    posterSrc: "./assets/events/xtreme_event4-poster.webp",
+    num: "03",
+    headlineTop: "BUILT FOR",
+    headlineBottom: "THE SUMMIT",
+    videoSrc: "./assets/LandingPageVideos/mountain_stunt_edits.mp4",
     canImg: "./assets/products/xtreme/xtremely-light.webp",
     canName: "XTREMELY LIGHT",
     canNote: "Zero Sugar Clarity · 330ml",
     profile: "ZERO SUGAR",
-    desc: "Zero-sugar alpine clarity delivering clean focus and full Xtreme stamina without the crash.",
+    desc: "High-altitude stunts and alpine endurance powered by clean Himalayan focus without the crash.",
+    accent: "#5CE1FF",
+    href: "#our-drinks",
+  },
+  {
+    id: "npl-arena",
+    editionKey: "tropical",
+    num: "04",
+    headlineTop: "CHARGE",
+    headlineBottom: "EVERY ARENA",
+    videoSrc: "./assets/LandingPageVideos/npl_edits.mp4",
+    canImg: "./assets/products/xtreme/tropical-punch.webp",
+    canName: "TROPICAL PUNCH",
+    canNote: "Mango & Citrus · 330ml",
+    profile: "SOLAR SURGE",
+    desc: "Floodlit cricket stadiums and roar-of-the-crowd energy across Nepal Premier League match nights.",
+    accent: "#FF8A1E",
+    href: "#our-drinks",
+  },
+  {
+    id: "supercar-fest",
+    editionKey: "rasp",
+    num: "05",
+    headlineTop: "FULL THROTTLE",
+    headlineBottom: "NO LIMITS",
+    videoSrc: "./assets/LandingPageVideos/supercar_fest_edits.mp4",
+    canImg: "./assets/products/xtreme/rasp-furious.webp",
+    canName: "RASP FURIOUS",
+    canNote: "Wild Raspberry · 330ml",
+    profile: "WILD BERRY",
+    desc: "High-octane horsepower and wild red raspberry voltage built for full-speed motorsport culture.",
+    accent: "#FF3B6B",
+    href: "#our-drinks",
+  },
+  {
+    id: "street-stunt",
+    editionKey: "classic",
+    num: "06",
+    headlineTop: "PUSH PAST",
+    headlineBottom: "THE EDGE",
+    videoSrc: "./assets/LandingPageVideos/stunt_edits.mp4",
+    canImg: "./assets/products/xtreme/xtreme-classic.webp",
+    canName: "XTREME CLASSIC",
+    canNote: "Classic Citrus · 330ml",
+    profile: "HIGH VOLT",
+    desc: "Raw street-circuit control and fearless stunt precision fueled by 1,000mg taurine and 105mg caffeine.",
+    accent: "#FFE119",
+    href: "#our-drinks",
+  },
+  {
+    id: "vten-sound",
+    editionKey: "rasp",
+    num: "07",
+    headlineTop: "SOUND AT",
+    headlineBottom: "FULL VOLT",
+    videoSrc: "./assets/LandingPageVideos/vten_edits.mp4",
+    canImg: "./assets/products/xtreme/rasp-furious.webp",
+    canName: "RASP FURIOUS",
+    canNote: "Wild Raspberry · 330ml",
+    profile: "WILD BERRY",
+    desc: "Nepal's boldest hip-hop energy and live stage ignition—unfiltered sound powered by Xtreme.",
+    accent: "#B66DFF",
+    href: "#our-drinks",
+  },
+  {
+    id: "horse-riding",
+    editionKey: "tropical",
+    num: "08",
+    headlineTop: "UNTAMED",
+    headlineBottom: "HIMALAYAN GRIT",
+    videoSrc: "./assets/LandingPageVideos/horseRiding_edits.mp4",
+    canImg: "./assets/products/xtreme/tropical-punch.webp",
+    canName: "TROPICAL PUNCH",
+    canNote: "Mango & Citrus · 330ml",
+    profile: "SOLAR SURGE",
+    desc: "Open mountain trails and relentless endurance crafted where Thai formulation meets Himalayan terrain.",
+    accent: "#FF8A1E",
+    href: "#our-drinks",
+  },
+  {
+    id: "anna-creator",
+    editionKey: "lite",
+    num: "09",
+    headlineTop: "ZERO",
+    headlineBottom: "HESITATION",
+    videoSrc: "./assets/LandingPageVideos/anna_edit.mp4",
+    canImg: "./assets/products/xtreme/xtremely-light.webp",
+    canName: "XTREMELY LIGHT",
+    canNote: "Zero Sugar Clarity · 330ml",
+    profile: "ZERO SUGAR",
+    desc: "Zero-sugar alpine clarity delivering clean focus and full Xtreme stamina for every creative session.",
     accent: "#5CE1FF",
     href: "#our-drinks",
   },
@@ -240,17 +295,29 @@ function initHeroPortalStage() {
   const lineTopEl = document.getElementById("kpe-headline-top");
   const lineBottomEl = document.getElementById("kpe-headline-bottom");
   const sceneNumEl = document.getElementById("kpe-scene-num");
+  const sceneTotalEl = document.getElementById("kpe-scene-total");
 
   const liveAnnouncer = document.getElementById("kpe-live-announcer");
 
   const prevBtn = document.getElementById("kpe-hero-prev");
   const nextBtn = document.getElementById("kpe-hero-next");
 
+  if (sceneTotalEl) {
+    sceneTotalEl.textContent = String(HERO_SCENES.length).padStart(2, "0");
+  }
+
   let activeIndex = 0;
   let direction = "next";
   let isTransitioning = false;
+  let isCrossfading = false;
+  let crossfadeTimer = null;
+  let crossfadeOutgoingIdx = -1;
   let isPointerInside = false;
   let isOverInteractive = false;
+  let textTimers = [];
+
+  const CROSSFADE_DURATION_MS = 680;
+  const CROSSFADE_LEAD_SEC = 0.72;
 
   stage.style.setProperty("--kpe-scene-accent", HERO_SCENES[0].accent);
 
@@ -258,11 +325,11 @@ function initHeroPortalStage() {
     const v = document.createElement("video");
     v.className = "kpe-hero__video" + (idx === 0 ? " is-visible" : "");
     v.src = scene.videoSrc;
-    v.poster = scene.posterSrc;
+    if (scene.posterSrc) v.poster = scene.posterSrc;
     v.muted = true;
-    v.loop = true;
+    v.loop = false;
     v.playsInline = true;
-    v.preload = idx <= 1 ? "auto" : "metadata";
+    v.preload = idx <= 1 || idx === HERO_SCENES.length - 1 ? "auto" : "none";
     baseLayer.appendChild(v);
     return v;
   });
@@ -273,11 +340,11 @@ function initHeroPortalStage() {
           const v = document.createElement("video");
           v.className = "kpe-hero__video" + (idx === 1 ? " is-visible" : "");
           v.src = scene.videoSrc;
-          v.poster = scene.posterSrc;
+          if (scene.posterSrc) v.poster = scene.posterSrc;
           v.muted = true;
           v.loop = true;
           v.playsInline = true;
-          v.preload = idx <= 1 ? "auto" : "metadata";
+          v.preload = idx === 1 ? "auto" : "none";
           portalLayer.appendChild(v);
           return v;
         })
@@ -289,15 +356,25 @@ function initHeroPortalStage() {
       : (activeIndex - 1 + HERO_SCENES.length) % HERO_SCENES.length;
   }
 
-  function syncVideoPlayback() {
+  function updatePreloads() {
+    const nextIdx = (activeIndex + 1) % HERO_SCENES.length;
+    const prevIdx = (activeIndex - 1 + HERO_SCENES.length) % HERO_SCENES.length;
     const peekIdx = getTargetIndex(direction);
+
     baseVideos.forEach((v, idx) => {
-      const visible = idx === activeIndex;
-      v.classList.toggle("is-visible", visible);
-      if (visible) v.play().catch(() => {});
-      else v.pause();
+      const shouldPreload = idx === activeIndex || idx === nextIdx || idx === prevIdx;
+      const desired = shouldPreload ? "auto" : "none";
+      if (v.preload !== desired) v.preload = desired;
     });
 
+    portalVideos.forEach((v, idx) => {
+      const desired = idx === peekIdx ? "auto" : "none";
+      if (v.preload !== desired) v.preload = desired;
+    });
+  }
+
+  function syncPortalPlayback() {
+    const peekIdx = getTargetIndex(direction);
     portalVideos.forEach((v, idx) => {
       const visible = idx === peekIdx;
       v.classList.toggle("is-visible", visible);
@@ -305,6 +382,104 @@ function initHeroPortalStage() {
       else v.pause();
     });
   }
+
+  function syncVideoPlayback() {
+    updatePreloads();
+    baseVideos.forEach((v, idx) => {
+      const visible = idx === activeIndex;
+      v.classList.remove("is-crossfade-in");
+      v.classList.toggle("is-visible", visible);
+      if (visible) {
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+    syncPortalPlayback();
+  }
+
+  function cancelAutoCrossfade() {
+    if (!isCrossfading) return;
+    if (crossfadeTimer) {
+      window.clearTimeout(crossfadeTimer);
+      crossfadeTimer = null;
+    }
+    if (crossfadeOutgoingIdx >= 0 && crossfadeOutgoingIdx !== activeIndex) {
+      const prevVid = baseVideos[crossfadeOutgoingIdx];
+      prevVid.classList.remove("is-visible", "is-crossfade-in");
+      prevVid.pause();
+      prevVid.currentTime = 0;
+    }
+    const currVid = baseVideos[activeIndex];
+    currVid.classList.remove("is-crossfade-in");
+    currVid.classList.add("is-visible");
+    crossfadeOutgoingIdx = -1;
+    isCrossfading = false;
+  }
+
+  function triggerAutoAdvance() {
+    if (isTransitioning || isCrossfading || HERO_SCENES.length < 2) return;
+    const outgoingIdx = activeIndex;
+    const nextIdx = (activeIndex + 1) % HERO_SCENES.length;
+    const outgoingVid = baseVideos[outgoingIdx];
+    const incomingVid = baseVideos[nextIdx];
+
+    activeIndex = nextIdx;
+    updatePreloads();
+    syncPortalPlayback();
+    swapEditorialText(HERO_SCENES[nextIdx]);
+
+    if (prefersReducedMotion) {
+      outgoingVid.classList.remove("is-visible", "is-crossfade-in");
+      outgoingVid.pause();
+      outgoingVid.currentTime = 0;
+      incomingVid.currentTime = 0;
+      incomingVid.classList.add("is-visible");
+      incomingVid.play().catch(() => {});
+      return;
+    }
+
+    isCrossfading = true;
+    crossfadeOutgoingIdx = outgoingIdx;
+
+    incomingVid.classList.remove("is-visible", "is-crossfade-in");
+    incomingVid.currentTime = 0;
+    incomingVid.play().catch(() => {});
+
+    // Force reflow so opacity transitions smoothly from 0 -> 1 over the still-visible outgoing video
+    void incomingVid.offsetWidth;
+    incomingVid.classList.add("is-crossfade-in");
+
+    crossfadeTimer = window.setTimeout(() => {
+      incomingVid.classList.remove("is-crossfade-in");
+      incomingVid.classList.add("is-visible");
+      outgoingVid.classList.remove("is-visible", "is-crossfade-in");
+      outgoingVid.pause();
+      outgoingVid.currentTime = 0;
+      crossfadeOutgoingIdx = -1;
+      crossfadeTimer = null;
+      isCrossfading = false;
+    }, CROSSFADE_DURATION_MS + 40);
+  }
+
+  baseVideos.forEach((v, idx) => {
+    v.addEventListener("timeupdate", () => {
+      if (idx !== activeIndex || isTransitioning || isCrossfading) return;
+      if (Number.isFinite(v.duration) && v.duration > 1.5 && v.duration - v.currentTime <= CROSSFADE_LEAD_SEC) {
+        triggerAutoAdvance();
+      }
+    });
+
+    v.addEventListener("ended", () => {
+      if (idx !== activeIndex || isTransitioning || isCrossfading) return;
+      triggerAutoAdvance();
+    });
+
+    v.addEventListener("error", () => {
+      if (idx !== activeIndex || isTransitioning || isCrossfading) return;
+      triggerAutoAdvance();
+    });
+  });
 
   baseVideos[0].play().catch(() => {});
 
@@ -318,6 +493,9 @@ function initHeroPortalStage() {
   }
 
   function swapEditorialText(scene) {
+    textTimers.forEach((id) => window.clearTimeout(id));
+    textTimers = [];
+
     triggerVoltageFlash(scene.accent);
 
     if (prefersReducedMotion) {
@@ -331,33 +509,39 @@ function initHeroPortalStage() {
     lineBottomEl.classList.remove("is-enter", "is-prep-enter");
     lineBottomEl.classList.add("is-exit");
 
-    window.setTimeout(() => {
-      lineTopEl.classList.remove("is-enter", "is-prep-enter");
-      lineTopEl.classList.add("is-exit");
-    }, 100);
+    textTimers.push(
+      window.setTimeout(() => {
+        lineTopEl.classList.remove("is-enter", "is-prep-enter");
+        lineTopEl.classList.add("is-exit");
+      }, 100)
+    );
 
-    window.setTimeout(() => {
-      lineBottomEl.classList.remove("is-exit");
-      lineBottomEl.classList.add("is-prep-enter");
-      lineBottomEl.textContent = scene.headlineBottom;
-      void lineBottomEl.offsetWidth;
-      lineBottomEl.classList.remove("is-prep-enter");
-      lineBottomEl.classList.add("is-enter");
+    textTimers.push(
+      window.setTimeout(() => {
+        lineBottomEl.classList.remove("is-exit");
+        lineBottomEl.classList.add("is-prep-enter");
+        lineBottomEl.textContent = scene.headlineBottom;
+        void lineBottomEl.offsetWidth;
+        lineBottomEl.classList.remove("is-prep-enter");
+        lineBottomEl.classList.add("is-enter");
 
-      sceneNumEl.textContent = scene.num;
-      if (liveAnnouncer) {
-        liveAnnouncer.textContent = `Scene ${scene.num}: ${scene.headlineTop} ${scene.headlineBottom}`;
-      }
-    }, 220);
+        sceneNumEl.textContent = scene.num;
+        if (liveAnnouncer) {
+          liveAnnouncer.textContent = `Scene ${scene.num}: ${scene.headlineTop} ${scene.headlineBottom}`;
+        }
+      }, 220)
+    );
 
-    window.setTimeout(() => {
-      lineTopEl.classList.remove("is-exit");
-      lineTopEl.classList.add("is-prep-enter");
-      lineTopEl.textContent = scene.headlineTop;
-      void lineTopEl.offsetWidth;
-      lineTopEl.classList.remove("is-prep-enter");
-      lineTopEl.classList.add("is-enter");
-    }, 370);
+    textTimers.push(
+      window.setTimeout(() => {
+        lineTopEl.classList.remove("is-exit");
+        lineTopEl.classList.add("is-prep-enter");
+        lineTopEl.textContent = scene.headlineTop;
+        void lineTopEl.offsetWidth;
+        lineTopEl.classList.remove("is-prep-enter");
+        lineTopEl.classList.add("is-enter");
+      }, 370)
+    );
   }
 
   const BASE_RADIUS = 155;
@@ -412,18 +596,22 @@ function initHeroPortalStage() {
 
   function triggerTransition(dir) {
     if (isTransitioning || HERO_SCENES.length < 2) return;
+    cancelAutoCrossfade();
     direction = dir;
+    const prevIdx = activeIndex;
     const nextIdx = getTargetIndex(dir);
-    syncVideoPlayback();
 
     if (prefersReducedMotion || isCoarsePointer) {
       activeIndex = nextIdx;
+      baseVideos[prevIdx].currentTime = 0;
+      baseVideos[nextIdx].currentTime = 0;
       syncVideoPlayback();
       swapEditorialText(HERO_SCENES[nextIdx]);
       return;
     }
 
     isTransitioning = true;
+    syncVideoPlayback();
     chevronEl.classList.remove("is-visible");
 
     const rect = stage.getBoundingClientRect();
@@ -434,7 +622,18 @@ function initHeroPortalStage() {
     }, 450);
 
     animateRadius(maxRadius, 680, easePortal, () => {
+      const portalVid = portalVideos[nextIdx];
+      const nextBaseVid = baseVideos[nextIdx];
+      if (portalVid && Number.isFinite(portalVid.currentTime) && portalVid.currentTime > 0) {
+        try {
+          nextBaseVid.currentTime = portalVid.currentTime;
+        } catch (_) {}
+      } else {
+        nextBaseVid.currentTime = 0;
+      }
+
       activeIndex = nextIdx;
+      baseVideos[prevIdx].currentTime = 0;
       radiusAnim.current = 0;
       radiusAnim.to = 0;
       clipPathEl.setAttribute("d", "");
@@ -509,12 +708,14 @@ function initHeroPortalStage() {
     pointer.vx = pointer.vy = 0;
     isPointerInside = true;
     direction = pointer.rawX < rect.width / 2 ? "prev" : "next";
-    syncVideoPlayback();
+    updatePreloads();
+    syncPortalPlayback();
     updateChevronVisibility();
   });
 
   stage.addEventListener("pointerleave", () => {
     isPointerInside = false;
+    syncPortalPlayback();
     updateChevronVisibility();
   });
 
@@ -528,7 +729,8 @@ function initHeroPortalStage() {
     const nextDir = pointer.rawX < rect.width / 2 ? "prev" : "next";
     if (nextDir !== direction) {
       direction = nextDir;
-      syncVideoPlayback();
+      updatePreloads();
+      syncPortalPlayback();
     }
     updateChevronVisibility();
   });

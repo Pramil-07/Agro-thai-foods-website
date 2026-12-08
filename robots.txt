@@ -1,0 +1,28 @@
+# Agro Thai Foods Pvt. Ltd. — https://agrothaifoods.com
+
+User-agent: *
+Allow: /
+Disallow: /kinetic-landing.html
+Disallow: /_raw_assets_backup/
+
+# Explicitly allow Googlebot & Googlebot-Image (for favicon and product imagery)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Allow AI search & citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://agrothaifoods.com/sitemap.xml

@@ -39,11 +39,16 @@ export const STAGE_BACKDROPS = {
       'linear-gradient(180deg, #0b3a47 0%, #19748a 48%, #2da2b8 82%, rgba(25, 116, 138, 0.72) 100%)',
   },
   rasp: {
-    // Vibrant hot raspberry pink + aqua halo matched to Rasp & Furious can (#f0509b + #65cfe0)
-    studioBg:
-      'radial-gradient(ellipse 62% 56% at 50% 46%, rgba(101, 207, 224, 0.28) 0%, #a82067 46%, #450b2d 100%)',
+    // Cohesive icy-aqua + hot-raspberry studio duo-tone matched to Rasp & Furious can (#6cd4e4 + #ef529b)
+    studioBg: [
+      'linear-gradient(180deg, rgba(8, 28, 38, 0.18) 0%, transparent 24%, transparent 68%, rgba(28, 5, 20, 0.54) 100%)',
+      'radial-gradient(ellipse 48% 50% at 50% 45%, rgba(108, 212, 228, 0.36) 0%, rgba(239, 82, 155, 0.24) 46%, transparent 76%)',
+      'radial-gradient(ellipse 58% 54% at 22% 24%, rgba(108, 212, 228, 0.28) 0%, transparent 68%)',
+      'radial-gradient(ellipse 62% 58% at 80% 74%, rgba(239, 82, 155, 0.34) 0%, transparent 70%)',
+      'linear-gradient(135deg, #0d4657 0%, #17697d 28%, #7a2166 54%, #b5246a 78%, #420a29 100%)',
+    ].join(', '),
     heroTint:
-      'linear-gradient(180deg, #420a2b 0%, #9c1d60 48%, #d63384 82%, rgba(156, 29, 96, 0.72) 100%)',
+      'linear-gradient(135deg, #0c4152 0%, #196b80 28%, #8f1e62 66%, #d93884 100%)',
   },
   lite: {
     // Deep royal cobalt & ice blue matched to Xtremely Light (#3048a8 + #3090d8)

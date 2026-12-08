@@ -1621,6 +1621,13 @@ body[data-edition='shrek'] {
   --brand-glow-soft: rgba(181, 76, 255, 0.18);
 }
 
+body[data-edition='rasp'] {
+  --brand-accent: #ef529b;
+  --brand-accent-2: #6cd4e4;
+  --brand-glow: rgba(239, 82, 155, 0.46);
+  --brand-glow-soft: rgba(108, 212, 228, 0.24);
+}
+
 body[data-edition='lite'] {
   --brand-accent: #00e5ff;
   --brand-accent-2: #5b8cff;
@@ -2650,7 +2657,8 @@ body[data-edition='classic'] .hero-sticky {
   margin: auto auto 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 /* Centered Flavor Badge Dock (Replaces Orbital Switcher) */
@@ -2726,9 +2734,11 @@ body[data-edition='classic'] .hero-sticky {
 }
 
 .studio-bottom-hud .feature-card-meta {
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  align-items: flex-end;
+  padding-top: 0;
+  border-top: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 .studio-bottom-hud .feature-card-title {
@@ -7667,5 +7677,359 @@ body[data-edition] .hero-sticky {
 
   .btn-roll:hover .btn-roll-text {
     transform: none;
+  }
+}
+
+/* ============================================================================
+   SECTION 5: FUEL YOUR MOMENT — 4-COLUMN KINETIC USE-CASE STRIP
+   ============================================================================ */
+.moments-section {
+  position: relative;
+  background:
+    radial-gradient(ellipse 56% 44% at 14% 12%, rgba(72, 128, 255, 0.34) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 42% at 86% 18%, rgba(255, 219, 88, 0.15) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 54% at 50% 85%, rgba(44, 86, 224, 0.26) 0%, transparent 72%),
+    linear-gradient(180deg, #0d1738 0%, #142559 48%, #0e1a40 100%);
+  color: #f8faff;
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  overflow: hidden;
+}
+
+.moments-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.moments-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 3.8vw, 3.25rem);
+  flex-wrap: wrap;
+}
+
+.moments-eyebrow {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffdb58;
+  margin-bottom: 0.75rem;
+}
+
+.moments-heading {
+  margin: 0;
+  line-height: 0.96;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.7rem;
+}
+
+.moments-heading-sans {
+  font-family: var(--font-kinetic, 'Wild Thunder', 'Poppins', sans-serif);
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.moments-heading-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+  color: #ffdb58;
+}
+
+.moments-subcopy {
+  max-width: 38ch;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: rgba(214, 224, 246, 0.82);
+}
+
+/* 4-Column Kinetic Accordion Strip */
+.moments-strip {
+  display: flex;
+  gap: 14px;
+  height: clamp(500px, 64vh, 640px);
+  width: 100%;
+}
+
+.moment-card {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #101d45;
+  border: 1px solid rgba(168, 196, 255, 0.22);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  isolation: isolate;
+  box-shadow: 0 18px 42px rgba(6, 12, 34, 0.34);
+  transition:
+    flex 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.55s ease;
+}
+
+.moment-card.is-active {
+  flex: 2.35 1 0%;
+  border-color: rgba(190, 214, 255, 0.46);
+  box-shadow:
+    0 28px 64px rgba(6, 12, 36, 0.48),
+    0 0 0 1px rgba(190, 214, 255, 0.14),
+    inset 0 0 42px var(--moment-glow, rgba(56, 108, 255, 0.32));
+}
+
+.moment-card:focus-visible {
+  outline: 2px solid #ffdb58;
+  outline-offset: 3px;
+}
+
+.moment-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  transform: scale(1.08);
+  filter: saturate(0.82) brightness(0.76);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s ease;
+}
+
+.moment-card.is-active .moment-card-bg {
+  transform: scale(1.01);
+  filter: saturate(1.1) brightness(0.95);
+}
+
+.moment-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(11, 22, 56, 0.42) 0%, rgba(11, 22, 56, 0.08) 38%, rgba(10, 18, 46, 0.62) 72%, rgba(9, 16, 42, 0.86) 100%);
+  transition: opacity 0.45s ease;
+}
+
+.moment-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.moment-index {
+  font-family: var(--font-kinetic, 'Wild Thunder', 'Poppins', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--moment-accent, #ffdb58);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(6, 10, 24, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.moment-stat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(6, 10, 24, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s ease 0.1s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.moment-card.is-active .moment-stat {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Collapsed Vertical Spine Title */
+.moment-vertical-label {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.75rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-kinetic, 'Wild Thunder', 'Poppins', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.moment-card.is-active .moment-vertical-label {
+  opacity: 0;
+  transform: rotate(180deg) translateY(14px);
+}
+
+/* Expanded Bottom Editorial Content */
+.moment-card-content {
+  position: relative;
+  z-index: 2;
+  max-width: 44ch;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moment-card.is-active .moment-card-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0.16s;
+}
+
+.moment-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--moment-accent, #ffdb58);
+  margin-bottom: 0.45rem;
+}
+
+.moment-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-kinetic, 'Wild Thunder', 'Poppins', sans-serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.moment-desc {
+  margin: 0 0 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.moment-flavor-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(6, 10, 24, 0.72);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moment-flavor-cta:hover {
+  background: #ffdb58;
+  border-color: #ffdb58;
+  color: #091026;
+  transform: translateY(-2px);
+}
+
+.moment-flavor-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .moments-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    gap: 1rem;
+  }
+
+  .moment-card,
+  .moment-card.is-active {
+    flex: none;
+    min-height: 360px;
+  }
+
+  .moment-vertical-label {
+    display: none;
+  }
+
+  .moment-stat,
+  .moment-card-content {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .moment-card-bg {
+    transform: scale(1.02);
+    filter: saturate(0.95) brightness(0.75);
+  }
+}
+
+@media (max-width: 639px) {
+  .moments-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .moment-card,
+  .moment-card.is-active {
+    min-height: 320px;
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moment-card,
+  .moment-card-bg,
+  .moment-stat,
+  .moment-vertical-label,
+  .moment-card-content {
+    transition: none !important;
   }
 }

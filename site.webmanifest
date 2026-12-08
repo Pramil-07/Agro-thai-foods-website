@@ -1,0 +1,23 @@
+{
+  "name": "Agro Thai Foods Pvt. Ltd.",
+  "short_name": "Agro Thai Foods",
+  "description": "Beverage manufacturer in Kathmandu, Nepal — Xtreme Energy Drink, Max Tiger, Costa Brava BAM BAM!, and Juice Jelly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F1A",
+  "theme_color": "#0B0F1A",
+  "icons": [
+    {
+      "src": "/assets/logo/atf-favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo/atf-favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -928,6 +928,35 @@ async function init() {
     inquiryForm.reset();
   });
 
+  // --- 5B. Fuel Your Moment — 4-Column Kinetic Accordion & Flavor Jump ---
+  const momentsStrip = document.getElementById('moments-strip');
+  if (momentsStrip) {
+    const momentCards = Array.from(momentsStrip.querySelectorAll('.moment-card'));
+    const activateMoment = (targetCard) => {
+      momentCards.forEach((card) => {
+        card.classList.toggle('is-active', card === targetCard);
+      });
+    };
+
+    momentCards.forEach((card) => {
+      card.addEventListener('mouseenter', () => activateMoment(card));
+      card.addEventListener('focus', () => activateMoment(card));
+      card.addEventListener('click', (e) => {
+        const cta = e.target.closest('[data-moment-edition]');
+        if (cta) {
+          e.stopPropagation();
+          const editionKey = cta.dataset.momentEdition;
+          if (editionKey && EDITIONS[editionKey]) {
+            selectEdition(editionKey, true);
+            document.getElementById('our-drinks')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+        activateMoment(card);
+      });
+    });
+  }
+
   // --- 6. Unified Editorial Scroll Motion Engine (Sections A, B, C, D) ---
   initEditorialMotion({
     onSelectEdition: selectEdition,
