@@ -950,6 +950,7 @@ async function init() {
   openDrawerBtn?.addEventListener('click', openDrawer);
   closeDrawerBtn?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
+  document.getElementById('seam-explore-case-btn')?.addEventListener('click', openDrawer);
   footerContactBtn?.addEventListener('click', openDrawer);
   footerFindBtn?.addEventListener('click', openDrawer);
   inlineInquireLink?.addEventListener('click', (e) => {
@@ -1082,7 +1083,9 @@ async function init() {
           const editionKey = cta.dataset.momentEdition;
           if (editionKey && EDITIONS[editionKey]) {
             selectEdition(editionKey, true);
-            document.getElementById('our-drinks')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            addEditionToCase(editionKey, true);
+          } else {
+            openDrawer();
           }
           return;
         }
