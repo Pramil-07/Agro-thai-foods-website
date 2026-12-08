@@ -23,7 +23,7 @@ const BRAND_STORY_META = {
     trioIndices: [0, 1, 3],
     subtitle: '25% real tropical fruit juice paired with tender, chewy Nata De Coco cubes — crafted for chilled, playful refreshment.',
     cardTitle: 'Real Fruit Juice + Chewy Nata De Coco',
-    cardSub: 'A playful Thai-crafted fruit drink built for instant shelf appeal, chilled cafe pours, and all-age refreshment across Nepal.',
+    cardSub: 'A playful, refreshing fruit drink built for instant shelf appeal, chilled cafe pours, and all-age refreshment across Nepal.',
     col1: [
       { icon: './assets/fruits/drinks/cut-pink-guava.webp', text: '25% real tropical fruit juice' },
       { icon: './assets/fruits/drinks/cut-litchi.webp', text: 'Tender Nata De Coco jelly cubes' },
@@ -77,7 +77,7 @@ const BRAND_STORY_META = {
     cta: '#facc15',
     visualGrad: 'linear-gradient(155deg, #f4c414 0%, #d97706 100%)',
     trioIndices: [1, 0, 2],
-    subtitle: 'Thai-precision taurine and B-vitamin energy in our signature 330ml Big Can (+80ml extra) for relentless endurance.',
+    subtitle: 'High-precision taurine and B-vitamin energy in our signature 330ml Big Can (+80ml extra) for relentless endurance.',
     cardTitle: '330ml Big Can · +80ml Extra Charge',
     cardSub: 'Crafted with 1,000mg taurine and B-group vitamins to keep drivers, builders, and night owls sharp past the final mile.',
     col1: [
@@ -92,7 +92,7 @@ const BRAND_STORY_META = {
     ],
     badge: '330ml Big Can · +80ml Extra',
     accordion: [
-      { icon: AMBER_DROP, title: '1,000mg Taurine + B-Vitamins', body: 'Balanced functional energy engineered with Thai formulation precision for clean endurance.' },
+      { icon: AMBER_DROP, title: '1,000mg Taurine + B-Vitamins', body: 'Balanced functional energy engineered for clean, sustained endurance.' },
       { icon: CRUSHED_ICE, title: '330ml Big Can Value (+80ml Bonus)', body: '32% more volume than standard 250ml cans — delivering standout consumer value on shelves.' },
       { icon: ICE_B, title: 'Trade Trays & Distributor Pricing', body: '24-can aluminum trays engineered for high-velocity highway, retail, and hospitality channels.' },
       { icon: ICE_A, title: '77-District Cold-Store Reach', body: 'Backed by Agro Thai Foods logistics for uninterrupted nationwide stock availability.' },
@@ -120,7 +120,7 @@ const BRAND_STORY_META = {
     ],
     badge: '105mg Caffeine · 330ml Can',
     accordion: [
-      { icon: ICE_A, title: '105mg Caffeine & 1,000mg Taurine', body: 'Instant mental focus and sustained physical drive backed by Thai beverage formulation.' },
+      { icon: ICE_A, title: '105mg Caffeine & 1,000mg Taurine', body: 'Instant mental focus and sustained physical drive crafted for peak performance.' },
       { icon: './assets/fruits/drinks/cut-green-apple.webp', title: 'Six Flagship Flavor Worlds', body: 'Classic Xtreme, Green Maniac, Tropical Punch, Shrek Attack, Rasp & Furious, and Xtremely Light.' },
       { icon: './assets/fruits/drinks/cut-tropical.webp', title: 'Event, Retail & Mixed Case Supply', body: '24 × 330ml trays with mixed-edition tasting cases for retailers, esports venues, and events.' },
       { icon: ICE_A, title: '77-District Cold-Store Network', body: 'Nationwide cold-chain readiness across Nepal from Agro Thai Foods.' },
@@ -297,7 +297,7 @@ const BRAND_CATALOG = {
       {
         id: 'classic-surge',
         name: 'BIG CAN 330ML',
-        tagline: '330ML BIG CAN · +80ML EXTRA · THAI PRECISION',
+        tagline: '330ML BIG CAN · +80ML EXTRA · BOLD ENERGY',
         desc: 'An unapologetic original taurine surge engineered in our signature 330ml Big Can (+80ml extra) for long drives, late nights, and relentless endurance.',
         specValue: '330 ml Big Can · +80 ml Extra',
         image: './assets/products/maxTiger/max-tiger-big-330.webp',
@@ -385,7 +385,7 @@ const BRAND_CATALOG = {
       {
         id: 'tropical-punch',
         name: 'TROPICAL PUNCH',
-        tagline: '330ML CAN · GRAPEFRUIT & PINEAPPLE · THAI PRECISION',
+        tagline: '330ML CAN · GRAPEFRUIT & PINEAPPLE · TROPICAL SURGE',
         desc: 'Bright ruby grapefruit layered over sun-ripened tropical pineapple — a bold tribute to Agro Thai’s beverage mastery.',
         specValue: '330 ml Can · Grapefruit & Pineapple',
         image: './assets/products/xtreme/tropical-punch.webp',

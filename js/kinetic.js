@@ -185,7 +185,7 @@ const HERO_SCENES = [
     canName: "TROPICAL PUNCH",
     canNote: "Mango & Citrus · 330ml",
     profile: "SOLAR SURGE",
-    desc: "Open mountain trails and relentless endurance crafted where Thai formulation meets Himalayan terrain.",
+    desc: "Open mountain trails and relentless endurance crafted for Himalayan terrain.",
     accent: "#FF8A1E",
     href: "#our-drinks",
   },

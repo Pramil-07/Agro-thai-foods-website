@@ -605,7 +605,7 @@ function getCanTextures(editionKey) {
 
   // Vertical flanks
   [
-    [440, 'FORMULATED WITH THAI PRECISION  •  NEPAL'],
+    [440, 'AGRO THAI FOODS  •  KATHMANDU, NEPAL'],
     [1608, 'AGRO THAI FOODS PVT. LTD.  •  SAGARMATHA'],
   ].forEach(([xPos, text]) => {
     ctx.save();
