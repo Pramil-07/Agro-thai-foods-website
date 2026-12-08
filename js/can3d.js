@@ -1429,7 +1429,7 @@ export class HeroEverestCan {
 
     this.currentEdition = initialEdition;
     this.renderer = createResilientWebGLRenderer(canvas, gpu);
-    this.renderer.setPixelRatio(gpu.isSoftware ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(gpu.isSoftware ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.95;
@@ -1766,7 +1766,7 @@ export class StudioTurntableCan {
 
     this.currentEdition = initialEdition;
     this.renderer = createResilientWebGLRenderer(canvas, gpu);
-    this.renderer.setPixelRatio(gpu.isSoftware ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(gpu.isSoftware ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.95;

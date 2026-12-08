@@ -1,3 +1,4 @@
+import { getPerfTier } from './perfTier.js?v=2';
 import {
   EDITIONS,
   EDITION_ORDER,
@@ -7,13 +8,16 @@ import {
   loadFlavorCanPack,
   loadNormalizedGLB,
   probeDefaultGLB,
-} from './can3d.js?v=40';
+} from './can3d.js?v=41';
 import { CanBlastEngine } from './blast.js?v=21';
 import { MountainLightningEngine } from './lightning.js?v=8';
 import { FlavorStageTransition } from './flavorObjects.js?v=25';
 import { initEditorialMotion } from './editorialMotion.js?v=23';
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const perfTier = getPerfTier();
+const prefersReducedMotion = perfTier.prefersReducedMotion;
+const isLowEnd = perfTier.isLowEnd;
+const isCoarsePointer = perfTier.isCoarsePointer;
 
 async function waitForEditorialFonts() {
   if (!document.fonts || !document.fonts.ready) return;
@@ -87,7 +91,9 @@ async function init() {
         updateAudioToggleUI
       );
     }
-    if (studioBlastCanvasEl) studioBlastEngine = new CanBlastEngine(studioBlastCanvasEl, state.activeEdition);
+    if (studioBlastCanvasEl && !isLowEnd) {
+      studioBlastEngine = new CanBlastEngine(studioBlastCanvasEl, state.activeEdition);
+    }
   } catch (err) {
     console.error('Hero 3D initialization error:', err);
   }
@@ -120,59 +126,47 @@ async function init() {
     });
   }
 
-  function ensureStudioCan() {
-    if (studioCan || !studioCanvasEl) return;
-    try {
-      studioCan = createStudioCan(studioCanvasEl, state.activeEdition);
-      if (loadedExternalGLB) {
-        studioCan.setCustomModel(loadedExternalGLB, state.activeEdition);
-      } else if (loadedFlavorPack) {
-        studioCan.setFlavorModels(loadedFlavorPack, state.activeEdition);
-      } else {
-        studioCan.precompile?.();
-      }
-      if (studioCan?.canvas) canvasObserver.observe(studioCan.canvas);
-    } catch (err) {
-      console.error('Studio 3D initialization error:', err);
-    }
-  }
-
-  // Pre-compile studio renderer shortly after load so scrolling to the 3D Lab has zero freeze.
-  setTimeout(() => {
-    ensureStudioCan();
-  }, 800);
-
-  window.__agroDebug = {
-    getState: () => {
-      const gl = heroCan?.renderer?.getContext?.();
-      return {
-        mode: heroCan?.isFallback2D ? '2D-cylinder-fallback' : 'three-webgl',
-        webglAvailable: isWebGLAvailable(),
-        hasHeroCan: Boolean(heroCan),
-        hasStudioCan: Boolean(studioCan),
-        heroVisible: heroCan?.isVisible,
-        heroIntro: heroCan?.introProgress,
-        heroCanvasSize: heroCan?.canvas ? [heroCan.canvas.width, heroCan.canvas.height] : null,
-        loadedFlavors: loadedFlavorPack ? Object.keys(loadedFlavorPack) : [],
-        glContext: gl ? (gl.isContextLost() ? 'lost' : gl.getParameter(gl.RENDERER)) : 'fallback-2d',
-      };
-    },
+  const EDITION_WEBP_IMAGES = {
+    classic: './assets/products/xtreme/xtreme-classic.webp',
+    green: './assets/products/xtreme/green-maniac.webp',
+    tropical: './assets/products/xtreme/tropical-punch.webp',
+    shrek: './assets/products/xtreme/shrek-attack.webp',
+    rasp: './assets/products/xtreme/rasp-furious.webp',
+    lite: './assets/products/xtreme/xtremely-light.webp',
   };
 
-  // Auto-load actual 3D flavor .glb files from ./assets/3dcan/
-  async function applyExternalGLB(url) {
-    if (!isWebGLAvailable()) return;
-    try {
-      const normalized = await loadNormalizedGLB(url);
-      loadedExternalGLB = normalized;
-      if (heroCan) heroCan.setCustomModel(normalized, state.activeEdition);
-      if (studioCan) studioCan.setCustomModel(normalized, state.activeEdition);
-    } catch (err) {
-      console.warn('Could not load custom GLB model:', err);
-    }
+  function createLowEndStudioCan(canvasEl, initialEdition) {
+    const wrap = canvasEl.parentElement;
+    canvasEl.style.display = 'none';
+    const img = document.createElement('img');
+    img.className = 'studio-can-2d-fallback';
+    img.alt = `${EDITIONS[initialEdition]?.name || 'Xtreme'} 330ml can`;
+    img.src = EDITION_WEBP_IMAGES[initialEdition] || EDITION_WEBP_IMAGES.classic;
+    img.decoding = 'async';
+    img.width = 360;
+    img.height = 520;
+    wrap?.appendChild(img);
+
+    return {
+      isFallback2D: true,
+      canvas: null,
+      setVisible() {},
+      setEdition(key) {
+        const nextSrc = EDITION_WEBP_IMAGES[key] || EDITION_WEBP_IMAGES.classic;
+        img.classList.add('is-swapping');
+        window.setTimeout(() => {
+          img.src = nextSrc;
+          img.alt = `${EDITIONS[key]?.name || 'Xtreme'} 330ml can`;
+          img.classList.remove('is-swapping');
+        }, 120);
+      },
+    };
   }
 
-  if (isWebGLAvailable()) {
+  let glbLoadStarted = false;
+  function startLazyGLBPackLoad() {
+    if (glbLoadStarted || isLowEnd || !isWebGLAvailable()) return;
+    glbLoadStarted = true;
     loadFlavorCanPack((key, group) => {
       if (!loadedFlavorPack) loadedFlavorPack = {};
       loadedFlavorPack[key] = group;
@@ -193,6 +187,59 @@ async function init() {
       .catch((err) => {
         console.warn('Could not load flavor GLB pack:', err);
       });
+  }
+
+  function ensureStudioCan() {
+    if (studioCan || !studioCanvasEl) return;
+    try {
+      if (isLowEnd || !isWebGLAvailable()) {
+        studioCan = createLowEndStudioCan(studioCanvasEl, state.activeEdition);
+        return;
+      }
+      studioCan = createStudioCan(studioCanvasEl, state.activeEdition);
+      startLazyGLBPackLoad();
+      if (loadedExternalGLB) {
+        studioCan.setCustomModel(loadedExternalGLB, state.activeEdition);
+      } else if (loadedFlavorPack) {
+        studioCan.setFlavorModels(loadedFlavorPack, state.activeEdition);
+      } else {
+        studioCan.precompile?.();
+      }
+      if (studioCan?.canvas) canvasObserver.observe(studioCan.canvas);
+    } catch (err) {
+      console.error('Studio 3D initialization error:', err);
+      studioCan = createLowEndStudioCan(studioCanvasEl, state.activeEdition);
+    }
+  }
+
+  window.__agroDebug = {
+    getState: () => {
+      const gl = heroCan?.renderer?.getContext?.();
+      return {
+        mode: heroCan?.isFallback2D ? '2D-cylinder-fallback' : 'three-webgl',
+        webglAvailable: isWebGLAvailable(),
+        hasHeroCan: Boolean(heroCan),
+        hasStudioCan: Boolean(studioCan),
+        heroVisible: heroCan?.isVisible,
+        heroIntro: heroCan?.introProgress,
+        heroCanvasSize: heroCan?.canvas ? [heroCan.canvas.width, heroCan.canvas.height] : null,
+        loadedFlavors: loadedFlavorPack ? Object.keys(loadedFlavorPack) : [],
+        glContext: gl ? (gl.isContextLost() ? 'lost' : gl.getParameter(gl.RENDERER)) : 'fallback-2d',
+      };
+    },
+  };
+
+  // Auto-load actual 3D flavor .glb files from ./assets/3dcan/ (only when studio approaches viewport on capable devices)
+  async function applyExternalGLB(url) {
+    if (isLowEnd || !isWebGLAvailable()) return;
+    try {
+      const normalized = await loadNormalizedGLB(url);
+      loadedExternalGLB = normalized;
+      if (heroCan) heroCan.setCustomModel(normalized, state.activeEdition);
+      if (studioCan) studioCan.setCustomModel(normalized, state.activeEdition);
+    } catch (err) {
+      console.warn('Could not load custom GLB model:', err);
+    }
   }
 
   let isHeroInView = true;
@@ -314,14 +361,13 @@ async function init() {
     header?.classList.remove('is-on-dark');
   }
 
+  let parallaxRafId = 0;
   function tickParallax(now) {
-    requestAnimationFrame(tickParallax);
+    parallaxRafId = 0;
     const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
     lastFrameTime = now;
 
-    if (dampedHeroProgress < 0) {
-      dampedHeroProgress = targetHeroProgress;
-    } else if (prefersReducedMotion) {
+    if (dampedHeroProgress < 0 || prefersReducedMotion || isLowEnd) {
       dampedHeroProgress = targetHeroProgress;
     } else {
       const alpha = 1 - Math.exp(-9.5 * dt);
@@ -332,21 +378,52 @@ async function init() {
       dampedHeroProgress = targetHeroProgress;
     }
 
-    // Only touch CSS custom properties when value actually changed (avoids per-frame :root style recalc!)
     if (Math.abs(dampedHeroProgress - lastWrittenHeroProgress) > 0.0001) {
       lastWrittenHeroProgress = dampedHeroProgress;
       document.documentElement.style.setProperty('--hero-progress', dampedHeroProgress.toFixed(4));
-      const mtnScale = prefersReducedMotion ? 1 : 1 + dampedHeroProgress * 0.042;
+      const mtnScale = prefersReducedMotion || isLowEnd ? 1 : 1 + dampedHeroProgress * 0.042;
       document.documentElement.style.setProperty('--hero-mtn-scale', mtnScale.toFixed(4));
+    }
+
+    if (Math.abs(targetHeroProgress - dampedHeroProgress) >= 0.0002) {
+      parallaxRafId = requestAnimationFrame(tickParallax);
     }
   }
 
-  window.addEventListener('scroll', sampleScrollTargets, { passive: true });
-  window.addEventListener('resize', sampleScrollTargets, { passive: true });
-  sampleScrollTargets();
-  requestAnimationFrame(tickParallax);
+  function onScrollSample() {
+    sampleScrollTargets();
+    if (!parallaxRafId) {
+      lastFrameTime = performance.now();
+      parallaxRafId = requestAnimationFrame(tickParallax);
+    }
+  }
 
-  // Smooth anchor scrolling (editorial easing, zero jump)
+  window.addEventListener('scroll', onScrollSample, { passive: true });
+  window.addEventListener('resize', onScrollSample, { passive: true });
+  onScrollSample();
+
+  let lenisInstance = null;
+
+  function scrollToAnchorTarget(target, { immediate = false } = {}) {
+    if (!target) return;
+    const isTop = target.id === 'top';
+    const offset = isTop ? 0 : -88;
+    if (lenisInstance) {
+      lenisInstance.scrollTo(isTop ? 0 : target, {
+        offset,
+        immediate: immediate || prefersReducedMotion,
+        duration: 1.0,
+      });
+      return;
+    }
+    const top = isTop ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+    window.scrollTo({
+      top,
+      behavior: immediate || prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }
+
+  // Unified anchor scrolling (routes through Lenis when active so links never fight smooth scroll)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const id = anchor.getAttribute('href');
@@ -354,10 +431,10 @@ async function init() {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      target.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
+      scrollToAnchorTarget(target);
+      if (id !== '#top' && history.replaceState) {
+        history.replaceState(null, '', id);
+      }
     });
   });
 
@@ -555,22 +632,43 @@ async function init() {
   let scrollVelocity = 0;
   let lastScrollY = window.scrollY;
 
-  if (!prefersReducedMotion && typeof window.Lenis === 'function') {
-    const lenis = new window.Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  if (window.ScrollTrigger) {
+    window.ScrollTrigger.config({ ignoreMobileResize: true });
+  }
+
+  // Single-ticker Lenis + GSAP sync (desktop high-tier only; native OS scroll on mobile/low-end)
+  if (!prefersReducedMotion && !isLowEnd && !isCoarsePointer && typeof window.Lenis === 'function') {
+    lenisInstance = new window.Lenis({
+      lerp: 0.1,
       smoothWheel: true,
+      smoothTouch: false,
     });
-    lenis.on('scroll', (e) => {
+    lenisInstance.on('scroll', (e) => {
       scrollVelocity = e.velocity || 0;
-      sampleScrollTargets();
+      onScrollSample();
+      ensureKineticLoop();
       if (window.ScrollTrigger) window.ScrollTrigger.update();
     });
-    const rafLenis = (time) => {
-      lenis.raf(time);
+    if (window.gsap && window.gsap.ticker) {
+      window.gsap.ticker.add((time) => {
+        lenisInstance.raf(time * 1000);
+      });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const rafLenis = (time) => {
+        lenisInstance.raf(time);
+        requestAnimationFrame(rafLenis);
+      };
       requestAnimationFrame(rafLenis);
-    };
-    requestAnimationFrame(rafLenis);
+    }
+  }
+
+  // Handle cross-page hash navigation (e.g. /drinks -> /#other-products)
+  if (window.location.hash && window.location.hash !== '#top') {
+    const hashTarget = document.querySelector(window.location.hash);
+    if (hashTarget) {
+      window.setTimeout(() => scrollToAnchorTarget(hashTarget, { immediate: true }), 120);
+    }
   }
 
   // Velocity-Reactive Dual Kinetic Marquees + Top Progress Bar (cached geometry, zero layout thrashing!)
@@ -599,7 +697,10 @@ async function init() {
       (entries) => {
         entries.forEach((entry) => {
           const track = marqueeTracks.find((t) => t.el === entry.target || t.el.parentElement === entry.target);
-          if (track) track.visible = entry.isIntersecting;
+          if (track) {
+            track.visible = entry.isIntersecting;
+            if (entry.isIntersecting) ensureKineticLoop();
+          }
         });
       },
       { rootMargin: '120px 0px' }
@@ -607,8 +708,15 @@ async function init() {
     marqueeTracks.forEach((track) => marqueeObs.observe(track.el.parentElement || track.el));
   }
 
+  let kineticRafId = 0;
+
+  function ensureKineticLoop() {
+    if (kineticRafId || document.hidden) return;
+    kineticRafId = requestAnimationFrame(tickKineticMotion);
+  }
+
   function tickKineticMotion() {
-    requestAnimationFrame(tickKineticMotion);
+    kineticRafId = 0;
 
     const scrollY = window.scrollY;
     const totalPct = Math.max(0, Math.min(1, scrollY / cachedMaxScroll));
@@ -623,30 +731,40 @@ async function init() {
     lastScrollY = scrollY;
     scrollVelocity = scrollVelocity * 0.88 + nativeVel * 0.12;
     const speedBoost = Math.min(Math.abs(scrollVelocity), 32);
-    const skewDeg = Math.max(-7, Math.min(7, scrollVelocity * 0.25));
+    const skewDeg = isLowEnd ? 0 : Math.max(-7, Math.min(7, scrollVelocity * 0.25));
 
+    let anyMarqueeVisible = false;
     for (let i = 0; i < marqueeTracks.length; i++) {
       const track = marqueeTracks[i];
       if (!track.visible) continue;
+      anyMarqueeVisible = true;
       track.offset += (0.85 + speedBoost * 0.22) * track.dir;
       if (track.offset >= track.halfW) track.offset -= track.halfW;
       if (track.offset < 0) track.offset += track.halfW;
       track.el.style.transform = `translate3d(${-track.offset}px, 0, 0) skewX(${skewDeg.toFixed(2)}deg)`;
     }
+
+    if (anyMarqueeVisible || Math.abs(scrollVelocity) > 0.15) {
+      kineticRafId = requestAnimationFrame(tickKineticMotion);
+    }
   }
-  requestAnimationFrame(tickKineticMotion);
 
-  // Interactive Cursor-Tracking Spotlight Bento Cards
-  document.querySelectorAll('.spotlight-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  window.addEventListener('scroll', ensureKineticLoop, { passive: true });
+  ensureKineticLoop();
+
+  // Interactive Cursor-Tracking Spotlight Bento Cards (desktop high-tier only)
+  if (!isLowEnd && !isCoarsePointer) {
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
     });
-  });
+  }
 
-  // Magnetic CTA Pull Micro-Interaction
-  if (!prefersReducedMotion) {
+  // Magnetic CTA Pull Micro-Interaction (desktop high-tier only)
+  if (!prefersReducedMotion && !isLowEnd && !isCoarsePointer) {
     document.querySelectorAll('.magnetic-btn').forEach((btn) => {
       btn.addEventListener('pointermove', (e) => {
         const r = btn.getBoundingClientRect();
@@ -754,7 +872,11 @@ async function init() {
   const inquiryForm = document.getElementById('inquiry-form');
   const inquiryFeedback = document.getElementById('inquiry-feedback');
 
+  let lastDrawerTrigger = null;
+
   function openDrawer() {
+    lastDrawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (drawer) drawer.inert = false;
     drawer?.classList.add('is-open');
     backdrop?.classList.add('is-open');
     drawer?.setAttribute('aria-hidden', 'false');
@@ -763,10 +885,16 @@ async function init() {
   }
 
   function closeDrawer() {
+    if (drawer?.contains(document.activeElement)) {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      const target = lastDrawerTrigger && document.contains(lastDrawerTrigger) ? lastDrawerTrigger : openDrawerBtn;
+      target?.focus({ preventScroll: true });
+    }
     drawer?.classList.remove('is-open');
     backdrop?.classList.remove('is-open');
     drawer?.setAttribute('aria-hidden', 'true');
     backdrop?.setAttribute('aria-hidden', 'true');
+    if (drawer) drawer.inert = true;
   }
 
   function renderCase() {
@@ -864,6 +992,7 @@ async function init() {
 
   function openMobileNav() {
     if (!mobileNavDrawer) return;
+    mobileNavDrawer.inert = false;
     mobileNavDrawer.classList.add('is-open');
     mobileNavBackdrop?.classList.add('is-open');
     mobileNavDrawer.setAttribute('aria-hidden', 'false');
@@ -874,12 +1003,17 @@ async function init() {
     mobileNavClose?.focus();
   }
 
-  function closeMobileNav() {
+  function closeMobileNav({ restoreFocus = true } = {}) {
     if (!mobileNavDrawer || !mobileNavDrawer.classList.contains('is-open')) return;
+    if (mobileNavDrawer.contains(document.activeElement)) {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      if (restoreFocus) mobileMenuBtn?.focus({ preventScroll: true });
+    }
     mobileNavDrawer.classList.remove('is-open');
     mobileNavBackdrop?.classList.remove('is-open');
     mobileNavDrawer.setAttribute('aria-hidden', 'true');
     mobileNavBackdrop?.setAttribute('aria-hidden', 'true');
+    mobileNavDrawer.inert = true;
     mobileMenuBtn?.classList.remove('is-open');
     mobileMenuBtn?.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('is-mobile-nav-open');
@@ -889,17 +1023,17 @@ async function init() {
     if (mobileNavDrawer?.classList.contains('is-open')) closeMobileNav();
     else openMobileNav();
   });
-  mobileNavClose?.addEventListener('click', closeMobileNav);
-  mobileNavBackdrop?.addEventListener('click', closeMobileNav);
+  mobileNavClose?.addEventListener('click', () => closeMobileNav());
+  mobileNavBackdrop?.addEventListener('click', () => closeMobileNav());
 
   mobileNavDrawer?.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', () => {
-      closeMobileNav();
+      closeMobileNav({ restoreFocus: false });
     });
   });
 
   mobileNavCaseBtn?.addEventListener('click', () => {
-    closeMobileNav();
+    closeMobileNav({ restoreFocus: false });
     openDrawer();
   });
 

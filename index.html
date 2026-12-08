@@ -177,14 +177,15 @@
   </script>
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="./assets/LandingPageVideos/posters/ads_edits.webp" as="image" fetchpriority="high" />
   <link rel="preload" href="./assets/fonts/28%20Days%20Later.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=64" />
+  <link rel="stylesheet" href="./styles.css?v=69" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./kinetic.css?v=8" />
+  <link rel="stylesheet" href="./kinetic.css?v=9" />
 
   <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (Zero Build Step) -->
   <script defer data-cfasync="false" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -269,7 +270,7 @@
   <!-- Mobile Navigation Drawer (< 960px) -->
   <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
   <aside class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="mobile-nav-head">
       <a href="#top" class="brand-crest-link mobile-nav-brand" aria-label="Agro Thai Foods — Home">
         <img src="./assets/logo/atf.webp" alt="ATF — Agro Thai Foods" class="brand-logo-img" width="40" height="30"
@@ -348,7 +349,7 @@
             <div class="kpe-scene-index" aria-hidden="true">
               <span id="kpe-scene-num">01</span>
               <span class="kpe-scene-index__line"></span>
-              <span><span id="kpe-scene-total">09</span> · CLICK STAGE TO SWITCH</span>
+              <span><span id="kpe-scene-total">13</span> · CLICK STAGE TO SWITCH</span>
             </div>
             <div class="kpe-spec-strip" aria-label="Xtreme key specifications">
               <span class="kpe-spec-strip__dot" aria-hidden="true"></span>
@@ -375,7 +376,7 @@
 
         <div class="kpe-hero__bottom-bar">
           <div class="kpe-hero__bottom-left" data-no-portal>
-            <a href="./drinks.html?brand=xtreme" class="kpe-hero-cta">
+            <a href="/drinks?brand=xtreme" class="kpe-hero-cta">
               <span>Explore Flavors</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -638,7 +639,7 @@
               Our signature 330ml carbonated energy drink crafted for peak performance—packed
               with 1,000mg taurine, 105mg caffeine, and B-vitamins to vitalize body and mind.
             </p>
-            <a href="./drinks.html?brand=xtreme" class="sticky-pill-cta sticky-pill-cta--xtreme">
+            <a href="/drinks?brand=xtreme" class="sticky-pill-cta sticky-pill-cta--xtreme">
               Explore Xtreme Classic
             </a>
           </div>
@@ -660,7 +661,7 @@
               Crafted in our signature 330ml Big Can (+80ml extra), Max Tiger delivers an unapologetic
               taurine-and-vitamin charge engineered for relentless endurance across Nepal.
             </p>
-            <a href="./drinks.html?brand=max-tiger" class="sticky-pill-cta sticky-pill-cta--maxtiger">
+            <a href="/drinks?brand=max-tiger" class="sticky-pill-cta sticky-pill-cta--maxtiger">
               Explore Max Tiger
             </a>
           </div>
@@ -683,7 +684,7 @@
               Rapid-replenishment hydration in Blue Raspberry, Strawberry Watermelon, Lemon Lime,
               and Grape Berry Candy—built for athletes, trails, and sun-drenched days.
             </p>
-            <a href="./drinks.html?brand=bambam" class="sticky-pill-cta sticky-pill-cta--bambam">
+            <a href="/drinks?brand=bambam" class="sticky-pill-cta sticky-pill-cta--bambam">
               View BAM BAM! Line
             </a>
           </div>
@@ -706,7 +707,7 @@
               Playful fruit-juice drinks packed with chewy Nata De Coco jelly cubes—available in
               Pink Guava, Grapes, Litchi, Mango, and Blackcurrant for hospitality and retail.
             </p>
-            <a href="./drinks.html?brand=juice-jelly" class="sticky-pill-cta sticky-pill-cta--gold">
+            <a href="/drinks?brand=juice-jelly" class="sticky-pill-cta sticky-pill-cta--gold">
               Explore Juice Jelly
             </a>
           </div>
@@ -1128,19 +1129,12 @@
 
         <!-- Bottom Full-Width HUD & Metadata -->
         <div class="studio-bottom-hud">
-          <!-- Centered Active Flavor Badge -->
-          <div class="studio-subtitle-dock">
-            <span class="section-pill studio-live-badge" id="studio-subtitle-pill">ORIGINAL ENERGY</span>
-          </div>
-
           <div class="feature-card-meta">
             <h2 class="feature-card-title" id="drinks-heading">
               <span id="active-edition-name">Classic Xtreme</span>
             </h2>
           </div>
         </div>
-
-        <span class="studio-corner-hint">↔ Drag 360° · Keys ← / →</span>
       </div>
     </section>
 
@@ -1179,7 +1173,7 @@
             </svg>
             <div class="notched-visual">
               <span class="notched-index">01</span>
-              <img src="./assets/npl/biratnagar-kings.png" alt="Xtreme NPL Cricket Edition — Biratnagar Kings Can"
+              <img src="./assets/npl/biratnagar-kings.webp" alt="Xtreme NPL Cricket Edition — Biratnagar Kings Can"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1197,7 +1191,7 @@
             </svg>
             <div class="notched-visual">
               <span class="notched-index">02</span>
-              <img src="./assets/npl/pokhara-avengers.png" alt="Xtreme NPL Cricket Edition — Pokhara Avengers Can"
+              <img src="./assets/npl/pokhara-avengers.webp" alt="Xtreme NPL Cricket Edition — Pokhara Avengers Can"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1215,7 +1209,7 @@
             </svg>
             <div class="notched-visual">
               <span class="notched-index">03</span>
-              <img src="./assets/npl/kathmandu-gurkhas.png" alt="Xtreme NPL Cricket Edition — Kathmandu Gurkhas Can"
+              <img src="./assets/npl/kathmandu-gurkhas.webp" alt="Xtreme NPL Cricket Edition — Kathmandu Gurkhas Can"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1233,7 +1227,7 @@
             </svg>
             <div class="notched-visual">
               <span class="notched-index">04</span>
-              <img src="./assets/npl/chitwan-rhinos.png" alt="Xtreme NPL Cricket Edition — Chitwan Rhinos Can"
+              <img src="./assets/npl/chitwan-rhinos.webp" alt="Xtreme NPL Cricket Edition — Chitwan Rhinos Can"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1251,7 +1245,7 @@
             </svg>
             <div class="notched-visual">
               <span class="notched-index">05</span>
-              <img src="./assets/npl/lumbini-lions.png" alt="Xtreme NPL Cricket Edition — Lumbini Lions Can"
+              <img src="./assets/npl/lumbini-lions.webp" alt="Xtreme NPL Cricket Edition — Lumbini Lions Can"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1269,7 +1263,7 @@
             </svg>
             <div class="notched-visual">
               <span class="notched-index">06</span>
-              <img src="./assets/npl/janakpur-bolts.png" alt="Xtreme NPL Cricket Edition — Janakpur Bolts Can"
+              <img src="./assets/npl/janakpur-bolts.webp" alt="Xtreme NPL Cricket Edition — Janakpur Bolts Can"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1287,7 +1281,7 @@
             </svg>
             <div class="notched-visual">
               <span class="notched-index">07</span>
-              <img src="./assets/npl/karnali-yaks.png" alt="Xtreme NPL Cricket Edition — Karnali Yaks Can"
+              <img src="./assets/npl/karnali-yaks.webp" alt="Xtreme NPL Cricket Edition — Karnali Yaks Can"
                 loading="lazy" />
             </div>
             <div class="notched-label">
@@ -1722,7 +1716,7 @@
               data-product-inquire="Costa Brava BAM BAM! Hydration Drinks" aria-label="Costa Brava BAM BAM!">
               <span class="disc-ring-top">500 ML HYDRATION</span>
               <span class="disc-center-hole"></span>
-              <img src="./assets/logo/LOGO%20BAM%20BAM.png" alt="Costa Brava BAM BAM!"
+              <img src="./assets/logo/bam-bam-logo.webp" alt="Costa Brava BAM BAM!"
                 class="disc-logo disc-logo--bambam" loading="lazy" decoding="async" />
               <span class="disc-ring-bot">ELECTROLYTE DRINK</span>
             </button>
@@ -1799,7 +1793,7 @@
               data-product-inquire="Costa Brava BAM BAM! Hydration Drinks" tabindex="-1">
               <span class="disc-ring-top">500 ML HYDRATION</span>
               <span class="disc-center-hole"></span>
-              <img src="./assets/logo/LOGO%20BAM%20BAM.png" alt="" class="disc-logo disc-logo--bambam" loading="lazy"
+              <img src="./assets/logo/bam-bam-logo.webp" alt="" class="disc-logo disc-logo--bambam" loading="lazy"
                 decoding="async" />
               <span class="disc-ring-bot">ELECTROLYTE DRINK</span>
             </button>
@@ -1861,7 +1855,7 @@
          ==================================================================== -->
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
   <aside class="case-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="drawer-header">
       <h2 class="drawer-title" id="drawer-heading">Tasting Case</h2>
       <button type="button" class="drawer-close" id="close-drawer-btn">Close ×</button>
@@ -1898,8 +1892,8 @@
     </div>
   </aside>
 
-  <script type="module" data-cfasync="false" src="./js/main.js?v=57"></script>
-  <script type="module" data-cfasync="false" src="./js/kinetic.js?v=9"></script>
+  <script type="module" data-cfasync="false" src="./js/main.js?v=60"></script>
+  <script type="module" data-cfasync="false" src="./js/kinetic.js?v=12"></script>
 </body>
 
 </html>

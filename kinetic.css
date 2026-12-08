@@ -1610,3 +1610,15 @@
     display: none;
   }
 }
+
+
+/* Low-end device relief for Kinetic Hero & Visor */
+html[data-perf="low"] .kpe-hero__layer--portal,
+html[data-perf="low"] .kpe-portal-chevron,
+html[data-perf="low"] .kpe-hero__voltage {
+  display: none !important;
+}
+
+html[data-perf="low"] .kpe-hero__video {
+  will-change: auto;
+}

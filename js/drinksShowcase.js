@@ -5,6 +5,8 @@
  * transitions, staggered editorial reveals, and damped cursor parallax.
  */
 
+import './perfTier.js?v=1';
+
 const ICE_A = './assets/fruits/drinks/ice-cube-a.webp';
 const ICE_B = './assets/fruits/drinks/ice-cube-b.webp';
 const WATER_SPLASH = './assets/fruits/drinks/water-splash.webp';

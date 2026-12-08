@@ -2742,11 +2742,64 @@ body[data-edition='classic'] .hero-sticky {
 }
 
 .studio-bottom-hud .feature-card-title {
+  font-family: '28 Days Later', var(--font-display), sans-serif;
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
   color: #ffffff;
 }
 
 .studio-bottom-hud .feature-card-title span {
-  color: var(--brand-accent);
+  display: inline-block;
+  font-style: normal;
+  font-weight: 400;
+  margin-left: 0;
+  background: linear-gradient(180deg, var(--studio-can-top, #ff4d4d) 0%, var(--studio-can-bot, #e11d2e) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px var(--studio-can-glow, rgba(225, 29, 46, 0.52)));
+  transition: filter 0.45s ease;
+}
+
+body[data-edition='classic'] .studio-bottom-hud .feature-card-title span {
+  --studio-can-top: #ff4d4d;
+  --studio-can-bot: #e11d2e;
+  --studio-can-glow: rgba(225, 29, 46, 0.52);
+}
+
+body[data-edition='green'] .studio-bottom-hud .feature-card-title span {
+  --studio-can-top: #dcffba;
+  --studio-can-bot: #8ce04b;
+  --studio-can-glow: rgba(82, 196, 98, 0.42);
+}
+
+body[data-edition='tropical'] .studio-bottom-hud .feature-card-title span {
+  --studio-can-top: #ffe3b5;
+  --studio-can-bot: #f29f3d;
+  --studio-can-glow: rgba(230, 132, 50, 0.45);
+}
+
+body[data-edition='shrek'] .studio-bottom-hud .feature-card-title span {
+  --studio-can-top: #f1e6ff;
+  --studio-can-bot: #c59bff;
+  --studio-can-glow: rgba(154, 99, 235, 0.45);
+}
+
+body[data-edition='rasp'] .studio-bottom-hud .feature-card-title span {
+  --studio-can-top: #ffc2d9;
+  --studio-can-bot: #ff3d7f;
+  --studio-can-glow: rgba(255, 42, 109, 0.48);
+}
+
+body[data-edition='lite'] .studio-bottom-hud .feature-card-title span {
+  --studio-can-top: #ffffff;
+  --studio-can-bot: #9ad4f0;
+  --studio-can-glow: rgba(107, 184, 222, 0.48);
 }
 
 .studio-bottom-hud .feature-notes-text {
@@ -8032,4 +8085,73 @@ body[data-edition] .hero-sticky {
   .moment-card-content {
     transition: none !important;
   }
+}
+
+
+/* ==========================================================================
+   LOW-END DEVICE PERFORMANCE, ANCHOR OFFSET & 2D CAN FALLBACK
+   ========================================================================== */
+#other-products,
+#our-story,
+#our-drinks,
+#hall-of-flavors,
+#benefits,
+#in-the-wild,
+#contact {
+  scroll-margin-top: 92px;
+}
+
+/* Defer offscreen layout & paint work for below-the-fold sections */
+#hall-of-flavors,
+#in-the-wild,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+/* Crisp 2D WebP Can Fallback on low-end / software-GPU devices */
+.studio-can-2d-fallback {
+  display: block;
+  width: min(74vw, 310px);
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  margin: 0 auto;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.5));
+  transition: opacity 0.18s ease, transform 0.24s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.studio-can-2d-fallback.is-swapping {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+/* Low-end device GPU relief: replace costly per-frame backdrop-filter blurs & idle layer bloat */
+html[data-perf="low"] *,
+html[data-perf="low"] *::before,
+html[data-perf="low"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-perf="low"] .kpe-visor-blade {
+  background: rgba(11, 15, 26, 0.94) !important;
+}
+
+html[data-perf="low"] .site-header.is-scrolled .kpe-visor-blade {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-perf="low"] .studio-nebula,
+html[data-perf="low"] .studio-blast-canvas,
+html[data-perf="low"] .flavor-shockwave {
+  display: none !important;
+}
+
+html[data-perf="low"] .spotlight-card,
+html[data-perf="low"] .parade-disc,
+html[data-perf="low"] .studio-nav-arrow {
+  will-change: auto !important;
 }

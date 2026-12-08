@@ -4,8 +4,14 @@
  * 3 (Daylight Vignette & Film Grade), 5 (5% Flavor-Accent Voltage), 6 (Impulse CTA + Specs)
  */
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+import { getPerfTier } from "./perfTier.js?v=2";
+
+const perfTier = getPerfTier();
+const prefersReducedMotion = perfTier.prefersReducedMotion;
+const isCoarsePointer = perfTier.isCoarsePointer;
+const isLowEnd = perfTier.isLowEnd;
+const isUltraConstrained = perfTier.isUltraConstrained;
+const usePortal = !prefersReducedMotion && !isCoarsePointer && !perfTier.isMidConstrained;
 
 function buildOrganicBlobPath(cx, cy, radius, timeSec, points = 8) {
   const coords = [];
@@ -204,6 +210,66 @@ const HERO_SCENES = [
     accent: "#5CE1FF",
     href: "#our-drinks",
   },
+  {
+    id: "xtreme-moto-1",
+    editionKey: "classic",
+    num: "10",
+    headlineTop: "DIRT &",
+    headlineBottom: "ADRENALINE",
+    videoSrc: "./assets/LandingPageVideos/Xtreme_1.mp4",
+    canImg: "./assets/products/xtreme/xtreme-classic.webp",
+    canName: "XTREME CLASSIC",
+    canNote: "Classic Citrus · 330ml",
+    profile: "HIGH VOLT",
+    desc: "Full-throttle motocross grit and #GoXtreme race discipline fueled by 1,000mg taurine and crisp citrus voltage.",
+    accent: "#FFE119",
+    href: "#our-drinks",
+  },
+  {
+    id: "xtreme-moto-2",
+    editionKey: "tropical",
+    num: "11",
+    headlineTop: "LOCKED IN",
+    headlineBottom: "TO RACE",
+    videoSrc: "./assets/LandingPageVideos/Xtreme_2.mp4",
+    canImg: "./assets/products/xtreme/tropical-punch.webp",
+    canName: "TROPICAL PUNCH",
+    canNote: "Mango & Citrus · 330ml",
+    profile: "SOLAR SURGE",
+    desc: "Hands on the throttle, eyes on the line—relentless off-road stamina crafted for Nepal's toughest trails.",
+    accent: "#FF8A1E",
+    href: "#our-drinks",
+  },
+  {
+    id: "xtreme-moto-3",
+    editionKey: "green",
+    num: "12",
+    headlineTop: "BUILT TO",
+    headlineBottom: "GO XTREME",
+    videoSrc: "./assets/LandingPageVideos/Xtreme_3.mp4",
+    canImg: "./assets/products/xtreme/green-maniac.webp",
+    canName: "GREEN MANIAC",
+    canNote: "Tart Green Apple · 330ml",
+    profile: "SHARP BITE",
+    desc: "Ready-to-race machine precision paired with the crisp, sharp green apple bite of Green Maniac.",
+    accent: "#5CFF5C",
+    href: "#our-drinks",
+  },
+  {
+    id: "xtreme-moto-4",
+    editionKey: "rasp",
+    num: "13",
+    headlineTop: "OWN EVERY",
+    headlineBottom: "HORIZON",
+    videoSrc: "./assets/LandingPageVideos/Xtreme_4.mp4",
+    canImg: "./assets/products/xtreme/rasp-furious.webp",
+    canName: "RASP FURIOUS",
+    canNote: "Wild Raspberry · 330ml",
+    profile: "WILD BERRY",
+    desc: "Sun-lit ridge lines and fearless race energy powered by wild red raspberry intensity.",
+    accent: "#FF3B6B",
+    href: "#our-drinks",
+  },
 ];
 
 /* Standalone Header Polarity & Swiss Mega-Menu (kinetic-landing.html only) */
@@ -311,44 +377,81 @@ function initHeroPortalStage() {
   let isTransitioning = false;
   let isCrossfading = false;
   let crossfadeTimer = null;
-  let crossfadeOutgoingIdx = -1;
   let isPointerInside = false;
   let isOverInteractive = false;
+  let isHeroVisible = true;
   let textTimers = [];
+  let portalRafId = 0;
 
   const CROSSFADE_DURATION_MS = 680;
   const CROSSFADE_LEAD_SEC = 0.72;
 
-  stage.style.setProperty("--kpe-scene-accent", HERO_SCENES[0].accent);
-
-  const baseVideos = HERO_SCENES.map((scene, idx) => {
-    const v = document.createElement("video");
-    v.className = "kpe-hero__video" + (idx === 0 ? " is-visible" : "");
-    v.src = scene.videoSrc;
-    if (scene.posterSrc) v.poster = scene.posterSrc;
-    v.muted = true;
-    v.loop = false;
-    v.playsInline = true;
-    v.preload = idx <= 1 || idx === HERO_SCENES.length - 1 ? "auto" : "none";
-    baseLayer.appendChild(v);
-    return v;
+  // Attach matching WebP poster to every hero scene automatically
+  HERO_SCENES.forEach((scene) => {
+    if (!scene.posterSrc && scene.videoSrc) {
+      const m = scene.videoSrc.match(/\/([^/]+)\.mp4$/i);
+      if (m) scene.posterSrc = `./assets/LandingPageVideos/posters/${m[1]}.webp`;
+    }
   });
 
-  const portalVideos =
-    !prefersReducedMotion && !isCoarsePointer
-      ? HERO_SCENES.map((scene, idx) => {
-          const v = document.createElement("video");
-          v.className = "kpe-hero__video" + (idx === 1 ? " is-visible" : "");
-          v.src = scene.videoSrc;
-          if (scene.posterSrc) v.poster = scene.posterSrc;
-          v.muted = true;
-          v.loop = true;
-          v.playsInline = true;
-          v.preload = idx === 1 ? "auto" : "none";
-          portalLayer.appendChild(v);
-          return v;
-        })
-      : [];
+  stage.style.setProperty("--kpe-scene-accent", HERO_SCENES[0].accent);
+
+  function createVideoSlot(loop = false) {
+    const v = document.createElement("video");
+    v.className = "kpe-hero__video";
+    v.muted = true;
+    v.loop = loop;
+    v.playsInline = true;
+    v.preload = isUltraConstrained ? "none" : "metadata";
+    v.dataset.sceneIdx = "-1";
+    return v;
+  }
+
+  // 2-slot recycled base video pool (replaces 13+ upfront <video> DOM nodes)
+  const baseSlots = [createVideoSlot(false), createVideoSlot(false)];
+  baseSlots.forEach((v) => baseLayer.appendChild(v));
+  let activeSlot = 0;
+
+  // Single recycled portal video (desktop high-tier only)
+  const portalVideo = usePortal ? createVideoSlot(true) : null;
+  if (portalVideo) {
+    portalVideo.classList.add("is-visible");
+    portalLayer.appendChild(portalVideo);
+  }
+
+  function assignSceneToVideo(videoEl, sceneIdx, { preload = "auto" } = {}) {
+    if (!videoEl) return;
+    const scene = HERO_SCENES[sceneIdx];
+    if (!scene) return;
+    if (Number(videoEl.dataset.sceneIdx) === sceneIdx) {
+      if (!isUltraConstrained && videoEl.preload !== preload) {
+        videoEl.preload = preload;
+      }
+      return;
+    }
+
+    videoEl.dataset.sceneIdx = String(sceneIdx);
+    if (scene.posterSrc) videoEl.poster = scene.posterSrc;
+    if (isUltraConstrained) {
+      videoEl.preload = "none";
+      if (videoEl.getAttribute("src")) {
+        videoEl.removeAttribute("src");
+        videoEl.load();
+      }
+      return;
+    }
+    videoEl.preload = preload;
+    videoEl.src = scene.videoSrc;
+    videoEl.load();
+  }
+
+  function safePlay(videoEl) {
+    if (!videoEl || isUltraConstrained || !isHeroVisible || document.hidden) return;
+    const p = videoEl.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  }
 
   function getTargetIndex(dir = direction) {
     return dir === "next"
@@ -356,45 +459,34 @@ function initHeroPortalStage() {
       : (activeIndex - 1 + HERO_SCENES.length) % HERO_SCENES.length;
   }
 
-  function updatePreloads() {
-    const nextIdx = (activeIndex + 1) % HERO_SCENES.length;
-    const prevIdx = (activeIndex - 1 + HERO_SCENES.length) % HERO_SCENES.length;
-    const peekIdx = getTargetIndex(direction);
-
-    baseVideos.forEach((v, idx) => {
-      const shouldPreload = idx === activeIndex || idx === nextIdx || idx === prevIdx;
-      const desired = shouldPreload ? "auto" : "none";
-      if (v.preload !== desired) v.preload = desired;
-    });
-
-    portalVideos.forEach((v, idx) => {
-      const desired = idx === peekIdx ? "auto" : "none";
-      if (v.preload !== desired) v.preload = desired;
-    });
-  }
-
   function syncPortalPlayback() {
+    if (!portalVideo) return;
     const peekIdx = getTargetIndex(direction);
-    portalVideos.forEach((v, idx) => {
-      const visible = idx === peekIdx;
-      v.classList.toggle("is-visible", visible);
-      if (visible && (isPointerInside || isTransitioning)) v.play().catch(() => {});
-      else v.pause();
-    });
+    if (isHeroVisible && (isPointerInside || isTransitioning)) {
+      assignSceneToVideo(portalVideo, peekIdx, { preload: "auto" });
+      portalVideo.classList.add("is-visible");
+      safePlay(portalVideo);
+    } else {
+      portalVideo.pause();
+    }
   }
 
   function syncVideoPlayback() {
-    updatePreloads();
-    baseVideos.forEach((v, idx) => {
-      const visible = idx === activeIndex;
-      v.classList.remove("is-crossfade-in");
-      v.classList.toggle("is-visible", visible);
-      if (visible) {
-        v.play().catch(() => {});
-      } else {
-        v.pause();
-      }
-    });
+    const activeVid = baseSlots[activeSlot];
+    const standbyVid = baseSlots[1 - activeSlot];
+
+    assignSceneToVideo(activeVid, activeIndex, { preload: "auto" });
+    activeVid.classList.remove("is-crossfade-in");
+    activeVid.classList.add("is-visible");
+    safePlay(activeVid);
+
+    standbyVid.classList.remove("is-visible", "is-crossfade-in");
+    standbyVid.pause();
+
+    // Always prime the single next video slot so crossfades & clicks never stall on readyState=0
+    if (!isUltraConstrained && isHeroVisible) {
+      assignSceneToVideo(standbyVid, getTargetIndex("next"), { preload: "auto" });
+    }
     syncPortalPlayback();
   }
 
@@ -404,84 +496,149 @@ function initHeroPortalStage() {
       window.clearTimeout(crossfadeTimer);
       crossfadeTimer = null;
     }
-    if (crossfadeOutgoingIdx >= 0 && crossfadeOutgoingIdx !== activeIndex) {
-      const prevVid = baseVideos[crossfadeOutgoingIdx];
-      prevVid.classList.remove("is-visible", "is-crossfade-in");
-      prevVid.pause();
-      prevVid.currentTime = 0;
-    }
-    const currVid = baseVideos[activeIndex];
+    const currVid = baseSlots[activeSlot];
+    const prevVid = baseSlots[1 - activeSlot];
+    prevVid.classList.remove("is-visible", "is-crossfade-in");
+    prevVid.pause();
     currVid.classList.remove("is-crossfade-in");
     currVid.classList.add("is-visible");
-    crossfadeOutgoingIdx = -1;
     isCrossfading = false;
   }
 
   function triggerAutoAdvance() {
-    if (isTransitioning || isCrossfading || HERO_SCENES.length < 2) return;
-    const outgoingIdx = activeIndex;
+    if (isTransitioning || isCrossfading || HERO_SCENES.length < 2 || !isHeroVisible || isUltraConstrained) return;
     const nextIdx = (activeIndex + 1) % HERO_SCENES.length;
-    const outgoingVid = baseVideos[outgoingIdx];
-    const incomingVid = baseVideos[nextIdx];
+    const outgoingSlot = activeSlot;
+    const incomingSlot = 1 - activeSlot;
+    const outgoingVid = baseSlots[outgoingSlot];
+    const incomingVid = baseSlots[incomingSlot];
 
-    activeIndex = nextIdx;
-    updatePreloads();
-    syncPortalPlayback();
-    swapEditorialText(HERO_SCENES[nextIdx]);
+    assignSceneToVideo(incomingVid, nextIdx, { preload: "auto" });
 
-    if (prefersReducedMotion) {
-      outgoingVid.classList.remove("is-visible", "is-crossfade-in");
-      outgoingVid.pause();
-      outgoingVid.currentTime = 0;
-      incomingVid.currentTime = 0;
-      incomingVid.classList.add("is-visible");
-      incomingVid.play().catch(() => {});
-      return;
+    const commitAdvance = () => {
+      if (isTransitioning || isCrossfading || !isHeroVisible) return;
+      activeIndex = nextIdx;
+      activeSlot = incomingSlot;
+      syncPortalPlayback();
+      swapEditorialText(HERO_SCENES[nextIdx]);
+
+      if (prefersReducedMotion || isLowEnd) {
+        outgoingVid.classList.remove("is-visible", "is-crossfade-in");
+        outgoingVid.pause();
+        if (incomingVid.readyState >= 1) {
+          try { incomingVid.currentTime = 0; } catch (_) {}
+        }
+        incomingVid.classList.add("is-visible");
+        safePlay(incomingVid);
+        // Prime the following scene in the now-standby slot
+        assignSceneToVideo(outgoingVid, (nextIdx + 1) % HERO_SCENES.length, { preload: "auto" });
+        return;
+      }
+
+      isCrossfading = true;
+      incomingVid.classList.remove("is-visible", "is-crossfade-in");
+      if (incomingVid.readyState >= 1) {
+        try { incomingVid.currentTime = 0; } catch (_) {}
+      }
+      safePlay(incomingVid);
+
+      void incomingVid.offsetWidth;
+      incomingVid.classList.add("is-crossfade-in");
+
+      crossfadeTimer = window.setTimeout(() => {
+        incomingVid.classList.remove("is-crossfade-in");
+        incomingVid.classList.add("is-visible");
+        outgoingVid.classList.remove("is-visible", "is-crossfade-in");
+        outgoingVid.pause();
+        crossfadeTimer = null;
+        isCrossfading = false;
+        // Pre-buffer the next scene in the freed standby slot
+        if (!isUltraConstrained && isHeroVisible) {
+          assignSceneToVideo(outgoingVid, (activeIndex + 1) % HERO_SCENES.length, { preload: "auto" });
+        }
+      }, CROSSFADE_DURATION_MS + 40);
+    };
+
+    // Wait briefly for incoming slot to buffer so we never crossfade into a paused/blank video
+    if (incomingVid.readyState >= 2) {
+      commitAdvance();
+    } else {
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        incomingVid.removeEventListener("canplay", done);
+        incomingVid.removeEventListener("loadeddata", done);
+        commitAdvance();
+      };
+      incomingVid.addEventListener("canplay", done, { once: true });
+      incomingVid.addEventListener("loadeddata", done, { once: true });
+      window.setTimeout(done, 1800);
     }
-
-    isCrossfading = true;
-    crossfadeOutgoingIdx = outgoingIdx;
-
-    incomingVid.classList.remove("is-visible", "is-crossfade-in");
-    incomingVid.currentTime = 0;
-    incomingVid.play().catch(() => {});
-
-    // Force reflow so opacity transitions smoothly from 0 -> 1 over the still-visible outgoing video
-    void incomingVid.offsetWidth;
-    incomingVid.classList.add("is-crossfade-in");
-
-    crossfadeTimer = window.setTimeout(() => {
-      incomingVid.classList.remove("is-crossfade-in");
-      incomingVid.classList.add("is-visible");
-      outgoingVid.classList.remove("is-visible", "is-crossfade-in");
-      outgoingVid.pause();
-      outgoingVid.currentTime = 0;
-      crossfadeOutgoingIdx = -1;
-      crossfadeTimer = null;
-      isCrossfading = false;
-    }, CROSSFADE_DURATION_MS + 40);
   }
 
-  baseVideos.forEach((v, idx) => {
+  baseSlots.forEach((v, slotIdx) => {
+    // Auto-resume active slot whenever frames become ready (prevents stuck/paused video after src swap)
+    v.addEventListener("canplay", () => {
+      if (slotIdx === activeSlot && v.paused && isHeroVisible && !isUltraConstrained && !document.hidden) {
+        safePlay(v);
+      }
+    });
+
     v.addEventListener("timeupdate", () => {
-      if (idx !== activeIndex || isTransitioning || isCrossfading) return;
+      if (slotIdx !== activeSlot || isTransitioning || isCrossfading || !isHeroVisible) return;
       if (Number.isFinite(v.duration) && v.duration > 1.5 && v.duration - v.currentTime <= CROSSFADE_LEAD_SEC) {
         triggerAutoAdvance();
       }
     });
 
     v.addEventListener("ended", () => {
-      if (idx !== activeIndex || isTransitioning || isCrossfading) return;
+      if (slotIdx !== activeSlot || isTransitioning || isCrossfading || !isHeroVisible) return;
       triggerAutoAdvance();
     });
 
     v.addEventListener("error", () => {
-      if (idx !== activeIndex || isTransitioning || isCrossfading) return;
+      if (slotIdx !== activeSlot || isTransitioning || isCrossfading || !isHeroVisible || isUltraConstrained) return;
       triggerAutoAdvance();
     });
   });
 
-  baseVideos[0].play().catch(() => {});
+  // Initial scene mount (only 1 video loaded at startup!)
+  syncVideoPlayback();
+
+  // Pause hero & portal videos when scrolled offscreen or tab hidden
+  if ("IntersectionObserver" in window) {
+    const heroVisObs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isHeroVisible = entry.isIntersecting;
+        if (isHeroVisible) {
+          safePlay(baseSlots[activeSlot]);
+          syncPortalPlayback();
+        } else {
+          baseSlots.forEach((v) => v.pause());
+          if (portalVideo) portalVideo.pause();
+          if (portalRafId) {
+            cancelAnimationFrame(portalRafId);
+            portalRafId = 0;
+          }
+        }
+      },
+      { threshold: 0.04 }
+    );
+    heroVisObs.observe(stage);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      baseSlots.forEach((v) => v.pause());
+      if (portalVideo) portalVideo.pause();
+    } else if (isHeroVisible) {
+      safePlay(baseSlots[activeSlot]);
+      syncPortalPlayback();
+    }
+  });
 
   function triggerVoltageFlash(accent) {
     stage.style.setProperty("--kpe-scene-accent", accent);
@@ -579,8 +736,14 @@ function initHeroPortalStage() {
     radiusAnim.onComplete = onComplete;
   }
 
+  function ensurePortalLoop() {
+    if (!usePortal || !isHeroVisible || portalRafId) return;
+    lastTime = performance.now();
+    portalRafId = requestAnimationFrame(tick);
+  }
+
   function updateChevronVisibility() {
-    if (prefersReducedMotion || isCoarsePointer) return;
+    if (!usePortal) return;
     const show = isPointerInside && !isOverInteractive && !isAnyOverlayOpen && !isTransitioning;
     chevronEl.classList.toggle("is-visible", show);
     chevronLeftPath.style.display = direction === "prev" ? "block" : "none";
@@ -590,6 +753,7 @@ function initHeroPortalStage() {
       const targetR = show ? BASE_RADIUS : 0;
       if (radiusAnim.to !== targetR) {
         animateRadius(targetR, show ? 320 : 180, easeOutSilk);
+        ensurePortalLoop();
       }
     }
   }
@@ -598,20 +762,18 @@ function initHeroPortalStage() {
     if (isTransitioning || HERO_SCENES.length < 2) return;
     cancelAutoCrossfade();
     direction = dir;
-    const prevIdx = activeIndex;
     const nextIdx = getTargetIndex(dir);
 
-    if (prefersReducedMotion || isCoarsePointer) {
+    if (!usePortal) {
       activeIndex = nextIdx;
-      baseVideos[prevIdx].currentTime = 0;
-      baseVideos[nextIdx].currentTime = 0;
+      activeSlot = 1 - activeSlot;
       syncVideoPlayback();
       swapEditorialText(HERO_SCENES[nextIdx]);
       return;
     }
 
     isTransitioning = true;
-    syncVideoPlayback();
+    syncPortalPlayback();
     chevronEl.classList.remove("is-visible");
 
     const rect = stage.getBoundingClientRect();
@@ -621,19 +783,20 @@ function initHeroPortalStage() {
       swapEditorialText(HERO_SCENES[nextIdx]);
     }, 450);
 
+    ensurePortalLoop();
     animateRadius(maxRadius, 680, easePortal, () => {
-      const portalVid = portalVideos[nextIdx];
-      const nextBaseVid = baseVideos[nextIdx];
-      if (portalVid && Number.isFinite(portalVid.currentTime) && portalVid.currentTime > 0) {
+      const incomingSlot = 1 - activeSlot;
+      const nextBaseVid = baseSlots[incomingSlot];
+      assignSceneToVideo(nextBaseVid, nextIdx, { preload: "auto" });
+
+      if (portalVideo && Number.isFinite(portalVideo.currentTime) && portalVideo.currentTime > 0) {
         try {
-          nextBaseVid.currentTime = portalVid.currentTime;
+          nextBaseVid.currentTime = portalVideo.currentTime;
         } catch (_) {}
-      } else {
-        nextBaseVid.currentTime = 0;
       }
 
       activeIndex = nextIdx;
-      baseVideos[prevIdx].currentTime = 0;
+      activeSlot = incomingSlot;
       radiusAnim.current = 0;
       radiusAnim.to = 0;
       clipPathEl.setAttribute("d", "");
@@ -647,80 +810,92 @@ function initHeroPortalStage() {
     });
   }
 
-  if (!prefersReducedMotion && !isCoarsePointer) {
-    let lastTime = performance.now();
-    const startEpoch = lastTime;
+  let lastTime = performance.now();
+  const startEpoch = lastTime;
 
-    const tick = (now) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
+  function tick(now) {
+    portalRafId = 0;
+    if (!usePortal || !isHeroVisible) return;
 
-      const ax = (SPRING.stiffness * (pointer.rawX - pointer.x) - SPRING.damping * pointer.vx) / SPRING.mass;
-      const ay = (SPRING.stiffness * (pointer.rawY - pointer.y) - SPRING.damping * pointer.vy) / SPRING.mass;
-      pointer.vx += ax * dt;
-      pointer.vy += ay * dt;
-      pointer.x += pointer.vx * dt;
-      pointer.y += pointer.vy * dt;
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
 
-      // Upgrade 2: Subtle cursor-velocity headline skew
-      const deltaX = pointer.rawX - pointer.lastRawX;
-      pointer.lastRawX = pointer.rawX;
-      const targetSkew = isPointerInside && !isOverInteractive ? Math.max(-4, Math.min(4, deltaX * 0.14)) : 0;
-      pointer.skew += (targetSkew - pointer.skew) * 0.14;
-      if (headlineWrapEl && Math.abs(pointer.skew) > 0.01) {
-        headlineWrapEl.style.transform = `skewX(${pointer.skew.toFixed(2)}deg)`;
-      } else if (headlineWrapEl && headlineWrapEl.style.transform) {
-        headlineWrapEl.style.transform = "";
+    const ax = (SPRING.stiffness * (pointer.rawX - pointer.x) - SPRING.damping * pointer.vx) / SPRING.mass;
+    const ay = (SPRING.stiffness * (pointer.rawY - pointer.y) - SPRING.damping * pointer.vy) / SPRING.mass;
+    pointer.vx += ax * dt;
+    pointer.vy += ay * dt;
+    pointer.x += pointer.vx * dt;
+    pointer.y += pointer.vy * dt;
+
+    const deltaX = pointer.rawX - pointer.lastRawX;
+    pointer.lastRawX = pointer.rawX;
+    const targetSkew = isPointerInside && !isOverInteractive ? Math.max(-4, Math.min(4, deltaX * 0.14)) : 0;
+    pointer.skew += (targetSkew - pointer.skew) * 0.14;
+    if (headlineWrapEl && Math.abs(pointer.skew) > 0.01) {
+      headlineWrapEl.style.transform = `skewX(${pointer.skew.toFixed(2)}deg)`;
+    } else if (headlineWrapEl && headlineWrapEl.style.transform) {
+      headlineWrapEl.style.transform = "";
+    }
+
+    if (radiusAnim.active) {
+      const elapsed = now - radiusAnim.startTime;
+      const p = radiusAnim.duration > 0 ? Math.min(1, elapsed / radiusAnim.duration) : 1;
+      radiusAnim.current = radiusAnim.from + (radiusAnim.to - radiusAnim.from) * radiusAnim.ease(p);
+      if (p >= 1) {
+        radiusAnim.active = false;
+        const cb = radiusAnim.onComplete;
+        radiusAnim.onComplete = null;
+        if (cb) cb();
       }
+    }
 
-      if (radiusAnim.active) {
-        const elapsed = now - radiusAnim.startTime;
-        const p = radiusAnim.duration > 0 ? Math.min(1, elapsed / radiusAnim.duration) : 1;
-        radiusAnim.current = radiusAnim.from + (radiusAnim.to - radiusAnim.from) * radiusAnim.ease(p);
-        if (p >= 1) {
-          radiusAnim.active = false;
-          const cb = radiusAnim.onComplete;
-          radiusAnim.onComplete = null;
-          if (cb) cb();
-        }
-      }
+    if (radiusAnim.current <= 1) {
+      if (clipPathEl.getAttribute("d") !== "") clipPathEl.setAttribute("d", "");
+    } else {
+      const t = (now - startEpoch) / 1000;
+      clipPathEl.setAttribute("d", buildOrganicBlobPath(pointer.x, pointer.y, radiusAnim.current, t, 8));
+    }
 
-      if (radiusAnim.current <= 1) {
-        if (clipPathEl.getAttribute("d") !== "") clipPathEl.setAttribute("d", "");
-      } else {
-        const t = (now - startEpoch) / 1000;
-        clipPathEl.setAttribute("d", buildOrganicBlobPath(pointer.x, pointer.y, radiusAnim.current, t, 8));
-      }
+    if (chevronEl.classList.contains("is-visible")) {
+      chevronEl.style.transform = `translate3d(${pointer.x.toFixed(1)}px, ${pointer.y.toFixed(1)}px, 0) scale(1)`;
+    }
 
-      if (chevronEl.classList.contains("is-visible")) {
-        chevronEl.style.transform = `translate3d(${pointer.x.toFixed(1)}px, ${pointer.y.toFixed(1)}px, 0) scale(1)`;
-      }
+    // Idle-stop: halt rAF completely when pointer leaves and spring/blob settle
+    const isMoving =
+      isPointerInside ||
+      isTransitioning ||
+      radiusAnim.active ||
+      radiusAnim.current > 1 ||
+      Math.abs(pointer.skew) > 0.02 ||
+      Math.hypot(pointer.vx, pointer.vy) > 0.8;
 
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    if (isMoving) {
+      portalRafId = requestAnimationFrame(tick);
+    }
   }
 
   stage.addEventListener("pointerenter", (e) => {
+    if (!usePortal) return;
     const rect = stage.getBoundingClientRect();
     pointer.rawX = pointer.x = pointer.lastRawX = e.clientX - rect.left;
     pointer.rawY = pointer.y = e.clientY - rect.top;
     pointer.vx = pointer.vy = 0;
     isPointerInside = true;
     direction = pointer.rawX < rect.width / 2 ? "prev" : "next";
-    updatePreloads();
     syncPortalPlayback();
     updateChevronVisibility();
+    ensurePortalLoop();
   });
 
   stage.addEventListener("pointerleave", () => {
+    if (!usePortal) return;
     isPointerInside = false;
     syncPortalPlayback();
     updateChevronVisibility();
   });
 
   stage.addEventListener("pointermove", (e) => {
-    if (prefersReducedMotion || isCoarsePointer || isTransitioning) return;
+    if (!usePortal || isTransitioning) return;
     const rect = stage.getBoundingClientRect();
     pointer.rawX = e.clientX - rect.left;
     pointer.rawY = e.clientY - rect.top;
@@ -729,10 +904,10 @@ function initHeroPortalStage() {
     const nextDir = pointer.rawX < rect.width / 2 ? "prev" : "next";
     if (nextDir !== direction) {
       direction = nextDir;
-      updatePreloads();
       syncPortalPlayback();
     }
     updateChevronVisibility();
+    ensurePortalLoop();
   });
 
   stage.addEventListener("click", (e) => {
@@ -790,8 +965,17 @@ function initAdaptiveVisorHeader() {
     siteHeader.classList.toggle("is-on-blue", pastHero && onBlue);
   }
 
-  window.addEventListener("scroll", syncVisorTheme, { passive: true });
-  window.addEventListener("resize", syncVisorTheme, { passive: true });
+  let visorRaf = 0;
+  function scheduleVisorSync() {
+    if (visorRaf) return;
+    visorRaf = requestAnimationFrame(() => {
+      visorRaf = 0;
+      syncVisorTheme();
+    });
+  }
+
+  window.addEventListener("scroll", scheduleVisorSync, { passive: true });
+  window.addEventListener("resize", scheduleVisorSync, { passive: true });
   syncVisorTheme();
 }
 
