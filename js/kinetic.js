@@ -494,10 +494,6 @@ function initHeroPortalStage() {
     standbyVid.classList.remove("is-visible", "is-crossfade-in");
     standbyVid.pause();
 
-    // Prime metadata only on standby so active hero video gets full initial bandwidth
-    if (!isUltraConstrained && isHeroVisible) {
-      assignSceneToVideo(standbyVid, getTargetIndex("next"), { preload: "metadata" });
-    }
     syncPortalPlayback();
   }
 
@@ -563,10 +559,6 @@ function initHeroPortalStage() {
         outgoingVid.pause();
         crossfadeTimer = null;
         isCrossfading = false;
-        // Pre-buffer the next scene in the freed standby slot
-        if (!isUltraConstrained && isHeroVisible) {
-          assignSceneToVideo(outgoingVid, (activeIndex + 1) % HERO_SCENES.length, { preload: "auto" });
-        }
       }, CROSSFADE_DURATION_MS + 40);
     };
 
@@ -589,26 +581,72 @@ function initHeroPortalStage() {
   }
 
   baseSlots.forEach((v, slotIdx) => {
-    // Auto-resume active slot whenever frames become ready (prevents stuck/paused video after src swap)
-    v.addEventListener("canplay", () => {
-      if (slotIdx === activeSlot && v.paused && isHeroVisible && !isUltraConstrained && !document.hidden) {
+    let stallTimer = null;
+    const clearStallTimer = () => {
+      if (stallTimer) {
+        window.clearTimeout(stallTimer);
+        stallTimer = null;
+      }
+    };
+
+    const resumeIfActive = () => {
+      clearStallTimer();
+      if (slotIdx === activeSlot && v.paused && !v.ended && isHeroVisible && !isUltraConstrained && !document.hidden) {
         safePlay(v);
       }
+    };
+
+    // Auto-resume active slot whenever frames become ready or a seek finishes
+    v.addEventListener("loadeddata", resumeIfActive);
+    v.addEventListener("canplay", resumeIfActive);
+    v.addEventListener("canplaythrough", resumeIfActive);
+    v.addEventListener("seeked", resumeIfActive);
+    v.addEventListener("playing", clearStallTimer);
+
+    // Recover if a Range request stalls mid-stream over the network
+    v.addEventListener("stalled", () => {
+      if (slotIdx !== activeSlot || !isHeroVisible || isUltraConstrained || document.hidden) return;
+      clearStallTimer();
+      stallTimer = window.setTimeout(() => {
+        stallTimer = null;
+        if (slotIdx === activeSlot && isHeroVisible && !document.hidden && (v.paused || v.readyState < 3)) {
+          const resumeAt = Number.isFinite(v.currentTime) && v.currentTime > 0.2 ? v.currentTime : 0;
+          v.load();
+          if (resumeAt > 0) {
+            v.addEventListener("loadedmetadata", () => {
+              try { v.currentTime = resumeAt; } catch (_) {}
+              safePlay(v);
+            }, { once: true });
+          } else {
+            safePlay(v);
+          }
+        }
+      }, 3000);
     });
 
     v.addEventListener("timeupdate", () => {
+      clearStallTimer();
       if (slotIdx !== activeSlot || isTransitioning || isCrossfading || !isHeroVisible) return;
-      if (Number.isFinite(v.duration) && v.duration > 1.5 && v.duration - v.currentTime <= CROSSFADE_LEAD_SEC) {
-        triggerAutoAdvance();
+      if (Number.isFinite(v.duration) && v.duration > 1.5) {
+        const remaining = v.duration - v.currentTime;
+        // Pre-buffer standby only right before auto-crossfade (avoids competing Range requests)
+        if (remaining <= 2.5 && !isUltraConstrained) {
+          assignSceneToVideo(baseSlots[1 - activeSlot], getTargetIndex("next"), { preload: "auto" });
+        }
+        if (remaining <= CROSSFADE_LEAD_SEC) {
+          triggerAutoAdvance();
+        }
       }
     });
 
     v.addEventListener("ended", () => {
+      clearStallTimer();
       if (slotIdx !== activeSlot || isTransitioning || isCrossfading || !isHeroVisible) return;
       triggerAutoAdvance();
     });
 
     v.addEventListener("error", () => {
+      clearStallTimer();
       if (slotIdx !== activeSlot || isTransitioning || isCrossfading || !isHeroVisible || isUltraConstrained) return;
       triggerAutoAdvance();
     });
@@ -816,7 +854,13 @@ function initHeroPortalStage() {
       const nextBaseVid = baseSlots[incomingSlot];
       assignSceneToVideo(nextBaseVid, nextIdx, { preload: "auto" });
 
-      if (portalVideo && Number.isFinite(portalVideo.currentTime) && portalVideo.currentTime > 0) {
+      if (
+        portalVideo &&
+        nextBaseVid.readyState >= 2 &&
+        Number.isFinite(portalVideo.currentTime) &&
+        portalVideo.currentTime > 0 &&
+        (!Number.isFinite(nextBaseVid.duration) || portalVideo.currentTime < nextBaseVid.duration - 1.2)
+      ) {
         try {
           nextBaseVid.currentTime = portalVideo.currentTime;
         } catch (_) {}
