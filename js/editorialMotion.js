@@ -857,17 +857,27 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
 
     // 4. Primary Navbar Scroll-Spy
     updateNavScrollSpy();
+    ensureTick();
   }
 
   let lastTime = performance.now();
+  let rafId = 0;
+
+  function ensureTick() {
+    if (rafId || document.hidden) return;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
 
   function tick(now) {
-    requestAnimationFrame(tick);
+    rafId = 0;
+    if (document.hidden) return;
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
     const isMobile = state.vw < 768;
     const damp = prefersReduced ? 1 : 1 - Math.exp(-8.5 * dt);
+    let needsNextFrame = false;
 
     // 1. Update Section A Pinned Horizontal Collage + Color Morph + Scroll-Drawn Pencil Ribbon
     if (worldSection && worldPinTrack && worldHCanvas && !isMobile) {
@@ -875,7 +885,9 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       if (initial) state.worldSmooth = state.worldTarget;
       const diff = state.worldTarget - state.worldSmooth;
       if (initial || Math.abs(diff) > 0.00015 || state.worldLastIsLight === null) {
-        state.worldSmooth = Math.abs(diff) < 0.00015 ? state.worldTarget : state.worldSmooth + diff * damp;
+        const snapped = Math.abs(diff) < 0.00015;
+        state.worldSmooth = snapped ? state.worldTarget : state.worldSmooth + diff * damp;
+        if (!snapped) needsNextFrame = true;
         worldHCanvas.style.transform = `translate3d(${(-state.worldSmooth * state.worldMaxShift).toFixed(1)}px, 0, 0)`;
 
         updateEventRibbon(state.worldSmooth);
@@ -915,6 +927,7 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
         if (Math.abs(diff) > 0.05) {
           item.smoothY += diff * damp;
           item.el.style.transform = `translate3d(0, ${item.smoothY.toFixed(1)}px, 0)`;
+          needsNextFrame = true;
         }
       }
     }
@@ -925,7 +938,9 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
       if (initial) state.fanSmooth = state.fanTarget;
       const diff = state.fanTarget - state.fanSmooth;
       if (initial || Math.abs(diff) > 0.0002) {
-        state.fanSmooth = Math.abs(diff) < 0.0002 ? state.fanTarget : state.fanSmooth + diff * damp;
+        const snapped = Math.abs(diff) < 0.0002;
+        state.fanSmooth = snapped ? state.fanTarget : state.fanSmooth + diff * damp;
+        if (!snapped) needsNextFrame = true;
         const p = state.fanSmooth;
         const spreadStep = Math.min(state.vw * 0.128, 255);
         const archDepth = Math.min(state.vw * 0.022, 34);
@@ -952,10 +967,26 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
         }
       }
     }
+
+    if (needsNextFrame) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  let scrollSampleRaf = 0;
+  function scheduleScrollSample() {
+    if (scrollSampleRaf) return;
+    scrollSampleRaf = requestAnimationFrame(() => {
+      scrollSampleRaf = 0;
+      sampleScrollProgress();
+    });
   }
 
   let resizeTimer = null;
-  window.addEventListener('scroll', sampleScrollProgress, { passive: true });
+  window.addEventListener('scroll', scheduleScrollSample, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) scheduleScrollSample();
+  });
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
@@ -971,5 +1002,5 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
 
   measureCachedWidths();
   sampleScrollProgress();
-  requestAnimationFrame(tick);
+  ensureTick();
 }

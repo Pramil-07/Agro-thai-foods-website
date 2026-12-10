@@ -4,14 +4,14 @@
  * 3 (Daylight Vignette & Film Grade), 5 (5% Flavor-Accent Voltage), 6 (Impulse CTA + Specs)
  */
 
-import { getPerfTier } from "./perfTier.js?v=2";
+import { getPerfTier } from "./perfTier.js";
 
 const perfTier = getPerfTier();
 const prefersReducedMotion = perfTier.prefersReducedMotion;
 const isCoarsePointer = perfTier.isCoarsePointer;
 const isLowEnd = perfTier.isLowEnd;
 const isUltraConstrained = perfTier.isUltraConstrained;
-const usePortal = !prefersReducedMotion && !isCoarsePointer && !perfTier.isMidConstrained;
+const usePortal = !prefersReducedMotion && !isCoarsePointer && !isLowEnd;
 
 function buildOrganicBlobPath(cx, cy, radius, timeSec, points = 8) {
   const coords = [];
@@ -412,6 +412,17 @@ function initHeroPortalStage() {
   baseSlots.forEach((v) => baseLayer.appendChild(v));
   let activeSlot = 0;
 
+  const COLLAPSED_BLOB_PATH = "M 0 0 Z";
+  function hidePortalClip() {
+    if (clipPathEl.getAttribute("d") !== COLLAPSED_BLOB_PATH) {
+      clipPathEl.setAttribute("d", COLLAPSED_BLOB_PATH);
+    }
+    if (portalLayer.style.visibility !== "hidden") {
+      portalLayer.style.visibility = "hidden";
+    }
+  }
+  hidePortalClip();
+
   // Single recycled portal video (desktop high-tier only)
   const portalVideo = usePortal ? createVideoSlot(true) : null;
   if (portalVideo) {
@@ -483,9 +494,9 @@ function initHeroPortalStage() {
     standbyVid.classList.remove("is-visible", "is-crossfade-in");
     standbyVid.pause();
 
-    // Always prime the single next video slot so crossfades & clicks never stall on readyState=0
+    // Prime metadata only on standby so active hero video gets full initial bandwidth
     if (!isUltraConstrained && isHeroVisible) {
-      assignSceneToVideo(standbyVid, getTargetIndex("next"), { preload: "auto" });
+      assignSceneToVideo(standbyVid, getTargetIndex("next"), { preload: "metadata" });
     }
     syncPortalPlayback();
   }
@@ -616,12 +627,28 @@ function initHeroPortalStage() {
         if (isHeroVisible) {
           safePlay(baseSlots[activeSlot]);
           syncPortalPlayback();
+          if (isPointerInside || radiusAnim.active) {
+            ensurePortalLoop();
+          }
         } else {
           baseSlots.forEach((v) => v.pause());
           if (portalVideo) portalVideo.pause();
           if (portalRafId) {
             cancelAnimationFrame(portalRafId);
             portalRafId = 0;
+          }
+          if (isTransitioning) {
+            radiusAnim.active = false;
+            const cb = radiusAnim.onComplete;
+            radiusAnim.onComplete = null;
+            if (cb) {
+              cb();
+            } else {
+              isTransitioning = false;
+              radiusAnim.current = 0;
+              radiusAnim.to = 0;
+              hidePortalClip();
+            }
           }
         }
       },
@@ -799,7 +826,7 @@ function initHeroPortalStage() {
       activeSlot = incomingSlot;
       radiusAnim.current = 0;
       radiusAnim.to = 0;
-      clipPathEl.setAttribute("d", "");
+      hidePortalClip();
       syncVideoPlayback();
 
       window.setTimeout(() => {
@@ -850,8 +877,11 @@ function initHeroPortalStage() {
     }
 
     if (radiusAnim.current <= 1) {
-      if (clipPathEl.getAttribute("d") !== "") clipPathEl.setAttribute("d", "");
+      hidePortalClip();
     } else {
+      if (portalLayer.style.visibility !== "visible") {
+        portalLayer.style.visibility = "visible";
+      }
       const t = (now - startEpoch) / 1000;
       clipPathEl.setAttribute("d", buildOrganicBlobPath(pointer.x, pointer.y, radiusAnim.current, t, 8));
     }
@@ -875,7 +905,7 @@ function initHeroPortalStage() {
   }
 
   stage.addEventListener("pointerenter", (e) => {
-    if (!usePortal) return;
+    if (!usePortal || e.pointerType === "touch") return;
     const rect = stage.getBoundingClientRect();
     pointer.rawX = pointer.x = pointer.lastRawX = e.clientX - rect.left;
     pointer.rawY = pointer.y = e.clientY - rect.top;
@@ -895,14 +925,21 @@ function initHeroPortalStage() {
   });
 
   stage.addEventListener("pointermove", (e) => {
-    if (!usePortal || isTransitioning) return;
+    if (!usePortal || isTransitioning || e.pointerType === "touch") return;
     const rect = stage.getBoundingClientRect();
     pointer.rawX = e.clientX - rect.left;
     pointer.rawY = e.clientY - rect.top;
     isOverInteractive = Boolean(e.target.closest("a, button, nav, [data-no-portal]"));
 
     const nextDir = pointer.rawX < rect.width / 2 ? "prev" : "next";
-    if (nextDir !== direction) {
+    if (!isPointerInside) {
+      pointer.x = pointer.lastRawX = pointer.rawX;
+      pointer.y = pointer.rawY;
+      pointer.vx = pointer.vy = 0;
+      isPointerInside = true;
+      direction = nextDir;
+      syncPortalPlayback();
+    } else if (nextDir !== direction) {
       direction = nextDir;
       syncPortalPlayback();
     }

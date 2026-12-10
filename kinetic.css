@@ -565,7 +565,8 @@
 .kpe-hero__layer--portal {
   z-index: var(--kpe-z-media-portal);
   pointer-events: none;
-  will-change: clip-path;
+  -webkit-clip-path: url(#kpe-hero-clip);
+  clip-path: url(#kpe-hero-clip);
 }
 
 .kpe-hero__video {

@@ -1,6 +1,10 @@
 # Local third-party agent skills (embedded git repo)
 skills/claude-seo/
 
+# Build & dependencies
+node_modules/
+dist/
+
 # OS / editor artifacts
 .DS_Store
 Thumbs.db

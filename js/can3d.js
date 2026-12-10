@@ -1251,104 +1251,101 @@ function normalizeSingleCanNode(sourceNode, targetHeight = 3.74) {
  * Prioritizes Xtreme_classic.glb FIRST so Classic Xtreme renders immediately on load,
  * then streams any remaining flavors (like Rasp & Furious) in the background via onExtraModel.
  */
-export async function loadFlavorCanPack(onExtraModel = null) {
-  const modelsByEdition = {};
+const _flavorModelCache = {};
+const _flavorModelInflight = {};
 
-  const extractFromScene = (scene, isClassicPack = false) => {
-    scene.updateMatrixWorld(true);
-    const candidates = scene.children.length > 1 ? scene.children : [scene];
+function extractFlavorNodesFromScene(scene, targetMap, isClassicPack = false) {
+  scene.updateMatrixWorld(true);
+  const candidates = scene.children.length > 1 ? scene.children : [scene];
 
-    for (let i = 0; i < candidates.length; i++) {
-      const node = candidates[i];
-      if (isClassicPack) {
-        // Inside Xtreme_classic.glb, Node 2 (Material.002A / WhatsApp texture) is Xtreme Classic
-        let isClassicNode = false;
-        node.traverse((child) => {
-          if (isClassicNode || !child.isMesh) return;
-          const mats = Array.isArray(child.material) ? child.material : [child.material];
-          for (const m of mats) {
-            const mName = m?.name || '';
-            const texName = m?.map?.name || '';
-            if (/classic|material\.002a/i.test(mName) || /classic|whatsapp/i.test(texName)) {
-              isClassicNode = true;
-              return;
-            }
+  for (let i = 0; i < candidates.length; i++) {
+    const node = candidates[i];
+    if (isClassicPack) {
+      let isClassicNode = false;
+      node.traverse((child) => {
+        if (isClassicNode || !child.isMesh) return;
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        for (const m of mats) {
+          const mName = m?.name || '';
+          const texName = m?.map?.name || '';
+          if (/classic|material\.002a/i.test(mName) || /classic|whatsapp/i.test(texName)) {
+            isClassicNode = true;
+            return;
           }
-        });
-        if (isClassicNode || candidates.length === 1) {
-          if (!modelsByEdition.classic) {
-            modelsByEdition.classic = normalizeSingleCanNode(node);
-          }
-          continue;
+        }
+      });
+      if (isClassicNode || candidates.length === 1) {
+        if (!targetMap.classic) {
+          targetMap.classic = normalizeSingleCanNode(node);
+        }
+        continue;
+      }
+    }
+
+    const detectedKey = detectEditionFromObject(node);
+    if (detectedKey && !targetMap[detectedKey]) {
+      targetMap[detectedKey] = normalizeSingleCanNode(node);
+    }
+  }
+}
+
+export async function loadFlavorModel(key) {
+  if (!key) return null;
+  if (_flavorModelCache[key]) return _flavorModelCache[key];
+  if (_flavorModelInflight[key]) return _flavorModelInflight[key];
+
+  _flavorModelInflight[key] = (async () => {
+    try {
+      // Fast path for Rasp & Furious: 156KB WebP label swap on Classic mesh
+      if (key === 'rasp' && _flavorModelCache.classic) {
+        try {
+          const raspTex = await labelTextureLoader.loadAsync(RASP_LABEL_TEXTURE);
+          const raspGroup = cloneCanWithLabelTexture(_flavorModelCache.classic, raspTex);
+          _flavorModelCache.rasp = raspGroup;
+          return raspGroup;
+        } catch {
+          // Fall through to full GLB
         }
       }
 
-      const detectedKey = detectEditionFromObject(node);
-      if (detectedKey && !modelsByEdition[detectedKey]) {
-        modelsByEdition[detectedKey] = normalizeSingleCanNode(node);
-      }
+      const url = FLAVOR_GLB_FILES[key];
+      if (!url) return null;
+      const gltf = await gltfLoader.loadAsync(url);
+      extractFlavorNodesFromScene(gltf.scene, _flavorModelCache, key === 'classic');
+      return _flavorModelCache[key] || null;
+    } catch {
+      return null;
+    } finally {
+      delete _flavorModelInflight[key];
     }
-  };
+  })();
 
-  // 1. Load Xtreme_classic.glb FIRST directly (no wasted HEAD round-trip; contains 5 of 6 flavors!)
+  return _flavorModelInflight[key];
+}
+
+export async function loadFlavorCanPack(onExtraModel = null, { eager = false } = {}) {
+  // 1. Load only Xtreme_classic.glb upfront (contains initial flavor + shared pack nodes)
   try {
-    const gltf = await gltfLoader.loadAsync(FLAVOR_GLB_FILES.classic);
-    extractFromScene(gltf.scene, true);
+    if (!_flavorModelCache.classic) {
+      const gltf = await gltfLoader.loadAsync(FLAVOR_GLB_FILES.classic);
+      extractFlavorNodesFromScene(gltf.scene, _flavorModelCache, true);
+    }
   } catch {
-    // Fallback to secondary pack below if Xtreme_classic.glb unavailable
+    // Fallback below if Xtreme_classic.glb unavailable
   }
 
-  // 2. Load Rasp & Furious via lightweight 156KB WebP label swap on Classic mesh (avoids 2.7MB duplicate GLB!)
-  const loadRemaining = async () => {
-    const missing = EDITION_ORDER.filter((k) => !modelsByEdition[k] && k !== 'classic');
-    if (!missing.length) return;
-
-    if (missing.length === 1 && missing[0] === 'rasp' && modelsByEdition.classic) {
-      try {
-        const raspTex = await labelTextureLoader.loadAsync(RASP_LABEL_TEXTURE);
-        const raspGroup = cloneCanWithLabelTexture(modelsByEdition.classic, raspTex);
-        modelsByEdition.rasp = raspGroup;
-        if (typeof onExtraModel === 'function') {
-          onExtraModel('rasp', raspGroup);
-        }
-        return;
-      } catch {
-        // Fall through to full GLB fallback if WebP label unavailable
+  // 2. Only eagerly fetch missing secondary GLBs if requested or if classic failed
+  if (eager || !_flavorModelCache.classic) {
+    const missing = EDITION_ORDER.filter((k) => !_flavorModelCache[k] && k !== 'classic');
+    for (const k of missing) {
+      const group = await loadFlavorModel(k);
+      if (group && typeof onExtraModel === 'function') {
+        onExtraModel(k, group);
       }
     }
-
-    const secondaryUrls = [
-      FLAVOR_GLB_FILES.rasp,
-      FLAVOR_GLB_FILES.green,
-      FLAVOR_GLB_FILES.tropical,
-      FLAVOR_GLB_FILES.lite,
-    ];
-    for (const url of secondaryUrls) {
-      if (!EDITION_ORDER.some((k) => !modelsByEdition[k] && k !== 'classic')) break;
-      try {
-        const gltf = await gltfLoader.loadAsync(url);
-        const beforeKeys = new Set(Object.keys(modelsByEdition));
-        extractFromScene(gltf.scene, false);
-        if (typeof onExtraModel === 'function') {
-          for (const [k, group] of Object.entries(modelsByEdition)) {
-            if (!beforeKeys.has(k)) onExtraModel(k, group);
-          }
-        }
-        break;
-      } catch {
-        // Try next secondary pack
-      }
-    }
-  };
-
-  if (modelsByEdition.classic) {
-    // Non-blocking background load for Rasp & Furious so Classic appears immediately!
-    loadRemaining();
-  } else {
-    await loadRemaining();
   }
 
-  return Object.keys(modelsByEdition).length > 0 ? modelsByEdition : null;
+  return Object.keys(_flavorModelCache).length > 0 ? { ..._flavorModelCache } : null;
 }
 
 export async function loadNormalizedGLB(url) {

@@ -1,4 +1,4 @@
-import { getPerfTier } from './perfTier.js?v=2';
+import { getPerfTier } from './perfTier.js';
 import {
   EDITIONS,
   EDITION_ORDER,
@@ -6,13 +6,14 @@ import {
   createStudioCan,
   isWebGLAvailable,
   loadFlavorCanPack,
+  loadFlavorModel,
   loadNormalizedGLB,
   probeDefaultGLB,
-} from './can3d.js?v=41';
-import { CanBlastEngine } from './blast.js?v=21';
-import { MountainLightningEngine } from './lightning.js?v=8';
-import { FlavorStageTransition } from './flavorObjects.js?v=25';
-import { initEditorialMotion } from './editorialMotion.js?v=23';
+} from './can3d.js';
+import { CanBlastEngine } from './blast.js';
+import { MountainLightningEngine } from './lightning.js';
+import { FlavorStageTransition } from './flavorObjects.js';
+import { initEditorialMotion } from './editorialMotion.js';
 
 const perfTier = getPerfTier();
 const prefersReducedMotion = perfTier.prefersReducedMotion;
@@ -161,6 +162,21 @@ async function init() {
         }, 120);
       },
     };
+  }
+
+  function ensureFlavorModelLoaded(key) {
+    if (isLowEnd || !isWebGLAvailable() || loadedFlavorPack?.[key]) return;
+    loadFlavorModel(key).then((group) => {
+      if (!group) return;
+      if (!loadedFlavorPack) loadedFlavorPack = {};
+      loadedFlavorPack[key] = group;
+      if (heroCan) heroCan.addFlavorModel?.(key, group);
+      if (studioCan) studioCan.addFlavorModel?.(key, group);
+      if (state.activeEdition === key) {
+        if (heroCan) heroCan.setEdition(key);
+        if (studioCan) studioCan.setEdition(key);
+      }
+    });
   }
 
   let glbLoadStarted = false;
@@ -585,6 +601,7 @@ async function init() {
     }
 
     // 2. Synchronized 180° Backface Spin-Reveal on both Hero & Studio cans
+    ensureFlavorModelLoaded(key);
     if (heroCan) heroCan.setEdition(key, dir);
     if (heroLightning) heroLightning.setEdition(key);
     if (studioCan) studioCan.setEdition(key, dir);
@@ -651,12 +668,12 @@ async function init() {
     });
     if (window.gsap && window.gsap.ticker) {
       window.gsap.ticker.add((time) => {
-        lenisInstance.raf(time * 1000);
+        if (!document.hidden) lenisInstance.raf(time * 1000);
       });
       window.gsap.ticker.lagSmoothing(0);
     } else {
       const rafLenis = (time) => {
-        lenisInstance.raf(time);
+        if (!document.hidden) lenisInstance.raf(time);
         requestAnimationFrame(rafLenis);
       };
       requestAnimationFrame(rafLenis);
@@ -749,7 +766,9 @@ async function init() {
     }
   }
 
-  window.addEventListener('scroll', ensureKineticLoop, { passive: true });
+  if (!lenisInstance) {
+    window.addEventListener('scroll', ensureKineticLoop, { passive: true });
+  }
   ensureKineticLoop();
 
   // Interactive Cursor-Tracking Spotlight Bento Cards (desktop high-tier only)
