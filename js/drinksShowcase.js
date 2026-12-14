@@ -1033,7 +1033,8 @@ function initVerticalSplitShowcase() {
     brandButtons.forEach((btn) => {
       const active = btn.dataset.brandSwitch === brand.id;
       btn.classList.toggle('is-active', active);
-      if (active && !isDesktopStack() && btn.closest('.vs-nav')) {
+      btn.setAttribute('aria-pressed', String(active));
+      if (active && !isDesktopStack() && btn.closest('.vs-brand-dock')) {
         btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     });

@@ -1627,3 +1627,34 @@ html[data-perf="low"] .kpe-hero__voltage {
 html[data-perf="low"] .kpe-hero__video {
   will-change: auto;
 }
+
+/* ==========================================================================
+   CROSS-DOCUMENT VIEW TRANSITIONS (MPA Smooth Page-to-Section Navigation)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: kpe-page-out 240ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: kpe-page-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes kpe-page-out {
+    to {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+
+  @keyframes kpe-page-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+  }
+}

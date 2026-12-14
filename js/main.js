@@ -420,22 +420,53 @@ async function init() {
 
   let lenisInstance = null;
 
-  function scrollToAnchorTarget(target, { immediate = false } = {}) {
+  function getTargetByHash(hash) {
+    if (!hash || hash === '#') return null;
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    try {
+      return document.getElementById(decodeURIComponent(rawId));
+    } catch {
+      return document.getElementById(rawId);
+    }
+  }
+
+  function getAnchorOffset(target) {
+    if (!target) return 0;
+    if (target.id === 'top' || target.id === 'our-story' || target.id === 'contact') return 0;
+    return -88;
+  }
+
+  function getAnchorScrollTop(target) {
+    if (!target || target.id === 'top') return 0;
+    const offset = getAnchorOffset(target);
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const rawTop = target.getBoundingClientRect().top + window.scrollY + offset;
+    return Math.max(0, Math.min(maxScroll, Math.round(rawTop)));
+  }
+
+  function scrollToAnchorTarget(target, { immediate = false, duration = 1.0 } = {}) {
     if (!target) return;
-    const isTop = target.id === 'top';
-    const offset = isTop ? 0 : -88;
+    const top = getAnchorScrollTop(target);
+    const instant = immediate || prefersReducedMotion;
+    if (instant) {
+      window.scrollTo({ top, behavior: 'auto' });
+      if (lenisInstance) {
+        lenisInstance.resize?.();
+        lenisInstance.scrollTo(top, { immediate: true });
+      }
+      return;
+    }
     if (lenisInstance) {
-      lenisInstance.scrollTo(isTop ? 0 : target, {
-        offset,
-        immediate: immediate || prefersReducedMotion,
-        duration: 1.0,
+      lenisInstance.resize?.();
+      lenisInstance.scrollTo(top, {
+        immediate: false,
+        duration,
       });
       return;
     }
-    const top = isTop ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
     window.scrollTo({
       top,
-      behavior: immediate || prefersReducedMotion ? 'auto' : 'smooth',
+      behavior: 'smooth',
     });
   }
 
@@ -444,7 +475,7 @@ async function init() {
     anchor.addEventListener('click', (e) => {
       const id = anchor.getAttribute('href');
       if (!id || id === '#') return;
-      const target = document.querySelector(id);
+      const target = getTargetByHash(id);
       if (!target) return;
       e.preventDefault();
       scrollToAnchorTarget(target);
@@ -680,13 +711,7 @@ async function init() {
     }
   }
 
-  // Handle cross-page hash navigation (e.g. /drinks -> /#other-products)
-  if (window.location.hash && window.location.hash !== '#top') {
-    const hashTarget = document.querySelector(window.location.hash);
-    if (hashTarget) {
-      window.setTimeout(() => scrollToAnchorTarget(hashTarget, { immediate: true }), 120);
-    }
-  }
+  // Cross-page hash alignment is coordinated after editorialMotion init below
 
   // Velocity-Reactive Dual Kinetic Marquees + Top Progress Bar (cached geometry, zero layout thrashing!)
   const marqueeTracks = Array.from(document.querySelectorAll('.marquee-track')).map((el) => ({
@@ -1117,6 +1142,44 @@ async function init() {
   initEditorialMotion({
     onSelectEdition: selectEdition,
     headerEl: header,
+  });
+
+  // --- 7. Deterministic Cross-Page Hash Navigation (/#our-story, /#contact, etc.) ---
+  function alignCurrentHash({ immediate = false, duration = 0.55 } = {}) {
+    const hash = window.location.hash;
+    if (!hash || hash === '#top') return;
+    const hashTarget = getTargetByHash(hash);
+    if (!hashTarget) return;
+
+    lenisInstance?.resize?.();
+    const targetTop = getAnchorScrollTop(hashTarget);
+    const diff = Math.abs(window.scrollY - targetTop);
+
+    if (diff > 2) {
+      scrollToAnchorTarget(hashTarget, { immediate, duration });
+    }
+    window.dispatchEvent(new Event('scroll'));
+  }
+
+  if (window.location.hash && window.location.hash !== '#top') {
+    // Align immediately before paint/view-transition reveal so there is zero Hero flash
+    alignCurrentHash({ immediate: true });
+    // Re-sync on pagereveal, font load, and full window load in case late media shifts layout
+    window.addEventListener('pagereveal', () => alignCurrentHash({ immediate: true }), { once: true });
+    waitForEditorialFonts().then(() => alignCurrentHash({ immediate: false, duration: 0.45 }));
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', () => alignCurrentHash({ immediate: false, duration: 0.45 }), { once: true });
+    }
+  }
+
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash;
+    if (!hash || hash === '#top') {
+      scrollToAnchorTarget(document.getElementById('top') || document.body, { immediate: false });
+      return;
+    }
+    const target = getTargetByHash(hash);
+    if (target) scrollToAnchorTarget(target, { immediate: false });
   });
 }
 

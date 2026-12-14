@@ -4,7 +4,25 @@ import { resolve } from 'path';
 export default defineConfig({
   base: '/',
   publicDir: false,
+  optimizeDeps: {
+    exclude: ['three'],
+  },
   plugins: [
+    {
+      name: 'externalize-importmap-three-dev',
+      apply: 'serve',
+      resolveId(source) {
+        if (source === 'three') {
+          return { id: 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js', external: true };
+        }
+        if (source.startsWith('three/addons/')) {
+          return {
+            id: `https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/${source.slice('three/addons/'.length)}`,
+            external: true,
+          };
+        }
+      },
+    },
     {
       name: 'clean-urls-dev',
       configureServer(server) {

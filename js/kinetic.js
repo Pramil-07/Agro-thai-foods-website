@@ -1026,10 +1026,16 @@ function initAdaptiveVisorHeader() {
 
   const blueSectionIds = ["our-drinks", "hall-of-flavors", "benefits", "contact"];
   const blueSections = blueSectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  const worldPinTrack = document.getElementById("world-pin-track");
 
   function syncVisorTheme() {
     const heroRect = heroEl.getBoundingClientRect();
     const pastHero = heroRect.bottom <= 68;
+
+    const worldRect = worldPinTrack?.getBoundingClientRect();
+    if (worldRect && worldRect.top <= 68 && worldRect.bottom >= 68) {
+      return;
+    }
 
     let onBlue = false;
     if (pastHero) {
@@ -1044,6 +1050,7 @@ function initAdaptiveVisorHeader() {
 
     siteHeader.classList.toggle("is-scrolled", pastHero && !onBlue);
     siteHeader.classList.toggle("is-on-blue", pastHero && onBlue);
+    siteHeader.classList.remove("is-on-dark");
   }
 
   let visorRaf = 0;

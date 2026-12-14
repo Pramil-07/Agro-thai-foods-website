@@ -8100,21 +8100,17 @@ body[data-edition] .hero-sticky {
    LOW-END DEVICE PERFORMANCE, ANCHOR OFFSET & 2D CAN FALLBACK
    ========================================================================== */
 #other-products,
-#our-story,
 #our-drinks,
 #hall-of-flavors,
 #benefits,
-#in-the-wild,
-#contact {
+#in-the-wild {
   scroll-margin-top: 92px;
 }
 
-/* Defer offscreen layout & paint work for below-the-fold sections */
-#hall-of-flavors,
-#in-the-wild,
+/* Full-bleed sticky & footer targets align directly to the viewport edge */
+#our-story,
 #contact {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
+  scroll-margin-top: 0;
 }
 
 /* Crisp 2D WebP Can Fallback on low-end / software-GPU devices */

@@ -750,6 +750,11 @@ export function initEditorialMotion({ onSelectEdition, headerEl } = {}) {
         activeHref = navLinks[i].href;
       }
     }
+    const docEl = document.documentElement;
+    if (window.scrollY + (window.innerHeight || 900) >= docEl.scrollHeight - 24) {
+      const contactLink = navLinks.find((item) => item.href === '#contact');
+      if (contactLink) activeHref = '#contact';
+    }
     for (let i = 0; i < navLinks.length; i++) {
       navLinks[i].link.classList.toggle('is-active', navLinks[i].href === activeHref);
     }
