@@ -1451,6 +1451,7 @@
 
 .kpe-visor-header .header-nav a:hover,
 .kpe-visor-header .header-nav a:focus-visible,
+.kpe-visor-header .header-nav a.is-active,
 .kpe-visor-header .vs-nav-btn:hover,
 .kpe-visor-header .vs-nav-btn:focus-visible,
 .kpe-visor-header .vs-nav-btn.is-active {
@@ -1459,6 +1460,7 @@
 
 .kpe-visor-header .header-nav a:hover::after,
 .kpe-visor-header .header-nav a:focus-visible::after,
+.kpe-visor-header .header-nav a.is-active::after,
 .kpe-visor-header .vs-nav-btn:hover::after,
 .kpe-visor-header .vs-nav-btn:focus-visible::after,
 .kpe-visor-header .vs-nav-btn.is-active::after {
@@ -1527,6 +1529,7 @@
 
 .site-header.kpe-visor-header.is-scrolled .header-nav a:hover,
 .site-header.kpe-visor-header.is-scrolled .header-nav a:focus-visible,
+.site-header.kpe-visor-header.is-scrolled .header-nav a.is-active,
 .vs-header.kpe-visor-header.is-scrolled .vs-nav-btn:hover,
 .vs-header.kpe-visor-header.is-scrolled .vs-nav-btn:focus-visible,
 .vs-header.kpe-visor-header.is-scrolled .vs-nav-btn.is-active {
@@ -1558,7 +1561,8 @@
 }
 
 .site-header.kpe-visor-header.is-on-blue .header-nav a:hover,
-.site-header.kpe-visor-header.is-on-blue .header-nav a:focus-visible {
+.site-header.kpe-visor-header.is-on-blue .header-nav a:focus-visible,
+.site-header.kpe-visor-header.is-on-blue .header-nav a.is-active {
   color: #ffdb58;
 }
 

@@ -93,7 +93,7 @@
     <!-- Left Wing: ATF Brand Lockup -->
     <div class="kpe-visor-shell kpe-visor-shell--left">
       <div class="kpe-visor-blade kpe-visor-blade--left">
-        <a href="/#other-products" class="vs-brand-crest" aria-label="Agro Thai Foods — Back to Portfolio">
+        <a href="/" class="vs-brand-crest" aria-label="Agro Thai Foods — Home">
           <img src="./assets/logo/atf.webp" alt="ATF — Agro Thai Foods" class="vs-brand-logo" width="46" height="35"
             decoding="async" fetchpriority="high" />
           <span class="vs-brand-lockup">
@@ -104,14 +104,15 @@
       </div>
     </div>
 
-    <!-- Center Inverted Trapezoid: Brand Switcher -->
+    <!-- Center Inverted Trapezoid: Unified 5-Link Primary Navigation -->
     <div class="kpe-visor-shell kpe-visor-shell--center">
       <div class="kpe-visor-blade kpe-visor-blade--center">
-        <nav class="vs-nav" aria-label="Beverage Brand Switcher">
-          <button type="button" class="vs-nav-btn" data-brand-switch="juice-jelly">Juice Jelly</button>
-          <button type="button" class="vs-nav-btn" data-brand-switch="bambam">BAM BAM!</button>
-          <button type="button" class="vs-nav-btn" data-brand-switch="max-tiger">Max Tiger</button>
-          <button type="button" class="vs-nav-btn" data-brand-switch="xtreme">Xtreme</button>
+        <nav class="vs-nav" aria-label="Primary Navigation">
+          <a href="/" class="vs-nav-btn">Home</a>
+          <a href="/drinks" class="vs-nav-btn is-active" aria-current="page">Drinks</a>
+          <a href="/#our-story" class="vs-nav-btn">Events</a>
+          <a href="/careers" class="vs-nav-btn">Careers</a>
+          <a href="/#contact" class="vs-nav-btn">Contact</a>
         </nav>
       </div>
     </div>
@@ -135,6 +136,14 @@
   <main>
     <!-- Full-Bleed Vertical Split-Column Flavor Showcase + Luxury Detail Stage -->
     <section class="vs-stage" id="vs-stage" aria-label="Product Flavor Showcase">
+      <!-- Floating Brand Switcher Pill Bar (Local Page Control) -->
+      <nav class="vs-brand-dock" aria-label="Beverage Brand Switcher">
+        <button type="button" class="vs-brand-pill" data-brand-switch="juice-jelly">Juice Jelly</button>
+        <button type="button" class="vs-brand-pill" data-brand-switch="bambam">BAM BAM!</button>
+        <button type="button" class="vs-brand-pill" data-brand-switch="max-tiger">Max Tiger</button>
+        <button type="button" class="vs-brand-pill" data-brand-switch="xtreme">Xtreme</button>
+      </nav>
+
       <div class="vs-stage-shell">
         <!-- Left Luxury Hero Detail Stage (Reveals smoothly when any flavor column is clicked) -->
         <div class="vs-detail-hero" id="vs-detail-hero" aria-hidden="true">
@@ -297,6 +306,7 @@
         <button type="button" data-brand-switch="bambam">BAM BAM!</button>
         <button type="button" data-brand-switch="max-tiger">Max Tiger</button>
         <button type="button" data-brand-switch="xtreme">Xtreme</button>
+        <a href="/careers">Careers</a>
         <button type="button" data-open-drawer>Request Trade Catalog</button>
       </div>
       <p class="vs-footer-copy">© 2026 Agro Thai Foods Pvt. Ltd. · Kamaladi, Kathmandu · 77 Districts Cold-Store Reach

@@ -5164,8 +5164,15 @@ body[data-edition] .hero-sticky {
   gap: 1rem;
 }
 
-.sweet-footer .closing-bottom-left {
+.sweet-footer .closing-bottom-left,
+.sweet-footer .closing-bottom-left-group {
   justify-self: start;
+}
+
+.closing-bottom-left-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .sweet-footer .closing-bottom-right {
@@ -5201,6 +5208,7 @@ body[data-edition] .hero-sticky {
   }
 
   .sweet-footer .closing-bottom-left,
+  .sweet-footer .closing-bottom-left-group,
   .sweet-footer .closing-bottom-right {
     justify-self: center;
   }

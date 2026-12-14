@@ -1,0 +1,889 @@
+/* ==========================================================================
+   AGRO THAI FOODS — Careers Portal Stylesheet
+   Harmonized with Gallery Alabaster / Pure Obsidian / Royal Cobalt / Summit Gold
+   ========================================================================== */
+
+:root {
+  --cr-canvas: #f8f8f6;
+  --cr-canvas-subtle: #f1f0ec;
+  --cr-surface: #ffffff;
+  --cr-obsidian: #080b14;
+  --cr-obsidian-soft: #111626;
+  --cr-cobalt: #1e2ede;
+  --cr-cobalt-dark: #1521ab;
+  --cr-gold: #ffdb58;
+  --cr-gold-deep: #c6934b;
+  --cr-ink: #111111;
+  --cr-muted: #5c5d63;
+  --cr-border: rgba(17, 17, 17, 0.1);
+  --cr-border-dark: rgba(255, 255, 255, 0.14);
+  --cr-font-display: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+  --cr-font-sans: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cr-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --cr-max: 1240px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cr-canvas);
+  color: var(--cr-ink);
+  font-family: var(--cr-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--cr-canvas);
+  color: var(--cr-ink);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cr-cobalt);
+  outline-offset: 3px;
+}
+
+.cr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cr-container {
+  width: 100%;
+  max-width: var(--cr-max);
+  margin: 0 auto;
+  padding: 0 var(--cr-gutter);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.cr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.78rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--cr-font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 0.28s var(--cr-ease),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.28s var(--cr-ease);
+}
+
+.cr-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cr-btn--primary {
+  background: var(--cr-gold);
+  color: var(--cr-obsidian);
+  box-shadow: 0 12px 30px rgba(255, 219, 88, 0.22);
+}
+
+.cr-btn--primary:hover {
+  background: #ffe378;
+  box-shadow: 0 16px 36px rgba(255, 219, 88, 0.32);
+}
+
+.cr-btn--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.cr-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.cr-btn--apply {
+  background: var(--cr-cobalt);
+  color: #ffffff;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 22px rgba(30, 46, 222, 0.22);
+}
+
+.cr-btn--apply:hover {
+  background: var(--cr-cobalt-dark);
+  box-shadow: 0 12px 28px rgba(30, 46, 222, 0.34);
+}
+
+.cr-btn--gold {
+  background: var(--cr-gold);
+  color: var(--cr-obsidian);
+}
+
+.cr-btn--gold:hover {
+  background: #ffe378;
+}
+
+.cr-btn--outline-dark {
+  background: transparent;
+  color: var(--cr-ink);
+  border: 1.5px solid var(--cr-ink);
+}
+
+.cr-btn--outline-dark:hover {
+  background: var(--cr-ink);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   1. EDITORIAL HERO
+   ========================================================================== */
+.cr-hero {
+  position: relative;
+  background: var(--cr-obsidian);
+  color: #ffffff;
+  padding: clamp(7.5rem, 13vw, 10.5rem) 0 clamp(4rem, 7vw, 6rem);
+  overflow: hidden;
+}
+
+.cr-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 70% at 82% 18%, rgba(30, 46, 222, 0.42) 0%, rgba(30, 46, 222, 0) 68%),
+    radial-gradient(45% 55% at 14% 85%, rgba(198, 147, 75, 0.18) 0%, rgba(198, 147, 75, 0) 70%),
+    linear-gradient(180deg, #070a13 0%, #0d1222 100%);
+}
+
+.cr-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.cr-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cr-gold);
+  margin-bottom: 1.25rem;
+}
+
+.cr-hero-title {
+  font-family: var(--cr-font-display);
+  font-size: clamp(2.35rem, 5.2vw, 4.35rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  max-width: 15ch;
+  margin-bottom: 1.4rem;
+}
+
+.cr-hero-sub {
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 56ch;
+  margin-bottom: 2.1rem;
+}
+
+.cr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.cr-hero-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.cr-stat-card {
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--cr-border-dark);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cr-stat-num {
+  font-family: var(--cr-font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  color: var(--cr-gold);
+  line-height: 1;
+}
+
+.cr-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.76);
+  text-align: right;
+}
+
+/* ==========================================================================
+   SHARED SECTION HEADINGS
+   ========================================================================== */
+.cr-section {
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+}
+
+.cr-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cr-cobalt);
+  margin-bottom: 0.75rem;
+}
+
+.cr-section-head {
+  max-width: 680px;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.cr-section-title {
+  font-family: var(--cr-font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--cr-ink);
+  margin-bottom: 0.85rem;
+}
+
+.cr-section-desc {
+  font-size: 1rem;
+  color: var(--cr-muted);
+}
+
+/* ==========================================================================
+   2. CULTURE PILLARS
+   ========================================================================== */
+.cr-culture {
+  background: var(--cr-canvas);
+  border-bottom: 1px solid var(--cr-border);
+}
+
+.cr-culture-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cr-pillar {
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  border-radius: 18px;
+  padding: 1.75rem 1.5rem;
+  transition: transform 0.3s var(--cr-ease), box-shadow 0.3s var(--cr-ease);
+}
+
+.cr-pillar:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.06);
+}
+
+.cr-pillar-num {
+  display: inline-block;
+  font-family: var(--cr-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--cr-gold-deep);
+  margin-bottom: 1rem;
+}
+
+.cr-pillar h3 {
+  font-family: var(--cr-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  color: var(--cr-ink);
+}
+
+.cr-pillar p {
+  font-size: 0.9rem;
+  color: var(--cr-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. OPEN VACANCIES BOARD
+   ========================================================================== */
+.cr-vacancies {
+  background: var(--cr-canvas-subtle);
+  border-bottom: 1px solid var(--cr-border);
+}
+
+.cr-vacancies-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.cr-hrms-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  font-size: 0.82rem;
+  color: var(--cr-muted);
+}
+
+.cr-hrms-note strong {
+  color: var(--cr-ink);
+}
+
+.cr-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+  flex-shrink: 0;
+}
+
+.cr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cr-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cr-filter-pill {
+  padding: 0.55rem 1.05rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cr-muted);
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cr-filter-pill:hover {
+  border-color: var(--cr-ink);
+  color: var(--cr-ink);
+}
+
+.cr-filter-pill.is-active {
+  background: var(--cr-obsidian);
+  color: #ffffff;
+  border-color: var(--cr-obsidian);
+}
+
+.cr-search-wrap {
+  position: relative;
+  min-width: min(100%, 300px);
+  flex: 0 1 320px;
+}
+
+.cr-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cr-muted);
+  pointer-events: none;
+}
+
+.cr-search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 1rem 0 2.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--cr-border);
+  background: var(--cr-surface);
+  font-family: var(--cr-font-sans);
+  font-size: 0.86rem;
+  color: var(--cr-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cr-search-input:focus {
+  outline: none;
+  border-color: var(--cr-cobalt);
+  box-shadow: 0 0 0 3px rgba(30, 46, 222, 0.14);
+}
+
+.cr-results-meta {
+  margin-bottom: 1.25rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cr-muted);
+}
+
+/* Vacancy Accordion Cards (Native <details>/<summary>) */
+.cr-job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cr-job-card {
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.3s var(--cr-ease);
+}
+
+.cr-job-card:hover {
+  border-color: rgba(30, 46, 222, 0.32);
+  box-shadow: 0 14px 32px rgba(17, 17, 17, 0.06);
+}
+
+.cr-job-card[open] {
+  border-color: rgba(30, 46, 222, 0.45);
+  box-shadow: 0 18px 40px rgba(30, 46, 222, 0.08);
+}
+
+.cr-job-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.4rem 1.65rem;
+  cursor: pointer;
+}
+
+.cr-job-summary::-webkit-details-marker {
+  display: none;
+}
+
+.cr-job-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.cr-job-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cr-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cr-badge--dept {
+  background: rgba(30, 46, 222, 0.09);
+  color: var(--cr-cobalt);
+}
+
+.cr-badge--type {
+  background: var(--cr-canvas-subtle);
+  color: var(--cr-ink);
+}
+
+.cr-badge--code {
+  background: transparent;
+  color: var(--cr-muted);
+  border: 1px solid var(--cr-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cr-job-title {
+  font-family: var(--cr-font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  color: var(--cr-ink);
+  line-height: 1.25;
+}
+
+.cr-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.84rem;
+  color: var(--cr-muted);
+}
+
+.cr-job-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.cr-job-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cr-ink);
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--cr-canvas-subtle);
+}
+
+.cr-job-chevron {
+  transition: transform 0.25s var(--cr-ease);
+}
+
+.cr-job-card[open] .cr-job-chevron {
+  transform: rotate(180deg);
+}
+
+/* Expanded Job Details */
+.cr-job-body {
+  padding: 0 1.65rem 1.65rem;
+  border-top: 1px solid var(--cr-border);
+}
+
+.cr-job-overview {
+  padding-top: 1.35rem;
+  font-size: 0.95rem;
+  color: var(--cr-muted);
+  max-width: 78ch;
+  margin-bottom: 1.4rem;
+}
+
+.cr-job-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.25rem;
+  margin-bottom: 1.65rem;
+}
+
+.cr-job-col h4 {
+  font-family: var(--cr-font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cr-ink);
+  margin-bottom: 0.7rem;
+}
+
+.cr-job-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cr-job-col li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  color: var(--cr-muted);
+}
+
+.cr-job-col li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cr-cobalt);
+}
+
+.cr-job-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--cr-border);
+}
+
+.cr-job-hrms-hint {
+  font-size: 0.82rem;
+  color: var(--cr-muted);
+}
+
+/* Empty State */
+.cr-empty-state {
+  text-align: center;
+  padding: 3.25rem 1.5rem;
+  background: var(--cr-surface);
+  border: 1px dashed var(--cr-border);
+  border-radius: 18px;
+}
+
+.cr-empty-state h3 {
+  font-family: var(--cr-font-display);
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.cr-empty-state p {
+  color: var(--cr-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* General HRMS Talent Banner */
+.cr-talent-banner {
+  margin-top: 2.25rem;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-radius: 22px;
+  background: var(--cr-obsidian);
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background-image: radial-gradient(50% 100% at 95% 20%, rgba(30, 46, 222, 0.38), transparent 72%);
+}
+
+.cr-talent-copy {
+  max-width: 620px;
+}
+
+.cr-talent-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--cr-gold);
+  margin-bottom: 0.5rem;
+}
+
+.cr-talent-banner h3 {
+  font-family: var(--cr-font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+}
+
+.cr-talent-banner p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ==========================================================================
+   4. HIRING PROCESS
+   ========================================================================== */
+.cr-process {
+  background: var(--cr-canvas);
+}
+
+.cr-steps-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cr-step {
+  padding: 1.65rem 1.45rem;
+  border-radius: 18px;
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+}
+
+.cr-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--cr-obsidian);
+  color: var(--cr-gold);
+  font-family: var(--cr-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.cr-step h3 {
+  font-family: var(--cr-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.cr-step p {
+  font-size: 0.88rem;
+  color: var(--cr-muted);
+}
+
+/* ==========================================================================
+   5. FOOTER
+   ========================================================================== */
+.cr-footer {
+  background: var(--cr-obsidian);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 2.5rem var(--cr-gutter);
+  border-top: 1px solid var(--cr-border-dark);
+}
+
+.cr-footer-inner {
+  max-width: var(--cr-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.cr-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cr-footer-links a:hover {
+  color: var(--cr-gold);
+}
+
+.cr-footer-copy {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .cr-hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .cr-hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cr-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .cr-stat-label {
+    text-align: left;
+  }
+
+  .cr-culture-grid,
+  .cr-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .cr-hero-stats,
+  .cr-culture-grid,
+  .cr-steps-grid,
+  .cr-job-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .cr-job-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.2rem;
+  }
+
+  .cr-job-summary-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cr-job-body {
+    padding: 0 1.2rem 1.25rem;
+  }
+
+  .cr-search-wrap {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cr-btn,
+  .cr-pillar,
+  .cr-job-card,
+  .cr-job-chevron {
+    transition: none;
+  }
+}

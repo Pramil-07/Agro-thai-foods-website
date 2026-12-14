@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci || npm install
 
-COPY vite.config.js index.html drinks.html styles.css drinks.css kinetic.css ./
+COPY vite.config.js index.html drinks.html careers.html styles.css drinks.css careers.css kinetic.css ./
 COPY js ./js
 COPY assets ./assets
 RUN npm run build
