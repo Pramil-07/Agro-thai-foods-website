@@ -1,6 +1,6 @@
 # Agro Thai Foods — Xtreme Energy Website
 
-Official editorial & interactive 3D brand website for **Agro Thai Foods Pvt. Ltd.** (Kamaladi, Kathmandu, Nepal), showcasing its flagship **Xtreme Energy Drink** alongside its broader beverage portfolio (**Max Tiger Energy Drink**, **Costa Brava BAM BAM!**, and **Juice Jelly + Nata De Coco**).
+Official editorial & interactive 3D brand website for **Agro Thai Foods Pvt. Ltd.** (Kathmandu, Nepal), showcasing its flagship **Xtreme Energy Drink** alongside its broader beverage portfolio (**Max Tiger Energy Drink**, **Costa Brava BAM BAM!**, and **Juice Jelly + Nata De Coco**).
 
 The site is built as a **zero-build-step** static web application using native ES Modules, Three.js WebGL 3D rendering, GSAP + ScrollTrigger, Lenis smooth scroll, and custom 60fps canvas/scroll motion engines.
 

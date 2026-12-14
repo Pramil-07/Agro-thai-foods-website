@@ -1,7 +1,7 @@
 # Project Handoff — Agro Thai Foods Editorial Branding Website
 
 ## 1. Brand & Design Reference
-- **Brand**: **Agro Thai Foods Pvt. Ltd.** (Kamaladi, Kathmandu, Nepal) — flagship product **Xtreme Energy Drink** (*Classic Xtreme*, *Green Maniac*, *Tropical Punch*, *Shrek Attack*, *Xtremely Lite*).
+- **Brand**: **Agro Thai Foods Pvt. Ltd.** (Kathmandu, Nepal) — flagship product **Xtreme Energy Drink** (*Classic Xtreme*, *Green Maniac*, *Tropical Punch*, *Shrek Attack*, *Xtremely Lite*).
 - **Design System**: Follows `editorial_motion_web_skill.md` and matches the exact gallery minimalism, pacing, and animations in `Screencast From 2026-11-29 22-10-44.webm` (`seicento.co.nz` reference):
   - Pure alabaster canvas (`#F8F8F6`), obsidian dark surfaces (`#050505`), *Cormorant Garamond* (italic display serif) + *Plus Jakarta Sans* (tracked uppercase UI & prose).
   - Sticky minimal `68px` header (`OUR DRINKS`, `STORY`, `CONTACT`, `CASE 0`).

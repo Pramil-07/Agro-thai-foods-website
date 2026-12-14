@@ -660,7 +660,7 @@ function getCanTextures(editionKey) {
     ctx.globalAlpha = 0.68;
     ctx.font = '500 13px "Poppins", sans-serif';
     ctx.fillText('AGRO THAI FOODS PVT. LTD.', 0, 616);
-    ctx.fillText('KAMALADI, KATHMANDU, NEPAL', 0, 638);
+    ctx.fillText('KATHMANDU, NEPAL', 0, 638);
     ctx.fillText('HIGH CAFFEINE CONTENT — SERVE CHILLED', 0, 660);
 
     ctx.globalAlpha = 0.92;
